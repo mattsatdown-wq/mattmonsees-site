@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "toolName": "PCAF data quality scorer",
+    "slug": "pcaf-scorer",
+    "siteUrl": "https://mattmonsees.com/work/novisto-apps/pcaf-scorer",
+    "hubUrl": "https://mattmonsees.com/work/novisto-apps/",
+    "lastReviewed": "2026-12-15",
+    "reviewedBy": "Novisto marketing (draft, not yet reviewed by a PCAF practitioner)",
+    "reviewEveryDays": 90,
+    "copyrightYear": 2026,
+    "allowIndexing": true,
+    "edition": {
+      "short": "PCAF Part A, Third Edition (December 2025)",
+      "citation": "PCAF (2025). The Global GHG Accounting and Reporting Standard Part A: Financed Emissions. Third Edition.",
+      "fileNote": "Read from the PDF on PCAF's standard page, file dated 15 January 2026.",
+      "url": "https://carbonaccountingfinancials.com/files/standard-launch-2025/PCAF-PartA-2025-V3-15012026.pdf",
+      "standardPage": "https://carbonaccountingfinancials.com/standard"
+    }
+  },
+
+  "legal": {
+    "short": "General information only, not accounting, assurance, legal or regulatory advice. Scores are indicative and based only on what you enter. You are responsible for verifying every score against the PCAF Standard and with your auditor. Novisto gives no warranty and accepts no liability.",
+    "long": [
+      "This tool gives general information only. It is not accounting, assurance, legal, regulatory or other professional advice, and using it does not create an advisor-client relationship.",
+      "The scores shown are indicative. They are based solely on the descriptions you pick and the amounts you enter, and on Novisto's reading of the PCAF Standard, Part A, Third Edition. They are not a PCAF assessment, an audit, an assurance opinion or a certification. The PCAF Standard is the only authoritative text, and where this tool and the Standard differ, the Standard is right.",
+      "You are responsible for verifying every score, every weighted figure and every suggested action against the Standard and with your auditor or assurance provider before you report, disclose or rely on it. Novisto makes no warranty that the content is accurate, complete or current and, to the fullest extent permitted by law, accepts no liability for any loss arising from use of, or reliance on, this tool or its results.",
+      "This tool is not affiliated with, endorsed by or reviewed by PCAF. Your entries stay in your browser. Novisto does not receive or store them. \"Copy link to this result\" puts your entries in the link itself, so share it only with people who may see them."
+    ]
+  },
+
+  "scoreScale": [
+    { "score": 1, "label": "Score 1", "meaning": "Highest quality. Reported or measured data, verified or metered." },
+    { "score": 2, "label": "Score 2", "meaning": "Reported data without verification, or the best physical activity data." },
+    { "score": 3, "label": "Score 3", "meaning": "Estimates from physical activity or asset-specific data." },
+    { "score": 4, "label": "Score 4", "meaning": "Estimates from economic activity or coarser statistics." },
+    { "score": 5, "label": "Score 5", "meaning": "Lowest quality. Sector averages, proxies or the roughest estimates." }
+  ],
+
+  "effortLabels": {
+    "lower": "Lower effort",
+    "medium": "Medium effort",
+    "higher": "Higher effort",
+    "external": "Depends on the counterparty"
+  },
+
+  "ladders": {
+    "corporate": {
+      "mappingNote": "Option-to-score mapping read from Tables 5.1-2 and 5.2-1 and Annex 10.1. In the PDF text we read, the row alignment for Options 2a, 2b and 3c was not clear, so those three were cross-checked against the earlier editions and one secondary summary. Check them against the printed table before relying on them.",
+      "options": [
+        { "id": "1a", "option": "Option 1a", "group": "Reported emissions", "score": 1, "scope3": true,
+          "short": "Reported by the company and verified by a third party",
+          "needs": "Outstanding amount and company value (EVIC, or total equity plus debt) are known. The company's emissions are calculated in line with the GHG Protocol and verified by a third-party auditor." },
+        { "id": "1b", "option": "Option 1b", "group": "Reported emissions", "score": 2, "scope3": true,
+          "short": "Reported or calculated in line with the GHG Protocol, not verified",
+          "needs": "Outstanding amount and company value are known. Emissions follow the GHG Protocol but have no third-party verification. They can come from the company or from a third party." },
+        { "id": "2a", "option": "Option 2a", "group": "Physical activity-based emissions", "score": 2, "scope3": false,
+          "short": "Estimated from the company's primary energy consumption",
+          "needs": "Reported emissions are unknown. Emissions are calculated from the company's primary energy consumption data and specific emission factors, with process emissions added where relevant.",
+          "note": "PCAF's table marks this option as covering scope 1 and 2 only." },
+        { "id": "2b", "option": "Option 2b", "group": "Physical activity-based emissions", "score": 3, "scope3": true,
+          "short": "Estimated from the company's production data",
+          "needs": "Reported emissions are unknown. Emissions are calculated from primary production data, such as tonnes produced, and specific emission factors." },
+        { "id": "3a", "option": "Option 3a", "group": "Economic activity-based emissions", "score": 4, "scope3": true,
+          "short": "Sector factors applied to the company's own revenue",
+          "needs": "Outstanding amount, company value and the company's revenue are known. Sector emission factors per unit of revenue are applied." },
+        { "id": "3b", "option": "Option 3b", "group": "Economic activity-based emissions", "score": 5, "scope3": true,
+          "short": "Sector factors applied to the outstanding amount (per unit of asset)",
+          "needs": "Only the outstanding amount is known. Sector emission factors per unit of asset are applied." },
+        { "id": "3c", "option": "Option 3c", "group": "Economic activity-based emissions", "score": 5, "scope3": true,
+          "short": "Sector revenue factors with sector asset turnover ratios",
+          "needs": "Only the outstanding amount is known. Sector emission factors per unit of revenue are combined with sector asset turnover ratios." }
+      ],
+      "moves": [
+        { "from": ["3b", "3c"], "to": "3a", "effort": "lower",
+          "action": "Pull each company's revenue and total equity plus debt (or EVIC) from credit files or a market data feed, and apply revenue-based sector factors instead of asset-based ones." },
+        { "from": ["3a", "3b", "3c"], "to": "1b", "effort": "medium",
+          "action": "Collect the emissions companies already report (annual and sustainability reports, CDP responses, a data vendor, or a short request in the credit process). Start with the largest exposures." },
+        { "from": ["3a", "3b", "3c"], "to": "2b", "effort": "higher",
+          "action": "Where a company does not report emissions, ask for production volumes and use specific emission factors. This is usually only worth it for large exposures in emissions-intensive sectors." },
+        { "from": ["2b"], "to": "1b", "effort": "medium",
+          "action": "Replace production-based estimates with the company's own reported emissions where they exist." },
+        { "from": ["1b", "2a"], "to": "1a", "effort": "external",
+          "action": "Record whether each company's reported emissions were verified by a third party and keep the evidence (the assurance statement and what it covered). You cannot create this yourself; you can only capture it, or ask for it." }
+      ]
+    },
+
+    "project": {
+      "mappingNote": "Option-to-score mapping read from Table 5.3-1 and Annex 10.1, which follow the same structure as business loans. The same caution on Options 2a, 2b and 3c applies.",
+      "options": [
+        { "id": "1a", "option": "Option 1a", "group": "Reported emissions", "score": 1, "scope3": true,
+          "short": "Reported for the project and verified by a third party",
+          "needs": "Outstanding amount and total project equity plus debt are known. Project emissions are calculated in line with the GHG Protocol and verified by a third-party auditor." },
+        { "id": "1b", "option": "Option 1b", "group": "Reported emissions", "score": 2, "scope3": true,
+          "short": "Reported for the project, not verified",
+          "needs": "Outstanding amount and total project equity plus debt are known. Project emissions follow the GHG Protocol but are not verified." },
+        { "id": "2a", "option": "Option 2a", "group": "Physical activity-based emissions", "score": 2, "scope3": false,
+          "short": "Estimated from the project's primary energy consumption",
+          "needs": "Reported emissions are unknown. Emissions are calculated from the project's primary energy consumption and specific emission factors, with process emissions added where relevant.",
+          "note": "PCAF's table marks this option as covering scope 1 and 2 only." },
+        { "id": "2b", "option": "Option 2b", "group": "Physical activity-based emissions", "score": 3, "scope3": true,
+          "short": "Estimated from the project's production data",
+          "needs": "Reported emissions are unknown. Emissions are calculated from the project's production data, such as MWh generated, and specific emission factors." },
+        { "id": "3a", "option": "Option 3a", "group": "Economic activity-based emissions", "score": 4, "scope3": true,
+          "short": "Revenue-based factors for the sector or from similar projects",
+          "needs": "Outstanding amount, total project equity plus debt and project revenue are known. Emission factors per unit of revenue for the sector, or from similar projects, are applied." },
+        { "id": "3b", "option": "Option 3b", "group": "Economic activity-based emissions", "score": 5, "scope3": true,
+          "short": "Asset-based factors for the sector or from similar projects",
+          "needs": "Only the outstanding amount is known. Emission factors per unit of asset for the sector, or from similar projects, are applied." },
+        { "id": "3c", "option": "Option 3c", "group": "Economic activity-based emissions", "score": 5, "scope3": true,
+          "short": "Revenue factors with asset turnover ratios",
+          "needs": "Only the outstanding amount is known. Revenue-based emission factors are combined with asset turnover ratios for the sector or from similar projects." }
+      ],
+      "moves": [
+        { "from": ["3b", "3c"], "to": "3a", "effort": "lower",
+          "action": "Take project revenue and total project equity plus debt from the financial model or the loan file and apply revenue-based factors." },
+        { "from": ["3a", "3b", "3c"], "to": "2b", "effort": "medium",
+          "action": "Use the production or throughput figures most project loans already report (for example MWh generated) with specific emission factors." },
+        { "from": ["2b", "3a", "3b", "3c"], "to": "1b", "effort": "medium",
+          "action": "Ask the sponsor or operator for the project's own GHG inventory. Many projects produce one for lenders or permits." },
+        { "from": ["1b", "2a"], "to": "1a", "effort": "external",
+          "action": "Record whether the project's reported emissions were verified by a third party and keep the evidence." }
+      ]
+    },
+
+    "building": {
+      "mappingNote": "Option-to-score mapping read from Tables 5.4-1 and 5.5-1 and Annex 10.1, where it is clearly labelled.",
+      "options": [
+        { "id": "1a", "option": "Option 1a", "group": "Actual building emissions", "score": 1, "scope3": false,
+          "short": "Metered energy use with supplier-specific emission factors",
+          "needs": "Primary data on the building's actual energy consumption (metered), converted with supplier-specific emission factors for each energy source." },
+        { "id": "1b", "option": "Option 1b", "group": "Actual building emissions", "score": 2, "scope3": false,
+          "short": "Metered energy use with average emission factors",
+          "needs": "Primary data on the building's actual energy consumption (metered), converted with average emission factors for each energy source." },
+        { "id": "2a", "option": "Option 2a", "group": "Estimated building emissions based on floor area", "score": 3, "scope3": false,
+          "short": "Official energy label plus floor area",
+          "needs": "Energy use per floor area estimated from the building's official energy label, multiplied by floor area, with average emission factors." },
+        { "id": "2b", "option": "Option 2b", "group": "Estimated building emissions based on floor area", "score": 4, "scope3": false,
+          "short": "Building type and location statistics plus floor area",
+          "needs": "Energy use per floor area estimated from statistics for the building type and location, multiplied by floor area, with average emission factors." },
+        { "id": "3", "option": "Option 3", "group": "Estimated building emissions based on number of buildings", "score": 5, "scope3": false,
+          "short": "Building type and location statistics, number of buildings only",
+          "needs": "Energy use per building estimated from statistics for the building type and location, multiplied by the number of buildings, with average emission factors." }
+      ],
+      "moves": [
+        { "from": ["3"], "to": "2b", "effort": "lower",
+          "action": "Add floor area for each property from valuation reports or the loan origination file, so estimates use energy per square metre instead of per building." },
+        { "from": ["3", "2b"], "to": "2a", "effort": "medium",
+          "action": "Attach official energy labels (for example EPC ratings) to each property, from a public register where one exists or at origination and renewal." },
+        { "from": ["2a", "2b", "3"], "to": "1b", "effort": "higher",
+          "action": "Obtain metered energy consumption, with consent, from borrowers, property managers or utilities. PCAF notes this is often limited by privacy rules for mortgages." },
+        { "from": ["1b"], "to": "1a", "effort": "medium",
+          "action": "Replace average emission factors with supplier-specific ones for each energy source, where suppliers publish them." }
+      ]
+    },
+
+    "vehicle": {
+      "mappingNote": "Option-to-score mapping read from Table 5.6-1 and Annex 10.1. Options 1a and 1b both score 1.",
+      "options": [
+        { "id": "1a", "option": "Option 1a", "group": "Actual vehicle-specific emissions", "score": 1, "scope3": false,
+          "short": "Actual fuel consumption",
+          "needs": "Primary data on the vehicle's actual fuel or electricity consumption, with fuel-specific emission factors." },
+        { "id": "1b", "option": "Option 1b", "group": "Actual vehicle-specific emissions", "score": 1, "scope3": false,
+          "short": "Make and model efficiency plus actual distance travelled",
+          "needs": "Vehicle efficiency and fuel type are known from the make and model, and actual distance travelled is known." },
+        { "id": "2a", "option": "Option 2a", "group": "Estimated vehicle-specific emissions", "score": 2, "scope3": false,
+          "short": "Make and model known, distance from local statistics",
+          "needs": "Vehicle efficiency and fuel type are known from the make and model. Distance travelled is estimated from local statistical data." },
+        { "id": "2b", "option": "Option 2b", "group": "Estimated vehicle-specific emissions", "score": 3, "scope3": false,
+          "short": "Make and model known, distance from regional statistics",
+          "needs": "Vehicle efficiency and fuel type are known from the make and model. Distance travelled is estimated from regional statistical data." },
+        { "id": "3a", "option": "Option 3a", "group": "Estimated vehicle-unspecific emissions", "score": 4, "scope3": false,
+          "short": "Vehicle type known, make and model unknown",
+          "needs": "Vehicle efficiency and fuel type are estimated from the vehicle type (for example passenger car, bus, light commercial truck). Distance comes from local or regional statistics." },
+        { "id": "3b", "option": "Option 3b", "group": "Estimated vehicle-unspecific emissions", "score": 5, "scope3": false,
+          "short": "Average vehicle assumed",
+          "needs": "Vehicle efficiency and fuel type are estimated for an average vehicle. Distance comes from local or regional statistics." }
+      ],
+      "moves": [
+        { "from": ["3b"], "to": "3a", "effort": "lower",
+          "action": "Record the vehicle type on each loan. It is usually already in the origination system." },
+        { "from": ["3a", "3b"], "to": "2b", "effort": "lower",
+          "action": "Capture make, model and fuel type at origination (or decode them from the vehicle identification number) and use model-specific efficiency." },
+        { "from": ["2b"], "to": "2a", "effort": "lower",
+          "action": "Swap regional distance statistics for local ones, such as state or province averages, where they are published." },
+        { "from": ["2a", "2b"], "to": "1b", "effort": "higher",
+          "action": "Collect actual distance travelled, for example from odometer readings at service or renewal, or from telematics with consent." }
+      ]
+    },
+
+    "sovereign": {
+      "mappingNote": "Option-to-score mapping read from Table 5.9-6 and Annex 10.1 (Table 10.1-7).",
+      "options": [
+        { "id": "1a", "option": "Option 1a", "group": "Reported emissions", "score": 1, "scope3": false,
+          "short": "Verified national emissions reported by the country to the UNFCCC",
+          "needs": "Verified GHG emissions of the country, reported by the country itself and available from the UNFCCC." },
+        { "id": "1b", "option": "Option 1b", "group": "Reported emissions", "score": 2, "scope3": false,
+          "short": "National emissions, not verified",
+          "needs": "Unverified GHG emissions of the country." },
+        { "id": "2", "option": "Option 2", "group": "Physical activity-based emissions", "score": 3, "scope3": false,
+          "short": "Estimated from the country's primary energy consumption",
+          "needs": "Reported national emissions are not known. Emissions are calculated from primary energy consumption data (domestic and imported) and matching emission factors." },
+        { "id": "3a", "option": "Option 3a", "group": "Economic activity-based emissions", "score": 4, "scope3": false,
+          "short": "Estimated from sector revenue data",
+          "needs": "Emissions are calculated from sectoral revenue data with emission factors specific to that data." },
+        { "id": "3b", "option": "Option 3b", "group": "Economic activity-based emissions", "score": 5, "scope3": false,
+          "short": "Proxy from similar countries",
+          "needs": "Emissions are estimated from similar countries, matched on features such as climate zone, wealth or GDP." }
+      ],
+      "moves": [
+        { "from": ["1b", "2", "3a", "3b"], "to": "1a", "effort": "lower",
+          "action": "Use the national inventory the country reports to the UNFCCC wherever one exists. It is public data, so for most sovereign holdings this is a sourcing fix, not a data collection project. Which inventories count as verified is a judgement to agree with your auditor." },
+        { "from": ["3a", "3b"], "to": "2", "effort": "medium",
+          "action": "Where a country has no usable inventory, estimate from its primary energy consumption instead of revenue data or proxies." }
+      ]
+    },
+
+    "subsovereign": {
+      "mappingNote": "Option-to-score mapping read from Table 5.10-5 and Annex 10.1 (Table 10.1-8). Options 4a and 4b both appear to score 5.",
+      "options": [
+        { "id": "1a", "option": "Option 1a", "group": "Reported emissions", "score": 1, "scope3": false,
+          "short": "Verified emissions reported by the territory",
+          "needs": "Verified GHG emissions reported by the sub-sovereign territory itself (for example a state, province or municipality)." },
+        { "id": "1b", "option": "Option 1b", "group": "Reported emissions", "score": 2, "scope3": false,
+          "short": "Emissions reported by the territory, not verified",
+          "needs": "Unverified GHG emissions reported by the territory." },
+        { "id": "2", "option": "Option 2", "group": "Physical activity-based emissions", "score": 3, "scope3": false,
+          "short": "Estimated from primary energy consumption in the territory",
+          "needs": "Emissions are calculated from primary energy consumption within the territory and matching emission factors." },
+        { "id": "3", "option": "Option 3", "group": "Economic activity-based emissions", "score": 4, "scope3": false,
+          "short": "Estimated from the territory's sector revenue data",
+          "needs": "Emissions are calculated from the territory's sectoral revenue data with revenue-specific emission factors." },
+        { "id": "4a", "option": "Option 4a", "group": "Data from higher administrative levels", "score": 5, "scope3": false,
+          "short": "Proxy from the administrative level one above",
+          "needs": "No breakdown is available for the territory. The emissions intensity of the level one above (for example the country for a state) is used as a proxy." },
+        { "id": "4b", "option": "Option 4b", "group": "Data from higher administrative levels", "score": 5, "scope3": false,
+          "short": "Proxy from the administrative level two above",
+          "needs": "No breakdown is available for the territory. The emissions intensity of the level two above is used as a proxy." }
+      ],
+      "moves": [
+        { "from": ["2", "3", "4a", "4b"], "to": "1b", "effort": "medium",
+          "action": "Look for the territory's own published GHG inventory. Many states, provinces and larger cities publish one, often through national statistics offices or city reporting platforms." },
+        { "from": ["3", "4a", "4b"], "to": "2", "effort": "medium",
+          "action": "Where there is no inventory, use the territory's own energy consumption statistics instead of a proxy from the country level." },
+        { "from": ["1b"], "to": "1a", "effort": "external",
+          "action": "Record whether the territory's reported inventory was verified and keep the evidence." }
+      ]
+    }
+  },
+
+  "assetClasses": [
+    { "id": "listed", "slug": "listed-equity-and-corporate-bonds", "name": "Listed equity and corporate bonds", "chapter": "5.1", "table": "Table 5.1-2", "annex": "Table 10.1-1",
+      "ladder": "corporate", "scope3": true,
+      "covers": "Listed shares and corporate bonds held for general corporate purposes.",
+      "attribution": "Outstanding amount divided by enterprise value including cash (EVIC)." },
+    { "id": "loans", "slug": "business-loans-and-unlisted-equity", "name": "Business loans and unlisted equity", "chapter": "5.2", "table": "Table 5.2-1", "annex": "Table 10.1-2",
+      "ladder": "corporate", "scope3": true,
+      "covers": "Loans and lines of credit to businesses for general corporate purposes, and equity in private companies.",
+      "attribution": "Outstanding amount divided by total company equity plus debt (EVIC for listed borrowers)." },
+    { "id": "project", "slug": "project-finance", "name": "Project finance", "chapter": "5.3", "table": "Table 5.3-1", "annex": "Table 10.1-3",
+      "ladder": "project", "scope3": true,
+      "covers": "Loans or equity for a specific, ring-fenced project with a known use of proceeds.",
+      "attribution": "Outstanding amount divided by total project equity plus debt." },
+    { "id": "cre", "slug": "commercial-real-estate", "name": "Commercial real estate", "chapter": "5.4", "table": "Table 5.4-1", "annex": "Table 10.1-4",
+      "ladder": "building", "scope3": false,
+      "covers": "Loans for, and investments in, commercial property used to generate income.",
+      "attribution": "Outstanding amount divided by property value at origination." },
+    { "id": "mortgages", "slug": "mortgages", "name": "Mortgages", "chapter": "5.5", "table": "Table 5.5-1", "annex": "Table 10.1-5",
+      "ladder": "building", "scope3": false,
+      "covers": "Loans to buy or refinance residential property.",
+      "attribution": "Outstanding amount divided by property value at origination." },
+    { "id": "motor", "slug": "motor-vehicle-loans", "name": "Motor vehicle loans", "chapter": "5.6", "table": "Table 5.6-1", "annex": "Table 10.1-6",
+      "ladder": "vehicle", "scope3": false,
+      "covers": "Loans and lines of credit to finance one or several motor vehicles.",
+      "attribution": "Outstanding amount divided by vehicle value at origination." },
+    { "id": "uop", "slug": "use-of-proceeds-structures", "name": "Use of proceeds structures", "chapter": "5.7", "table": null, "annex": null,
+      "ladder": null, "scope3": false, "derived": true, "newIn": "Third Edition",
+      "covers": "Instruments, such as green bonds and loans, where proceeds are evidenced as allocated to specific assets or activities.",
+      "attribution": "Follows the method of the assets the proceeds are allocated to.",
+      "derivedNote": "PCAF gives no separate data quality table for use of proceeds structures. The score follows the table for the underlying assets, weighted by outstanding amount. If you cannot evidence allocation to specific assets, PCAF says the instrument is not a use of proceeds structure and should be treated under the general-purpose asset class instead.",
+      "underlying": [
+        { "id": "project", "label": "Specific projects" },
+        { "id": "loans", "label": "Corporate activities or assets" },
+        { "id": "cre", "label": "Commercial buildings" },
+        { "id": "mortgages", "label": "Residential buildings" },
+        { "id": "motor", "label": "Vehicles" }
+      ],
+      "extraOptions": [
+        { "id": "x5", "option": "Sector factors on expected allocation", "group": "Allocation not yet reported", "score": 5, "scope3": false,
+          "short": "Proceeds not yet allocated, sector factors applied to the expected allocation",
+          "needs": "Expected allocation by sector is evidenced, and sectoral emission factors are applied to it. PCAF describes this as data quality score 5." }
+      ] },
+    { "id": "sec", "slug": "securitizations-and-structured-products", "name": "Securitizations and structured products", "chapter": "5.8", "table": null, "annex": null,
+      "ladder": null, "scope3": false, "derived": true, "newIn": "Third Edition",
+      "covers": "RMBS, CMBS, mortgage covered bonds, other property-backed securities, CLOs and CDOs, and auto ABS. Consumer ABS such as credit cards and student loans is not included.",
+      "attribution": "Look-through to the underlying assets using collateral, loan and tranche attribution factors.",
+      "derivedNote": "PCAF gives no separate data quality table for securitizations and structured products. The score is built from the underlying assets' scores, weighted by outstanding amount, using the table for those assets. Where data is missing PCAF asks for the most conservative assumption, disclosed.",
+      "underlying": [
+        { "id": "mortgages", "label": "Residential mortgages (RMBS, mortgage covered bonds)" },
+        { "id": "cre", "label": "Commercial property (CMBS)" },
+        { "id": "motor", "label": "Vehicle loans (auto ABS)" },
+        { "id": "loans", "label": "Corporate loans (CLO, CDO)" }
+      ],
+      "extraOptions": [] },
+    { "id": "sovereign", "slug": "sovereign-debt", "name": "Sovereign debt", "chapter": "5.9", "table": "Table 5.9-6", "annex": "Table 10.1-7",
+      "ladder": "sovereign", "scope3": false,
+      "covers": "Sovereign bonds and loans of all maturities, in domestic or foreign currency.",
+      "attribution": "Outstanding amount divided by purchasing power parity (PPP)-adjusted GDP." },
+    { "id": "subsov", "slug": "sub-sovereign-debt", "name": "Sub-sovereign debt", "chapter": "5.10", "table": "Table 5.10-5", "annex": "Table 10.1-8",
+      "ladder": "subsovereign", "scope3": false, "newIn": "Third Edition",
+      "covers": "Debt of regional and local governments, such as states, provinces and municipalities.",
+      "attribution": "Outstanding amount divided by the territory's PPP-adjusted GDP." }
+  ],
+
+  "judgementNotes": {
+    "verified": "Score 1 for reported emissions needs third-party verification. Whether a given assurance statement is enough (limited or reasonable assurance, which scopes and entities it covers, which year) is a judgement to agree with your auditor.",
+    "energyOnly": "PCAF's table marks Option 2a (primary energy consumption) as covering scope 1 and 2 only. It cannot support a scope 3 score.",
+    "derived": "For use of proceeds structures and securitizations, PCAF has no separate score table. This tool applies the table for the underlying assets you picked. That is our reading of the Standard and should be checked against subchapters 5.7 and 5.8.",
+    "mixed": "One line here means one data approach. If a single counterparty mixes approaches (for example reported scope 1 with estimated scope 2), split it into lines or agree a conservative treatment with your auditor.",
+    "portfolio": "PCAF asks for a weighted data quality score by asset class. The single portfolio figure is a management summary this tool adds. It is not a PCAF metric, and scores from different asset class tables are not strictly comparable.",
+    "unscored": "Lines with no estimate are left out of the weighted score and shown as a coverage gap. They are not counted as score 5.",
+    "scope3": "PCAF requires the scope 3 score to be reported separately from scope 1 and 2. This tool keeps them apart and never blends them.",
+    "sovereignScopes": "For sovereign debt PCAF asks for scope 1 emissions (production emissions) and encourages scope 2 and 3. This tool scores one line per holding and does not split those out.",
+    "notEmissions": "A better data quality score says nothing about whether financed emissions are high or low. It only says how much you can rely on the number."
+  },
+
+  "example": [
+    { "ac": "loans", "u": "", "o": "3b", "o3": "3b", "a": 4200, "n": "SME lending book" },
+    { "ac": "loans", "u": "", "o": "1b", "o3": "3a", "a": 2600, "n": "Large corporate loans" },
+    { "ac": "listed", "u": "", "o": "1a", "o3": "1b", "a": 1800, "n": "Listed equity" },
+    { "ac": "mortgages", "u": "", "o": "2b", "o3": "", "a": 6500, "n": "Residential mortgages" },
+    { "ac": "cre", "u": "", "o": "3", "o3": "", "a": 1400, "n": "Commercial property loans" },
+    { "ac": "motor", "u": "", "o": "3a", "o3": "", "a": 900, "n": "Auto finance" },
+    { "ac": "sovereign", "u": "", "o": "3b", "o3": "", "a": 1200, "n": "Government bonds" }
+  ],
+
+  "novisto": {
+    "heading": "How Novisto helps with this",
+    "body": "A data quality score only improves when better data arrives and stays attached to the right loan or holding. Novisto Carbon measures and reports Scope 3 Category 15 emissions across investment portfolios and lending, aligned with PCAF, and keeps the sources, factors and evidence behind each figure in one audit trail.",
+    "primary": { "label": "See Novisto Carbon", "url": "https://novisto.com/esg-platform/carbon-management-software", "content": "helps-panel-carbon" },
+    "secondary": { "label": "Talk to an expert", "url": "https://novisto.com/company/contact", "content": "helps-panel-contact" },
+    "demoUrl": "https://novisto.com/lp/book-a-demo",
+    "homeUrl": "https://novisto.com/"
+  },
+
+  "faq": [
+    { "q": "What is a PCAF data quality score?",
+      "a": "It is a 1 to 5 rating of the data behind a financed emissions figure, defined in the PCAF Standard. Score 1 is the highest quality, such as verified reported emissions or metered energy use. Score 5 is the lowest, such as sector averages or proxies. Each asset class has its own table saying which data earns which score." },
+    { "q": "Which edition of the PCAF Standard does this tool use?",
+      "a": "The Global GHG Accounting and Reporting Standard, Part A: Financed Emissions, Third Edition, published in December 2025. It covers ten asset classes. The tool does not cover Part B (facilitated emissions) or Part C (insurance-associated emissions)." },
+    { "q": "How is the weighted score calculated?",
+      "a": "As PCAF sets out: multiply each outstanding amount by its data quality score, add the results, and divide by the total outstanding amount. A lower number is better. Lines with no estimate are left out of the calculation and shown as a coverage gap." },
+    { "q": "Does PCAF ask for one score for the whole portfolio?",
+      "a": "No. PCAF asks financial institutions to publish a weighted data quality score by asset class, or explain why they cannot. The single portfolio figure in this tool is a management summary, not a PCAF metric. Use the asset class figures in a disclosure." },
+    { "q": "Why are scope 1 and 2 scored separately from scope 3?",
+      "a": "PCAF requires the scope 3 data quality score to be reported separately from scope 1 and 2. Scope 3 data for borrowers and investees is usually weaker, and blending the two would hide that." },
+    { "q": "How are use of proceeds structures and securitizations scored?",
+      "a": "PCAF gives no separate score table for these two asset classes. The score comes from the underlying assets, using the table for those assets and weighting by outstanding amount. The tool asks what sits underneath and applies that table. This is our reading of the Standard and should be checked." },
+    { "q": "Does a better score mean lower financed emissions?",
+      "a": "No. The score describes how reliable the number is, not how big it is. Moving from sector averages to reported emissions can push the reported figure up or down." },
+    { "q": "How does the tool decide which moves would help most?",
+      "a": "For each line it looks at the next realistic data upgrade and works out how much the weighted score would improve, which depends on the size of the line and the number of score points gained. The effort labels are Novisto's judgement, not PCAF's. They do not account for your systems, your counterparties or your data vendors." },
+    { "q": "Is this an official PCAF assessment?",
+      "a": "No. It is a free self-assessment based on what you enter. It is not affiliated with or endorsed by PCAF, and it is not an audit, an assurance opinion or a certification." },
+    { "q": "Do you store my portfolio data?",
+      "a": "No. Everything runs in your browser. Nothing is sent to Novisto and there is no sign-up. Your entries are kept in your browser so you can come back to them, and Start over clears them." }
+  ],
+
+  "sources": [
+    { "title": "The Global GHG Accounting and Reporting Standard, Part A: Financed Emissions, Third Edition", "publisher": "Partnership for Carbon Accounting Financials (PCAF)", "date": "December 2025",
+      "url": "https://carbonaccountingfinancials.com/files/standard-launch-2025/PCAF-PartA-2025-V3-15012026.pdf",
+      "used": "Source of truth for the ten asset classes (Table 5-1), every data quality score table (subchapters 5.1 to 5.10 and Annex 10.1) and the weighted score and separate scope 3 reporting (chapter 6).", "primary": true },
+    { "title": "The PCAF Standard: overview page with all current parts and editions", "publisher": "PCAF", "date": "checked 15 December 2026",
+      "url": "https://carbonaccountingfinancials.com/standard",
+      "used": "Checked that the Third Edition is the current edition of Part A and that no later edition or erratum is listed.", "primary": true },
+    { "title": "Corporate Value Chain (Scope 3) Accounting and Reporting Standard", "publisher": "GHG Protocol", "date": "2011",
+      "url": "https://ghgprotocol.org/corporate-value-chain-scope-3-standard",
+      "used": "Defines Scope 3 Category 15 (investments), which the PCAF Standard builds on.", "primary": true },
+    { "title": "Novisto Carbon product page", "publisher": "Novisto", "date": "checked 15 December 2026",
+      "url": "https://novisto.com/esg-platform/carbon-management-software",
+      "used": "Novisto content. Used only for the description of Novisto Carbon. Not a source for any score or rule.", "primary": false }
+  ],
+
+  "hubCard": {
+    "kind": "Scorer · 5 minutes",
+    "name": "PCAF data quality scorer",
+    "tag": "How good is your financed emissions data?",
+    "bullets": ["A score for each asset class", "Weighted portfolio score", "The moves that improve it most"],
+    "stripStep": "Score your data",
+    "stripLine": "How good is your financed emissions data?",
+    "schemaDescription": "Describe your portfolio by PCAF asset class and the emissions data you hold. Get likely data quality scores, a weighted score by asset class and the data upgrades that would improve it most."
+  }
+}

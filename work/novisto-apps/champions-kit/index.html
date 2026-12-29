@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champion’s kit builder: sustainability software business case</title>
+<meta name="description" content="Build the business case for sustainability data software from your own numbers: finance case, board brief, memo, objection answers and approval timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: masthead, then two columns. Left = inputs in six numbered steps plus a sources card. Right = sticky live results (three kinds of value, readiness, then tabbed documents). Stacks under 900px. */
+:root{--bg:#FBFDFF;--panel:#F2F7FB;--card:#FFFFFF;--ink:#000140;--muted:#4A5078;--line:#D5E0EC;--accent:#004FAC;--accent-ink:#FFFFFF;--pink:#F65966;--good:#1E8A5B;--good-bg:#E3F6EC;--bad:#C2323F;--bad-bg:#FDE8EA;--warn:#8A5A00;--warn-bg:#FFF1D6;--display:"Poppins","Segoe UI",Arial,sans-serif;--body:"DM Sans","Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#060733;--panel:#0D0F45;--card:#12155A;--ink:#F2F7FB;--muted:#A9B3D6;--line:#2A2F7A;--accent:#7FB2FF;--accent-ink:#000140;--pink:#FF7F8A;--good:#7AD2A5;--good-bg:#103B33;--bad:#FF8E98;--bad-bg:#47152A;--warn:#FFCF70;--warn-bg:#3D2E0A}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#060733;--panel:#0D0F45;--card:#12155A;--ink:#F2F7FB;--muted:#A9B3D6;--line:#2A2F7A;--accent:#7FB2FF;--accent-ink:#000140;--pink:#FF7F8A;--good:#7AD2A5;--good-bg:#103B33;--bad:#FF8E98;--bad-bg:#47152A;--warn:#FFCF70;--warn-bg:#3D2E0A}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{header.mast{display:none!important}}
+[hidden]{display:none!important}
+</style>
+<link rel="canonical" href="https://mattmonsees.com/work/novisto-apps/champions-kit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Novisto">
+<meta property="og:title" content="Champion’s kit builder: build the case for sustainability data software">
+<meta property="og:description" content="Build the business case for sustainability data software from your own numbers: finance case, board brief, memo, objection answers and approval timeline.">
+<meta property="og:url" content="https://mattmonsees.com/work/novisto-apps/champions-kit/">
+<meta property="og:image" content="https://mattmonsees.com/work/novisto-apps/champions-kit/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Champion’s kit builder","url":"https://mattmonsees.com/work/novisto-apps/champions-kit/","description":"Build the business case for sustainability data software from your own numbers: finance case, board brief, memo, objection answers and approval timeline.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Novisto","url":"https://novisto.com"},"datePublished":"2026-12-13","dateModified":"2026-12-15","inLanguage":"en"}</script>
+<style>/* QA 14 Dec 2026 */.linkbtn{display:inline-block;padding:10px 0;min-height:44px;box-sizing:border-box}.tag{font-size:12px!important}
+/* 15 Dec 2026: dropdown arrow drawn inside the field, clear of the border (the browser's own arrow sat on the edge). */
+select:not([multiple]):not([size]){-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000140' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:12px 8px!important;padding-right:36px!important;text-overflow:ellipsis}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Novisto App Center", "item": "https://mattmonsees.com/work/novisto-apps/"}, {"@type": "ListItem", "position": 2, "name": "Champion’s kit builder", "item": "https://mattmonsees.com/work/novisto-apps/champions-kit/"}]}</script>
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:title" content="Champion’s kit builder: build the case for sustainability data software">
+<meta name="twitter:description" content="Build the business case for sustainability data software from your own numbers: finance case, board brief, memo, objection answers and approval timeline.">
+<meta name="twitter:image" content="https://mattmonsees.com/work/novisto-apps/champions-kit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Champion’s kit builder: sustainability software business case. Novisto App Center.">
+<link rel="apple-touch-icon" href="/work/novisto-apps/apple-touch-icon.png">
+<link rel="icon" href="https://mattmonsees.com/work/novisto-apps/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000140">
+<meta property="article:published_time" content="2026-12-13T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-15T00:00:00Z">
+</head>
+<body>
+<div role="note" style="position:relative;z-index:2147483000;background:#F3F1EA;color:#161616;border-bottom:1px solid #161616;padding:10px 16px;font:400 13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif"><strong>Portfolio archive.</strong> Matt Monsees built these free tools for Novisto in 2025–2026 with Claude, using public sources. They are kept here as they were in December 2026 and are no longer maintained or updated. Novisto’s name and branding belong to Novisto, and links to novisto.com go to Novisto. <a href="/" style="color:#2C3E99;white-space:nowrap">← mattmonsees.com</a></div>
+
+
+<style>.nvx-back{background:#f1f5fb;border-bottom:1px solid #d9e2f0;font:500 15px/1.2 'DM Sans',Arial,sans-serif}.nvx-back>div{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:46px}.nvx-back a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#000140;text-decoration:none}.nvx-back a.nvx-b1{font-weight:700}.nvx-back a.nvx-b1 svg{flex:none;width:28px;height:28px;padding:6px;box-sizing:border-box;border-radius:50%;background:#004fac;color:#fff}.nvx-back a:hover span,.nvx-back a:focus-visible span{text-decoration:underline}.nvx-back .nvx-sep{color:#8a94ad}.nvx-back .nvx-here{color:#4a5578}.nvx-back.dark .nvx-here{color:#aab4cc}.nvx-back.dark{background:#0b1020;border-color:#232a45}.nvx-back.dark a{color:#e6ecf7}.nvx-back.dark .nvx-sep{color:#6f7c99}.embed .nvx-back,.embed .nvx{display:none}@media(max-width:640px){.nvx-back>div{padding:0 16px;flex-wrap:nowrap;gap:10px}.nvx-back a{flex:none}.nvx-back>div>:last-child:not(.nvx-b1){flex:1 1 auto;min-width:0}.nvx-back>div>:last-child:not(.nvx-b1) span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}@media print{.nvx-back{display:none}}</style><nav class="nvx-back" aria-label="Back"><div><a class="nvx-b1" href="https://mattmonsees.com/work/novisto-apps/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All free tools</span></a><span class="nvx-sep" aria-hidden="true">/</span><span class="nvx-here" aria-current="page"><span>Champion’s kit builder</span></span></div></nav>
+<style>
+.mast{background:var(--panel);border-bottom:1px solid var(--line);padding:28px 0 24px}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.brand{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mast h1{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-top:6px;max-width:20ch}
+.mast p{margin:10px 0 0;max-width:64ch;color:var(--muted)}
+.mast-side{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);max-width:30ch}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--good-bg);color:var(--good);font-weight:700;font-size:13px}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:14px}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <div>
+      <div class="brand">Novisto · Champion's kit</div>
+      <h1>Build the case for sustainability data software</h1>
+      <p>Finance, IT, procurement and the board each ask different questions. Enter your own numbers once and the kit writes a page for each of them, shows where your case is weak, and tells you what to line up before you ask.</p>
+    </div>
+    <div class="mast-side">
+      <span class="pill">Private: stays in your browser</span>
+      <span>Nothing you type is sent anywhere. The figures shown at first are examples. Replace them with yours.</span>
+      <button type="button" class="linkbtn" id="reset">Clear my inputs</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding-top:28px;padding-bottom:56px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;flex-direction:column;gap:18px;min-width:0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step-h{display:flex;gap:12px;align-items:baseline;margin-bottom:4px}
+.num{font-family:var(--display);font-weight:700;color:var(--accent-ink);background:var(--accent);width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;flex:none}
+.step h2{font-size:19px;font-weight:600}
+.step>p{margin:4px 0 14px;color:var(--muted);font-size:14.5px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label,.f .lab{font-size:13.5px;font-weight:700}
+.f small{font-size:12.5px;color:var(--muted)}
+.f input[type=text],.f input[type=number],.f input[type=date],.f input[type=email],.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-variant-numeric:tabular-nums}
+.f input[type=range]{width:100%;accent-color:var(--accent)}
+.rangeval{font-family:var(--display);font-weight:600;color:var(--accent)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks.col{flex-direction:column;align-items:flex-start}
+.chk{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;cursor:pointer}
+.checks.col .chk{border-radius:10px}
+.chk input{accent-color:var(--accent);margin:0;width:15px;height:15px;flex:none}
+.chk:has(input:checked){border-color:var(--accent);background:var(--panel);font-weight:500}
+.sub{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.tag.in{background:var(--good-bg);color:var(--good)}
+.tag.out{background:var(--warn-bg);color:var(--warn)}
+</style>
+<main class="wrap grid">
+<form class="steps" id="form" autocomplete="off">
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-h"><span class="num">1</span><h2 id="s1">Your situation</h2></div>
+    <p>Who signs, why now, and what they will compare this with.</p>
+    <div class="fields">
+      <div class="f"><label for="company">Company</label><input type="text" id="company" placeholder="Your company"></div>
+      <div class="f"><label for="author">Your name and role</label><input type="text" id="author" placeholder="Name, Head of Sustainability"></div>
+      <div class="f"><label for="vendor">Platform you are proposing</label><input type="text" id="vendor" value="Novisto"></div>
+      <div class="f"><label for="route">Who gives final approval</label>
+        <select id="route">
+          <option value="own">My own budget holder</option>
+          <option value="cfo" selected>CFO or finance lead</option>
+          <option value="exec">Executive committee</option>
+          <option value="board">Board or supervisory board</option>
+        </select></div>
+      <div class="f wide"><span class="lab">Why now (tick all that apply)</span>
+        <div class="checks" id="triggers">
+          <label class="chk"><input type="checkbox" id="t_deadline" checked>A reporting deadline is coming</label>
+          <label class="chk"><input type="checkbox" id="t_assurance" checked>External assurance or audit</label>
+          <label class="chk"><input type="checkbox" id="t_requests">More data requests from customers or investors</label>
+          <label class="chk"><input type="checkbox" id="t_keyperson" checked>Spreadsheets depend on one or two people</label>
+          <label class="chk"><input type="checkbox" id="t_replace">Current tool is being replaced or has become inadequate</label>
+          <label class="chk"><input type="checkbox" id="t_consult">Consultant spend keeps growing</label>
+        </div></div>
+      <div class="f wide"><label for="deadline_note">Name the deadline or requirement (optional)</label><input type="text" id="deadline_note" placeholder="For example: first assured report for the 2027 financial year"></div>
+      <div class="f wide"><span class="lab">What will they suggest instead (tick what you expect to hear)</span>
+        <div class="checks" id="alts">
+          <label class="chk"><input type="checkbox" id="a_wait" checked>Wait a year</label>
+          <label class="chk"><input type="checkbox" id="a_hire" checked>Hire someone</label>
+          <label class="chk"><input type="checkbox" id="a_dw">Use our data warehouse or BI tool</label>
+          <label class="chk"><input type="checkbox" id="a_erp">Use our ERP vendor's module</label>
+          <label class="chk"><input type="checkbox" id="a_build">Build it in-house</label>
+          <label class="chk"><input type="checkbox" id="a_consult">Keep using consultants</label>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-h"><span class="num">2</span><h2 id="s2">What reporting costs today</h2></div>
+    <p>Rough numbers are fine. Ask finance to check them before you present: a number they helped build is a number they will defend.</p>
+    <div class="fields">
+      <div class="f"><label for="cur">Currency</label>
+        <select id="cur"><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="CA$">CA$</option><option value="CHF ">CHF</option></select></div>
+      <div class="f"><label for="rate">Loaded cost per hour</label><input type="number" id="rate" min="0" step="1" value="65"><small>Salary plus benefits, per hour</small></div>
+    </div>
+    <div class="sub">Core team</div>
+    <div class="fields">
+      <div class="f"><label for="core_n">People who collect and prepare the data</label><input type="number" id="core_n" min="0" step="1" value="3"></div>
+      <div class="f"><label for="core_h">Hours each per year on collection, checks and reporting</label><input type="number" id="core_h" min="0" step="10" value="600"></div>
+    </div>
+    <div class="sub">Contributors across the business</div>
+    <div class="fields">
+      <div class="f"><label for="con_n">People who send in data</label><input type="number" id="con_n" min="0" step="1" value="40"></div>
+      <div class="f"><label for="con_h">Hours each per year</label><input type="number" id="con_h" min="0" step="1" value="12"></div>
+    </div>
+    <div class="sub">Audit and assurance</div>
+    <div class="fields">
+      <div class="f"><label for="aud_h">Extra hours per year gathering evidence and answering auditor questions</label><input type="number" id="aud_h" min="0" step="10" value="200"><small>Across everyone involved. Enter 0 if not assured yet.</small></div>
+    </div>
+    <div class="sub">Outside spend per year</div>
+    <div class="fields">
+      <div class="f"><label for="consult">Consultants for data and reporting</label><input type="number" id="consult" min="0" step="1000" value="40000"></div>
+      <div class="f"><label for="tools">Current tools and licences</label><input type="number" id="tools" min="0" step="1000" value="15000"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-h"><span class="num">3</span><h2 id="s3">The proposal and your assumptions <span class="tag in">Counted</span></h2></div>
+    <p>Use the vendor's quote. The savings rates are your assumptions, so set them where you can defend them in the room.</p>
+    <div class="fields">
+      <div class="f"><label for="fee">Platform fee per year</label><input type="number" id="fee" min="0" step="1000" value="48000"><small>Example. Use your quote.</small></div>
+      <div class="f"><label for="impl">One-time setup cost</label><input type="number" id="impl" min="0" step="1000" value="15000"></div>
+      <div class="f"><label for="years">Contract length</label>
+        <select id="years"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></div>
+      <div class="f wide"><label for="p_time">Share of reporting and audit-prep time saved: <span class="rangeval" id="p_time_v"></span></label><input type="range" id="p_time" min="0" max="70" step="5" value="30"><small>Your assumption. Applies to core team, contributor and audit-prep hours.</small></div>
+      <div class="f wide"><label for="p_consult">Share of consultant spend no longer needed: <span class="rangeval" id="p_consult_v"></span></label><input type="range" id="p_consult" min="0" max="100" step="5" value="25"></div>
+      <div class="f wide"><label class="chk" style="align-self:flex-start"><input type="checkbox" id="retire" checked>The platform replaces our current tools</label></div>
+      <div class="f"><label for="hire">Cost of hiring one more person instead, per year</label><input type="number" id="hire" min="0" step="1000" value="95000"><small>Salary plus benefits</small></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-h"><span class="num">4</span><h2 id="s4">Risk and revenue <span class="tag out">Shown, not counted</span></h2></div>
+    <p>Time saved is rarely the whole case. These figures appear in your documents on their own lines and are left out of the net result, so finance can weigh them without doubting the maths. Leave at 0 to skip.</p>
+    <div class="fields">
+      <div class="f"><label for="risk_cost">Cost of one late or corrected report</label><input type="number" id="risk_cost" min="0" step="5000" value="120000"><small>Rework, repeat assurance, advisers, management time</small></div>
+      <div class="f"><label for="risk_p">Chance of that in any one year, %</label><input type="number" id="risk_p" min="0" max="100" step="1" value="10"><small>Your own estimate</small></div>
+      <div class="f wide"><label for="rev">Yearly revenue or financing that depends on answering sustainability data requests</label><input type="number" id="rev" min="0" step="50000" value="0"><small>Customer questionnaires, tenders, lender or investor requirements</small></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="step-h"><span class="num">5</span><h2 id="s5">The approval path and go-live</h2></div>
+    <p>Reviews often take longer than the decision itself. Work back from the date you need a signed contract, and check setup finishes before your next reporting cycle starts.</p>
+    <div class="fields">
+      <div class="f"><label for="sign">Contract signed by</label><input type="date" id="sign"></div>
+      <div class="f"><label for="w_budget">Budget approval, weeks</label><input type="number" id="w_budget" min="0" step="1" value="4"></div>
+      <div class="f"><label for="w_sec">IT and security review, weeks</label><input type="number" id="w_sec" min="0" step="1" value="6"></div>
+      <div class="f"><label for="w_legal">Legal review, weeks</label><input type="number" id="w_legal" min="0" step="1" value="4"></div>
+      <div class="f"><label for="w_proc">Procurement, weeks</label><input type="number" id="w_proc" min="0" step="1" value="3"></div>
+      <div class="f"><label for="w_impl">Setup after signing, weeks</label><input type="number" id="w_impl" min="0" step="1" value="12"><small>Example. Ask the vendor for their plan.</small></div>
+      <div class="f"><label for="collect">Next data collection starts (optional)</label><input type="date" id="collect"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s6">
+    <div class="step-h"><span class="num">6</span><h2 id="s6">Are you ready to ask?</h2></div>
+    <p>Tick what is already true. The kit turns the gaps into your next steps.</p>
+    <div class="checks col" id="ready">
+      <label class="chk"><input type="checkbox" id="r_sponsor">A named executive backs this</label>
+      <label class="chk"><input type="checkbox" id="r_signer">I know who signs, their approval limit, and whether the cost is shared with IT</label>
+      <label class="chk"><input type="checkbox" id="r_budget">I know which budget pays for it</label>
+      <label class="chk"><input type="checkbox" id="r_finance">Someone in finance has checked my numbers</label>
+      <label class="chk"><input type="checkbox" id="r_it">IT and security know a review is coming</label>
+      <label class="chk"><input type="checkbox" id="r_proc">Procurement has told me their process and who must sponsor the request</label>
+      <label class="chk"><input type="checkbox" id="r_session">A meeting is booked to walk the decision-maker through the case</label>
+      <label class="chk"><input type="checkbox" id="r_ref">I have spoken to a company like ours that uses the platform</label>
+    </div>
+  </section>
+
+  <style>
+  .src ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  .src li{font-size:14.5px;padding-left:14px;border-left:3px solid var(--accent)}
+  .src li span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  </style>
+  <section class="step src" aria-labelledby="s7">
+    <div class="step-h"><h2 id="s7">What outside research says</h2></div>
+    <p>Independent sources you can quote. Checked December 2026. Follow the link before you cite a figure, because surveys are updated.</p>
+    <ul>
+      <li>More than half of companies said pressure to provide sustainability data rose in the past year. More than 60% put more resources and senior leadership time into it.<span><a href="https://www.pwc.com/gx/en/issues/esg/global-sustainability-reporting-survey.html">PwC Global Sustainability Reporting Survey 2025</a>, 496 companies in 40 countries</span></li>
+      <li>More than two-thirds of companies that had already reported said the data gave them value beyond compliance.<span><a href="https://www.pwc.com/gx/en/issues/esg/global-sustainability-reporting-survey.html">PwC Global Sustainability Reporting Survey 2025</a></span></li>
+      <li>75% of large companies obtained outside assurance on their sustainability disclosures in 2024, most of it limited assurance.<span><a href="https://www.ifac.org/news-events/2026-06/onset-mandatory-sustainability-requirements-begins-impact-global-reporting-study-ifac-aicpa-and-cima">IFAC, AICPA and CIMA, The State of Play, June 2026</a>, about 1,400 companies in 22 jurisdictions</span></li>
+      <li>51% of executives rank financial benefit as the top factor when they decide on sustainability investments.<span><a href="https://www.deloitte.com/global/en/issues/climate/cxo-sustainability-report/">Deloitte 2026 C-suite Sustainability Report</a>, 2,156 executives in 29 countries</span></li>
+      <li>Nearly 50 jurisdictions are on the way to using the ISSB sustainability disclosure standards.<span><a href="https://www.ifrs.org/content/dam/ifrs/meetings/2026/november/scc/ap1-issb-updates.pdf">IFRS Foundation, ISSB update, November 2026</a></span></li>
+      <li>The control framework most companies use for financial reporting has published guidance for applying the same controls to sustainability data.<span><a href="https://www.coso.org/Shared%20Documents/COSO-ICSR-Report.pdf">COSO, Achieving Effective Internal Control over Sustainability Reporting, 2023</a></span></li>
+    </ul>
+    <div class="f" style="margin-top:14px"><label class="chk" style="align-self:flex-start"><input type="checkbox" id="use_src" checked>Add these sources to my finance case and board brief</label></div>
+  </section>
+</form>
+
+<style>
+.out{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:900px){.out{position:static}}
+.nums{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.nums h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.layer{border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.layer .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.layer b{font-family:var(--display);font-weight:600;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.layer em{font-style:normal;font-size:12.5px;opacity:.8}
+.layer.main{background:color-mix(in srgb,var(--bg) 10%,transparent)}
+.verdict{border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:500}
+.verdict.good{background:var(--good-bg);color:var(--good)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bar i{display:block;height:12px;border-radius:6px;background:#7AD2A5;min-width:2px}
+.bar.cost i{background:#F65966}
+.bar u{text-decoration:none;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.bar{grid-template-columns:104px 1fr auto}}
+.readybox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.readybox h2{font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.readybox h2 span{font-variant-numeric:tabular-nums;color:var(--accent)}
+.meter{height:10px;border-radius:5px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.readybox p{margin:0;font-size:14.5px}
+.readybox p b{font-weight:700}
+.docs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tabs button{border:1px solid var(--line);background:var(--bg);padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.doc-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.doc-h p{margin:0;font-size:14px;color:var(--muted);max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--accent)}
+#doc{width:100%;min-height:440px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:14px;font-family:var(--body);font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+.mailrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.mailrow input{flex:1 1 200px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0}
+.status{min-height:1.4em;margin:8px 0 0;font-size:13.5px;color:var(--good);font-weight:500}
+.fine{font-size:12.5px;color:var(--muted);margin:0}
+</style>
+<aside class="out" aria-label="Your business case">
+  <section class="nums" aria-live="polite">
+    <h2>Your case, <span id="n_years_l"></span></h2>
+    <div class="layers">
+      <div class="layer main"><span class="k">Time and money</span><b id="n_net"></b><em id="n_net_l"></em></div>
+      <div class="layer"><span class="k">Risk</span><b id="n_risk"></b><em id="n_risk_l"></em></div>
+      <div class="layer"><span class="k">Revenue</span><b id="n_rev"></b><em id="n_rev_l"></em></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <section class="readybox" aria-live="polite">
+    <h2>Ready to ask? <span id="r_score"></span></h2>
+    <div class="meter" aria-hidden="true"><i id="r_bar"></i></div>
+    <p id="r_next"></p>
+  </section>
+
+  <section class="docs">
+    <div class="tabs" role="tablist" aria-label="Documents">
+      <button type="button" role="tab" data-doc="cfo" aria-selected="true">Finance case</button>
+      <button type="button" role="tab" data-doc="board" aria-selected="false">Board brief</button>
+      <button type="button" role="tab" data-doc="memo" aria-selected="false">Memo to send up</button>
+      <button type="button" role="tab" data-doc="obj" aria-selected="false">Questions you will get</button>
+      <button type="button" role="tab" data-doc="it" aria-selected="false">IT and security pre-read</button>
+      <button type="button" role="tab" data-doc="asks" aria-selected="false">Ask the vendor</button>
+      <button type="button" role="tab" data-doc="path" aria-selected="false">Timeline and next steps</button>
+      <button type="button" role="tab" data-doc="all" aria-selected="false">Everything</button>
+    </div>
+    <div class="doc-h">
+      <p id="doc_note"></p>
+      <div class="acts">
+        <button type="button" class="btn" id="copy">Copy</button>
+        <button type="button" class="btn ghost" id="print" hidden>Print or save as PDF</button>
+      </div>
+    </div>
+    <textarea id="doc" aria-label="Document text. You can edit it before copying." spellcheck="true"></textarea>
+    <div class="mailrow">
+      <input type="email" id="mailto" placeholder="Email address (optional)" aria-label="Email address">
+      
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="fine">Email opens a draft in your own mail app. Long documents are copied first so you can paste them into the draft. All figures are estimates from the inputs on this page, not a quote or a guarantee.</p>
+  </section>
+</aside>
+</main>
+
+<script>
+(function(){
+'use strict';
+var KEY='champion-kit-v1';
+var $=function(id){return document.getElementById(id)};
+var IDS=['company','author','vendor','route','deadline_note','cur','rate','core_n','core_h','con_n','con_h','aud_h','consult','tools','fee','impl','years','p_time','p_consult','hire','risk_cost','risk_p','rev','sign','w_budget','w_sec','w_legal','w_proc','w_impl','collect','mailto'];
+var CHK=['t_deadline','t_assurance','t_requests','t_keyperson','t_replace','t_consult','a_wait','a_hire','a_dw','a_erp','a_build','a_consult','retire','use_src','r_sponsor','r_signer','r_budget','r_finance','r_it','r_proc','r_session','r_ref'];
+var READY=[
+ ['r_sponsor','Find an executive who will back this by name. Procurement and finance often will not move a request that has no senior owner.'],
+ ['r_signer','Find out who signs, what their approval limit is, and whether IT is expected to share the cost. A larger amount can push the decision up a level.'],
+ ['r_budget','Agree which budget pays: an existing line, consultant spend moved across, or a new request in the next budget round.'],
+ ['r_finance','Ask someone in finance to check your hours, rates and savings before you present. Build the numbers with them, not for them.'],
+ ['r_it','Tell IT and security a review is coming and ask for their questionnaire now. Invite them to the session with the decision-maker.'],
+ ['r_proc','Ask procurement how they run a purchase like this, who must sponsor it, and whether they need competing quotes.'],
+ ['r_session','Book a meeting to walk the decision-maker through the case and test your assumptions with them. Do not send it cold.'],
+ ['r_ref','Ask the vendor for a call with a customer of similar size and sector. Bring your finance or IT contact.']
+];
+var current='cfo';
+
+function defaultSign(){var d=new Date();d.setDate(d.getDate()+120);return d.toISOString().slice(0,10)}
+$('sign').value=defaultSign();
+var DEFAULTS=snapshot();
+
+function snapshot(){var o={};IDS.forEach(function(i){o[i]=$(i).value});CHK.forEach(function(i){o[i]=$(i).checked});return o}
+function apply(o){if(!o)return;IDS.forEach(function(i){if(o[i]!=null)$(i).value=o[i]});CHK.forEach(function(i){if(typeof o[i]==='boolean')$(i).checked=o[i]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}}
+function load(){try{var s=localStorage.getItem(KEY);if(s)apply(JSON.parse(s))}catch(e){}}
+
+function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function on(id){return $(id).checked}
+function calc(){
+  var s={cur:$('cur').value,years:parseInt($('years').value,10)||3};
+  s.coreHours=num('core_n')*num('core_h'); s.conHours=num('con_n')*num('con_h'); s.audHours=num('aud_h');
+  s.hours=s.coreHours+s.conHours+s.audHours; s.rate=num('rate');
+  s.coreCost=s.coreHours*s.rate; s.conCost=s.conHours*s.rate; s.audCost=s.audHours*s.rate; s.timeCost=s.coreCost+s.conCost+s.audCost;
+  s.consult=num('consult'); s.tools=num('tools'); s.today=s.timeCost+s.consult+s.tools;
+  s.pTime=num('p_time')/100; s.pConsult=num('p_consult')/100; s.retire=on('retire');
+  s.saveTime=s.timeCost*s.pTime; s.saveConsult=s.consult*s.pConsult; s.saveTools=s.retire?s.tools:0;
+  s.save=s.saveTime+s.saveConsult+s.saveTools; s.hoursBack=s.hours*s.pTime;
+  s.fee=num('fee'); s.impl=num('impl'); s.cost=s.fee*s.years+s.impl; s.gross=s.save*s.years; s.net=s.gross-s.cost;
+  s.halfNet=(s.saveTime/2+s.saveConsult/2+s.saveTools)*s.years-s.cost;
+  var need=s.fee+s.impl/s.years-s.saveConsult-s.saveTools;
+  s.breakeven=s.timeCost>0?need/s.timeCost:null;
+  s.hire=num('hire'); s.hireTotal=s.hire*s.years; s.nothing=s.today*s.years;
+  s.riskCost=num('risk_cost'); s.riskP=Math.min(num('risk_p'),100)/100; s.riskYear=s.riskCost*s.riskP; s.rev=num('rev');
+  return s;
+}
+function money(s,v){var neg=v<0;v=Math.abs(Math.round(v));return (neg?'−':'')+s.cur+v.toLocaleString('en-US')}
+function pct(v){return Math.round(v*100)+'%'}
+function hrs(v){return Math.round(v).toLocaleString('en-US')}
+function longDate(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+function val(id,fallback){var v=$(id).value.trim();return v||fallback}
+function yrs(s){return s.years+' year'+(s.years>1?'s':'')}
+function cap(t){return t.replace(/^./,function(c){return c.toUpperCase()})}
+
+function triggers(){
+  var t=[], note=$('deadline_note').value.trim();
+  if(on('t_deadline'))t.push('A reporting deadline is coming'+(note?': '+note:'')+'. The data has to be collected, checked and traceable before then.');
+  else if(note)t.push(note+'.');
+  if(on('t_assurance'))t.push('Our sustainability data will face external assurance. Auditors will ask where each number came from, who changed it and who approved it. Spreadsheets and email cannot show that.');
+  if(on('t_requests'))t.push('Customers and investors are asking for more data, more often. Each request is answered by hand today.');
+  if(on('t_keyperson'))t.push('The process depends on one or two people and their spreadsheets. If they leave or are away, reporting stops.');
+  if(on('t_replace'))t.push('Our current tool is being replaced or no longer does what we need, so we will spend money on this either way.');
+  if(on('t_consult'))t.push('Consultant spend on data and reporting grows every cycle because the work is manual.');
+  if(!t.length)t.push('[Add the reason this decision cannot wait another year.]');
+  return t;
+}
+function breakevenLine(s){
+  if(s.breakeven==null)return 'Break-even: add your team hours to calculate.';
+  if(s.breakeven<=0)return 'Break-even: the consultant and tool savings alone cover the cost. No time saving is needed.';
+  if(s.breakeven>1)return 'Break-even: time savings alone cannot cover the cost on these inputs. The case rests on risk and assurance, not savings.';
+  return 'Break-even: the platform pays for itself if it saves '+pct(s.breakeven)+' of reporting time. We assumed '+pct(s.pTime)+'.';
+}
+function beLine(s){return cap(breakevenLine(s).replace('Break-even: ',''))}
+function approver(){return {own:'my budget holder',cfo:'the CFO',exec:'the executive committee',board:'the board'}[$('route').value]}
+function riskLines(s){
+  var L=[];
+  if(s.riskYear>0)L.push('- Risk: a late or corrected report would cost about '+money(s,s.riskCost)+'. At a '+pct(s.riskP)+' chance in any year, that is '+money(s,s.riskYear)+' a year of exposure. A controlled process with an audit trail lowers that chance.');
+  if(s.rev>0)L.push('- Revenue: about '+money(s,s.rev)+' a year of revenue or financing depends on answering sustainability data requests accurately and on time.');
+  return L;
+}
+function altLines(s){
+  var L=[];
+  L.push('- Do nothing: '+money(s,s.nothing)+' over the same period, with the same manual process and no audit trail.');
+  if(on('a_wait'))L.push('- Wait a year: costs another '+money(s,s.today)+' and we enter the next cycle with no history in a controlled system. Requests from customers, investors and auditors do not pause when a deadline moves.');
+  if(on('a_hire'))L.push('- Hire one more person: '+money(s,s.hireTotal)+' over the same period. Adds capacity, but the data still lives in spreadsheets and the key-person risk grows.');
+  if(on('a_dw'))L.push('- Use our data warehouse or BI tool: it stores and charts data, but it does not hold the reporting standards, send requests to contributors, track approvals or keep the evidence an auditor asks for. The platform can feed the warehouse.');
+  if(on('a_erp'))L.push('- Use our ERP vendor\'s module: [add the result of your comparison: frameworks covered, data from outside the ERP, audit trail, IT effort to configure].');
+  if(on('a_build'))L.push('- Build it in-house: needs IT time taken from other projects, and we would own the upkeep each time a reporting standard changes.');
+  if(on('a_consult'))L.push('- Keep using consultants: '+money(s,s.consult*s.years)+' over the same period, and the method and evidence stay outside the company.');
+  return L;
+}
+function srcLines(kind){
+  if(!on('use_src'))return [];
+  var L=['WHAT OUTSIDE RESEARCH SAYS'];
+  if(kind==='cfo'){
+    L.push('- 51% of executives rank financial benefit as the top factor in sustainability investment decisions (Deloitte 2026 C-suite Sustainability Report, 2,156 executives).');
+    L.push('- More than 60% of companies put more resources and senior leadership time into sustainability reporting in the past year (PwC Global Sustainability Reporting Survey 2025, 496 companies).');
+    L.push('- 75% of large companies obtained outside assurance on sustainability disclosures in 2024 (IFAC, AICPA and CIMA, The State of Play, June 2026).');
+  }else{
+    L.push('- 75% of large companies obtained outside assurance on sustainability disclosures in 2024, most of it limited assurance (IFAC, AICPA and CIMA, The State of Play, June 2026).');
+    L.push('- Nearly 50 jurisdictions are on the way to using the ISSB sustainability disclosure standards (IFRS Foundation, November 2026).');
+    L.push('- COSO, whose framework underpins financial reporting controls, has published guidance for applying the same controls to sustainability data (2023).');
+    L.push('- More than two-thirds of companies that had already reported said the data gave them value beyond compliance (PwC Global Sustainability Reporting Survey 2025).');
+  }
+  L.push('');
+  return L;
+}
+
+function docCfo(s){
+  var co=val('company','[Company]'), v=val('vendor','the platform'), L=[];
+  L.push('BUSINESS CASE: SUSTAINABILITY DATA PLATFORM');
+  L.push(co+'  |  Prepared by '+val('author','[Name, role]')+'  |  '+longDate(new Date()));
+  L.push('');
+  L.push('THE ASK');
+  L.push('Approve '+money(s,s.fee)+' per year for '+v+' for '+yrs(s)+(s.impl?', plus '+money(s,s.impl)+' one-time setup':'')+'. Total commitment: '+money(s,s.cost)+'. Contract to be signed by '+signDate()+'.');
+  L.push('');
+  L.push('WHY NOW');
+  triggers().forEach(function(t){L.push('- '+t)});
+  L.push('');
+  L.push('WHAT REPORTING COSTS US TODAY (per year)');
+  L.push('- Core team time: '+hrs(s.coreHours)+' hours = '+money(s,s.coreCost));
+  L.push('- Time from contributors across the business: '+hrs(s.conHours)+' hours = '+money(s,s.conCost));
+  if(s.audHours)L.push('- Audit and assurance preparation: '+hrs(s.audHours)+' hours = '+money(s,s.audCost));
+  L.push('- Consultants: '+money(s,s.consult));
+  L.push('- Current tools: '+money(s,s.tools));
+  L.push('- Total: '+money(s,s.today));
+  L.push('');
+  L.push('1. TIME AND MONEY (counted in the result)');
+  L.push('- '+pct(s.pTime)+' of reporting time saved: '+hrs(s.hoursBack)+' hours = '+money(s,s.saveTime)+' a year');
+  L.push('- '+pct(s.pConsult)+' less consultant spend: '+money(s,s.saveConsult)+' a year');
+  L.push('- Current tools '+(s.retire?'retired: '+money(s,s.saveTools)+' a year':'kept: no saving counted'));
+  L.push('- Savings over '+yrs(s)+': '+money(s,s.gross));
+  L.push('- Platform cost over '+yrs(s)+': '+money(s,s.cost));
+  L.push('- Net: '+money(s,s.net));
+  L.push('- If savings on time and consultants are half what we assumed: '+money(s,s.halfNet));
+  L.push('- '+breakevenLine(s));
+  L.push('');
+  var r=riskLines(s);
+  if(r.length){L.push('2. RISK AND REVENUE (not counted in the result)');r.forEach(function(x){L.push(x)});L.push('');}
+  L.push('ALTERNATIVES WE CONSIDERED');
+  altLines(s).forEach(function(x){L.push(x)});
+  L.push('');
+  L.push('RISKS OF THE PROJECT AND HOW WE LIMIT THEM');
+  L.push('- Savings arrive slower than planned: the half-savings line shows the downside. We will track hours and consultant spend each quarter.');
+  L.push('- Adoption: contributors get a guided request instead of a spreadsheet. We will pilot with one business unit first.');
+  L.push('- Security and data: IT and security review happens before signature. See the timeline.');
+  L.push('- Timing: setup is planned to finish before the next data collection starts.');
+  L.push('');
+  srcLines('cfo').forEach(function(x){L.push(x)});
+  L.push('ASSUMPTIONS');
+  L.push('Hours and costs are our own estimates at a loaded rate of '+money(s,s.rate)+' per hour. Savings rates are assumptions, not vendor guarantees. Time saved is capacity returned to the team, not a cut in headcount. Risk and revenue figures are shown for context and are not part of the net result.');
+  return L.join('\n');
+}
+function docBoard(s){
+  var co=val('company','[Company]'), v=val('vendor','the platform'), L=[];
+  L.push('BOARD BRIEF: SUSTAINABILITY DATA AND REPORTING');
+  L.push(co+'  |  '+longDate(new Date()));
+  L.push('');
+  L.push('DECISION REQUESTED');
+  L.push('Approve investment in a sustainability data platform ('+v+'): '+money(s,s.cost)+' over '+yrs(s)+'.');
+  L.push('');
+  L.push('WHY THE BOARD SHOULD CARE');
+  L.push('- Sustainability disclosures are moving to the same standard of evidence as financial reporting. Directors sign off on them.');
+  triggers().slice(0,3).forEach(function(t){L.push('- '+t)});
+  L.push('');
+  L.push('WHERE WE ARE TODAY');
+  L.push('- About '+hrs(s.hours)+' hours a year go into collecting, checking and evidencing this data by hand, across '+hrs(num('core_n')+num('con_n'))+' people.');
+  L.push('- The process costs about '+money(s,s.today)+' a year including consultants and tools.');
+  L.push('- Numbers move through spreadsheets and email. There is no single record of who entered, changed or approved a figure.');
+  L.push('');
+  L.push('WHAT THE PLATFORM GIVES US');
+  L.push('- Compliance: one controlled source for sustainability data, with an audit trail for every number.');
+  L.push('- Efficiency: data collected once and reused across each framework and request.');
+  L.push('- Insight and risk: less dependence on individual people and outside consultants, and data management can use during the year.');
+  L.push('');
+  L.push('COST AND RETURN');
+  L.push('- Cost: '+money(s,s.fee)+' per year'+(s.impl?' plus '+money(s,s.impl)+' setup':'')+'.');
+  L.push('- Management estimate of savings: '+money(s,s.save)+' per year. Net over the term: '+money(s,s.net)+'.');
+  L.push('- Cautious case, with half the savings: '+money(s,s.halfNet)+'.');
+  riskLines(s).forEach(function(x){L.push(x.replace('- Risk: a','- Exposure not counted above: a').replace('- Revenue: about','- Also not counted: about'))});
+  L.push('');
+  srcLines('board').forEach(function(x){L.push(x)});
+  L.push('OVERSIGHT');
+  L.push('- Owner: '+val('author','[Name, role]')+'.');
+  L.push('- Reviews before signature: finance, IT and security, legal, procurement.');
+  L.push('- Progress reported to the board or its committee after the first reporting cycle on the platform.');
+  L.push('');
+  L.push('Figures are management estimates.');
+  return L.join('\n');
+}
+function docMemo(s){
+  var v=val('vendor','the platform'), t=triggers(), who=approver(), L=[], r=[];
+  L.push('Subject: Decision needed by '+signDate()+': sustainability data platform');
+  L.push('');
+  L.push('Hi [name],');
+  L.push('');
+  L.push('I need a decision from '+who+' on a sustainability data platform. The short version:');
+  L.push('');
+  L.push('The problem. '+t[0]+(t[1]?' '+t[1]:''));
+  L.push('');
+  L.push('What it costs us now. About '+money(s,s.today)+' a year: '+hrs(s.hours)+' hours of staff time, plus consultants and tools.');
+  L.push('');
+  L.push('The proposal. '+v+', at '+money(s,s.fee)+' a year for '+yrs(s)+(s.impl?' and '+money(s,s.impl)+' to set up':'')+'.');
+  L.push('');
+  L.push('The return. I estimate savings of '+money(s,s.save)+' a year, so '+money(s,s.net)+' net over the term. If the savings are half that, the result is '+money(s,s.halfNet)+'. '+beLine(s));
+  if(s.riskYear>0)r.push('a late or corrected report would cost us about '+money(s,s.riskCost));
+  if(s.rev>0)r.push('about '+money(s,s.rev)+' a year of revenue or financing depends on this data');
+  if(r.length){L.push('');L.push('Not in those numbers: '+r.join(', and ')+'.');}
+  L.push('');
+  var alt=['doing nothing ('+money(s,s.nothing)+' over the same period, same risks)'];
+  if(on('a_hire'))alt.push('hiring one more person ('+money(s,s.hireTotal)+', and the data stays in spreadsheets)');
+  if(on('a_wait'))alt.push('waiting a year (another '+money(s,s.today)+' with nothing fixed)');
+  L.push('What I looked at instead. '+cap(alt.join('; '))+'.');
+  L.push('');
+  L.push('What I need. Budget approval by '+pathDates().budgetEnd+' so the security, legal and procurement reviews can finish before '+signDate()+'.');
+  L.push('');
+  L.push('I would like 30 minutes to walk you through the one-page case and test the assumptions with you. Does this week work?');
+  L.push('');
+  L.push('Thanks,');
+  L.push(val('author','[Name]'));
+  return L.join('\n');
+}
+function docObj(s){
+  var v=val('vendor','the platform'), L=[];
+  function qa(q,a){L.push('Q: '+q);L.push('A: '+a);L.push('')}
+  L.push('QUESTIONS YOU WILL GET, WITH YOUR ANSWERS');
+  L.push('Practise these out loud. Fill in the brackets.');
+  L.push('');
+  L.push('FROM FINANCE');
+  qa('Is this in the budget?','[Say where the money comes from: existing budget line, consultant budget moved across, shared with IT, or a new request.] The cost is '+money(s,s.fee)+' a year against '+money(s,s.today)+' we already spend on the manual process.');
+  qa('What do we get back?',money(s,s.save)+' a year on my assumptions, '+money(s,s.net)+' net over '+yrs(s)+'. '+beLine(s));
+  qa('What if the savings do not show up?','With half the savings the result is '+money(s,s.halfNet)+'. The audit trail and the lower key-person risk are there from the first cycle either way.');
+  qa('Is the time saved real money?','No headcount is cut. The '+hrs(s.hoursBack)+' hours a year go back to analysis and to the business units. Consultant and tool savings are cash.');
+  if(s.riskYear>0)qa('How did you get the risk figure?','It is my estimate: '+money(s,s.riskCost)+' for one late or corrected report, at a '+pct(s.riskP)+' chance a year. I kept it out of the net result so the case stands without it.');
+  qa('Can we get a better price?','[Note what you have asked the vendor: multi-year terms, phased modules, payment timing.] I compared the total cost over the term, not only year one.');
+  if(on('a_hire'))qa('Why not just hire someone?','One more person costs '+money(s,s.hireTotal)+' over the same period. It adds hands, but the data stays in spreadsheets and auditors still cannot trace it.');
+  if(on('a_wait'))qa('Rules keep getting delayed. Why not wait a year?','Some deadlines have moved, but the requests have not slowed. In PwC\'s 2025 survey of 496 companies, more than half said pressure for sustainability data rose in the past year. Waiting costs another '+money(s,s.today)+' and we start the next cycle with nothing fixed.');
+  if(on('a_consult'))qa('Our consultants handle this. Why change?','They cost '+money(s,s.consult)+' a year and the method and evidence sit with them. We would still use advisers for judgement, and stop paying them to move data around.');
+  L.push('FROM IT AND SECURITY');
+  qa('Where is the data hosted and who can see it?','[Ask '+v+' for hosting region, access controls and certifications. Attach their security pack.]');
+  if(on('a_dw'))qa('We already have a data warehouse. Why another tool?','The warehouse stores and charts data. It does not hold the reporting standards, send requests to contributors, track approvals or keep audit evidence. [Confirm with '+v+' how data exports to our warehouse so we keep one place for analysis.]');
+  if(on('a_erp'))qa('Our ERP vendor has a sustainability module. Why not use that?','[Give the result of your comparison: frameworks covered and how fast they are updated, data that lives outside the ERP such as sites, suppliers and HR, the audit trail, and how much IT time it takes to configure.]');
+  if(on('a_build'))qa('Could we build this ourselves?','We could, but IT would own it for good: every change to a reporting standard becomes our development work. [Add IT\'s estimate of build and upkeep time.]');
+  qa('How does it connect to our systems?','[List the systems you need: ERP, HR, energy and utility data. Ask which have ready-made connections and which need a file upload.]');
+  qa('Does it use AI, and on what data?','[Ask which features use AI, which model, where it runs, whether our data trains any model, and whether features can be switched off. See the IT and security pre-read.]');
+  qa('How much of our time does setup take?','[Get the vendor\'s implementation plan with hours needed from IT.] Setup is planned for '+num('w_impl')+' weeks after signing.');
+  L.push('FROM PROCUREMENT AND LEGAL');
+  qa('Who is sponsoring this?','[Name your executive sponsor and the person who will own the platform day to day.]');
+  qa('Did you look at other vendors?','[Name the alternatives you reviewed and the criteria: frameworks covered, audit trail, ease for contributors, security, total cost.]');
+  qa('What are the contract terms?','[Term, renewal, price increases, exit and data return, liability, service levels.] Legal review is planned for '+num('w_legal')+' weeks.');
+  L.push('FROM THE BOARD OR EXECUTIVES');
+  qa('Why now and not next year?',triggers()[0]);
+  qa('What is the risk of doing nothing?','We keep spending '+money(s,s.today)+' a year on a process that cannot pass assurance and depends on a few people.'+(s.riskYear>0?' One late or corrected report would cost about '+money(s,s.riskCost)+'.':''));
+  qa('Is anyone like us using it?','[Name the reference customer you spoke to and what you learned.]');
+  qa('Who is accountable?',val('author','[Name, role]')+'. Progress is reported after the first cycle on the platform.');
+  return L.join('\n').trim();
+}
+function docIt(s){
+  var v=val('vendor','the vendor'), L=[];
+  L.push('IT AND SECURITY PRE-READ');
+  L.push('Send this to your IT and security contacts before the review starts. It lists what they are likely to ask so '+v+' can answer once, in writing.');
+  L.push('');
+  L.push('WHAT WE ARE BUYING');
+  L.push('A cloud platform to collect, check, approve and report sustainability data. About '+hrs(num('core_n')+num('con_n'))+' people will use it. Decision needed by '+signDate()+'.');
+  L.push('');
+  L.push('HOSTING AND DATA');
+  L.push('[ ] Hosting provider and region. Can data stay in our required country or region?');
+  L.push('[ ] Sub-processors and where they are');
+  L.push('[ ] Encryption in transit and at rest');
+  L.push('[ ] Backups: how often, where they are kept, and how service is restored if the main cloud provider is down');
+  L.push('[ ] Data retention, deletion and return when the contract ends');
+  L.push('');
+  L.push('ACCESS');
+  L.push('[ ] Single sign-on with our identity provider');
+  L.push('[ ] Roles and permissions, including for outside users such as auditors');
+  L.push('[ ] Network requirements, such as allowlisting');
+  L.push('[ ] Activity logs: who entered, changed and approved each value');
+  L.push('');
+  L.push('THE VENDOR\'S OWN CONTROLS');
+  L.push('[ ] Current independent security reports, for example SOC 2 or ISO 27001');
+  L.push('[ ] Latest penetration test summary');
+  L.push('[ ] Incident response and breach notification terms');
+  L.push('[ ] Business continuity and uptime commitments');
+  L.push('');
+  L.push('INTEGRATION');
+  L.push('[ ] Systems we need to connect: [ERP, HR, energy and utility data, other]');
+  L.push('[ ] Method for each: ready-made connection, API or file upload');
+  L.push('[ ] Who builds and maintains each connection');
+  L.push('[ ] Export to our own data warehouse or BI tool');
+  L.push('');
+  L.push('AI FEATURES');
+  L.push('[ ] Which features use AI, and can each be switched off');
+  L.push('[ ] Which model is used and where it runs');
+  L.push('[ ] Whether our data is used to train any model');
+  L.push('[ ] How outputs are tested for errors and bias, and where a person reviews them');
+  L.push('[ ] How the vendor governs AI, for example against ISO/IEC 42001 or the NIST AI Risk Management Framework');
+  L.push('');
+  L.push('WHAT WE NEED FROM IT');
+  L.push('- Your security questionnaire, now, so '+v+' can complete it before the review window of '+num('w_sec')+' weeks');
+  L.push('- A named reviewer and a rough estimate of your time');
+  L.push('- One person in the session with '+approver()+' to answer security questions live');
+  return L.join('\n');
+}
+function docAsks(s){
+  var v=val('vendor','the vendor'), L=[];
+  L.push('WHAT TO ASK '+v.toUpperCase()+' FOR');
+  L.push('A good vendor will help you build the case. Ask for these in one email.');
+  L.push('');
+  L.push('TO BUILD THE CASE');
+  L.push('1. A working session to build the numbers together, using our figures');
+  L.push('2. A one-page summary written for '+approver());
+  L.push('3. A session with our decision-maker to present the case and answer questions');
+  L.push('4. A call with a customer of similar size and sector');
+  L.push('');
+  L.push('TO PASS THE REVIEWS');
+  L.push('5. Their security pack, and our security questionnaire completed in writing');
+  L.push('6. Written answers on AI features and data use');
+  L.push('7. A technical contact to join our IT review');
+  L.push('8. The contract, data processing terms and service levels, sent early');
+  L.push('');
+  L.push('TO PLAN THE WORK');
+  L.push('9. An implementation plan with dates, their hours and ours, by team');
+  L.push('10. Which of our frameworks and requests are covered on day one');
+  L.push('11. How the first reporting cycle on the platform will run, and who supports us');
+  L.push('');
+  L.push('ON PRICE');
+  L.push('12. Total cost over '+yrs(s)+', including setup, extra modules, extra users and any yearly increase');
+  L.push('13. Options: multi-year terms, starting with fewer modules, payment timing');
+  return L.join('\n');
+}
+function pathDates(){
+  var d=new Date(($('sign').value||defaultSign())+'T12:00:00'); if(isNaN(d))d=new Date(defaultSign()+'T12:00:00');
+  function back(from,w){var x=new Date(from);x.setDate(x.getDate()-Math.round(w*7));return x}
+  var rev=Math.max(num('w_sec'),num('w_legal'),num('w_proc'));
+  var revStart=back(d,rev), budStart=back(revStart,num('w_budget'));
+  var live=new Date(d);live.setDate(live.getDate()+Math.round(num('w_impl')*7));
+  var c=$('collect').value?new Date($('collect').value+'T12:00:00'):null; if(c&&isNaN(c))c=null;
+  return {sign:d,revStart:revStart,budStart:budStart,budgetEnd:longDate(revStart),late:budStart<new Date(),
+    sec:back(d,num('w_sec')),legal:back(d,num('w_legal')),proc:back(d,num('w_proc')),live:live,collect:c};
+}
+function signDate(){return longDate(pathDates().sign)}
+function gaps(){return READY.filter(function(r){return !on(r[0])})}
+function docPath(s){
+  var p=pathDates(), L=[], g=gaps();
+  L.push('TIMELINE AND NEXT STEPS');
+  L.push('Working back from a signed contract on '+longDate(p.sign)+'.');
+  L.push('');
+  L.push('1. Send the business case to '+approver()+' by '+longDate(p.budStart)+'.');
+  L.push('2. Budget approved by '+longDate(p.revStart)+' ('+num('w_budget')+' weeks).');
+  L.push('3. Reviews run side by side after budget approval:');
+  L.push('   - IT and security: start by '+longDate(p.sec)+' ('+num('w_sec')+' weeks)');
+  L.push('   - Legal: start by '+longDate(p.legal)+' ('+num('w_legal')+' weeks)');
+  L.push('   - Procurement: start by '+longDate(p.proc)+' ('+num('w_proc')+' weeks)');
+  L.push('4. Contract signed on '+longDate(p.sign)+'.');
+  L.push('5. Setup complete around '+longDate(p.live)+' ('+num('w_impl')+' weeks after signing).');
+  L.push('');
+  if(p.late)L.push('WARNING: the first step is already in the past. Move the signing date, or ask to run reviews before budget approval.');
+  if(p.collect){
+    if(p.live>p.collect)L.push('WARNING: setup ends after your next data collection starts on '+longDate(p.collect)+'. Sign earlier, shorten setup with the vendor, or plan to run this cycle the old way.');
+    else L.push('Setup ends before your next data collection starts on '+longDate(p.collect)+'.');
+  }else L.push('Check the setup period does not land on your busiest reporting months. Teams have little time for a new system then.');
+  L.push('');
+  L.push('YOUR NEXT STEPS ('+(READY.length-g.length)+' of '+READY.length+' done)');
+  if(!g.length)L.push('Everything on the readiness list is in place. Send the case.');
+  g.forEach(function(r,i){L.push((i+1)+'. '+r[1])});
+  L.push('');
+  L.push('WHAT TO HAVE READY');
+  L.push('- For finance: the one-page case and the cost over the full term.');
+  L.push('- For IT and security: the pre-read, the vendor security pack, the list of systems to connect.');
+  L.push('- For legal: the vendor contract, data processing terms, exit and data return.');
+  L.push('- For procurement: the quote, your sponsor\'s name, the vendors compared and why this one.');
+  return L.join('\n');
+}
+var NOTES={cfo:'One page for the person who controls the budget.',board:'Risk first, numbers second. For a board or committee pack.',memo:'A short email to the person who decides.',obj:'Built from what you ticked in step 1. Fill in the brackets.',it:'Send before the security review starts.',asks:'One email to your vendor contact.',path:'Dates worked back from signature, plus the gaps from step 6.',all:'All seven documents in one block.'};
+var ORDER=['cfo','board','memo','obj','it','asks','path'];
+function build(k,s){
+  var F={cfo:docCfo,board:docBoard,memo:docMemo,obj:docObj,it:docIt,asks:docAsks,path:docPath};
+  if(F[k])return F[k](s);
+  var sep='\n\n'+new Array(41).join('=')+'\n\n';
+  return ORDER.map(function(x){return F[x](s)}).join(sep);
+}
+function subject(){return {cfo:'Business case: sustainability data platform',board:'Board brief: sustainability data and reporting',memo:'Decision needed: sustainability data platform',obj:'Questions and answers: sustainability data platform',it:'IT and security pre-read: sustainability data platform',asks:'Requests ahead of our decision',path:'Timeline and next steps: sustainability data platform',all:"Champion's kit: sustainability data platform"}[current]}
+
+function render(){
+  var s=calc();
+  $('p_time_v').textContent=pct(s.pTime); $('p_consult_v').textContent=pct(s.pConsult);
+  $('n_years_l').textContent='over '+yrs(s);
+  $('n_net').textContent=money(s,s.net); $('n_net_l').textContent='net after platform cost. Counted.';
+  $('n_risk').textContent=s.riskYear>0?money(s,s.riskYear):'Not set'; $('n_risk_l').textContent=s.riskYear>0?'exposure per year. Not counted.':'add in step 4';
+  $('n_rev').textContent=s.rev>0?money(s,s.rev):'Not set'; $('n_rev_l').textContent=s.rev>0?'per year depends on this data. Not counted.':'add in step 4';
+  var max=Math.max(s.gross,s.cost,s.nothing,s.hireTotal,1), rows=[['Do nothing',s.nothing,1],['Hire one person',s.hireTotal,1],['Platform cost',s.cost,1],['Savings assumed',s.gross,0]];
+  var b=$('bars'); b.textContent='';
+  rows.forEach(function(r){var d=document.createElement('div');d.className='bar'+(r[2]?' cost':'');var l=document.createElement('span');l.textContent=r[0];var i=document.createElement('i');i.style.width=Math.max(1,r[1]/max*100)+'%';var w=document.createElement('div');w.appendChild(i);var u=document.createElement('u');u.textContent=money(s,r[1]);d.appendChild(l);d.appendChild(w);d.appendChild(u);b.appendChild(d)});
+  var v=$('verdict');
+  if(s.net>=0&&s.halfNet>=0){v.className='verdict good';v.textContent='Holds up even if savings are half what you assumed ('+money(s,s.halfNet)+').'}
+  else if(s.net>=0){v.className='verdict good';v.textContent='Positive on your assumptions. With half the savings it turns to '+money(s,s.halfNet)+', so be ready to defend the savings rate'+(s.riskYear>0||s.rev>0?' and lean on the risk and revenue lines.':'.')}
+  else{v.className='verdict bad';v.textContent='Savings alone do not cover the cost on these inputs. Lead with assurance, risk and revenue, or revisit the scope and price.'}
+  var g=gaps(), done=READY.length-g.length;
+  $('r_score').textContent=done+' of '+READY.length;
+  $('r_bar').style.width=(done/READY.length*100)+'%';
+  var rn=$('r_next'); rn.textContent='';
+  var lead=document.createElement('b'); lead.textContent=g.length?'Do next: ':'Ready. ';
+  rn.appendChild(lead); rn.appendChild(document.createTextNode(g.length?g[0][1]:'Everything on the list is in place. Send the case.'));
+  $('doc').value=build(current,s);
+  $('doc_note').textContent=NOTES[current];
+  mailHref();
+}
+function mailHref(){
+  var to=$('mailto').value.trim(), body=$('doc').value, sub=subject();
+  var short=encodeURIComponent(body).length<1700;
+  var b=short?body:'[The document was copied. Paste it here.]';
+  ($('email')||document.createElement('a')).href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(b);
+  return short;
+}
+function say(m){$('status').textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){$('status').textContent=''},6000)}
+function copyDoc(done){
+  var ta=$('doc');
+  function fallback(){ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
+  try{navigator.clipboard.writeText(ta.value).then(function(){done(true)},fallback)}catch(e){fallback()}
+}
+
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+$('form').addEventListener('input',function(){save();render()});
+$('form').addEventListener('change',function(){save();render()});
+$('doc').addEventListener('input',mailHref);
+$('mailto').addEventListener('input',function(){save();mailHref()});
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(btn){
+  btn.addEventListener('click',function(){
+    current=btn.dataset.doc;
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',String(x===btn))});
+    render();
+  });
+});
+$('copy').addEventListener('click',function(){copyDoc(function(ok){say(ok?'Copied. Paste it into a document, slide or email.':'Could not copy automatically. The text is selected: press Ctrl+C or Cmd+C.')})});
+($('email')||document.createElement('a')).addEventListener('click',function(){
+  var short=mailHref();
+  if(short){say('Opening a draft in your email app. If nothing opens, use Copy and paste it into a new email.')}
+  else{copyDoc(function(ok){say(ok?'Copied. A draft is opening in your email app: paste the text into it. If nothing opens, paste into a new email.':'This document is too long to pass to your email app. Select the text, copy it and paste it into a new email.')})}
+});
+$('reset').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}apply(DEFAULTS);$('sign').value=defaultSign();render();say('Inputs cleared. Example figures are back.')});
+var framed=true;try{framed=window.self!==window.top}catch(e){}
+if(!framed&&typeof window.print==='function'){$('print').hidden=false;$('print').addEventListener('click',function(){window.print()})}
+
+load();(function(){try{var q=new URLSearchParams(location.search);if(q.get('from')!=='workload-calculator')return;
+var C={USD:'$',EUR:'€',GBP:'£',CAD:'CA$',CHF:'CHF '},n=0;if(C[q.get('cur')]){$('cur').value=C[q.get('cur')]}
+['rate','con_n','con_h','consult'].forEach(function(k){var v=parseFloat(q.get(k));if(isFinite(v)&&v>=0&&v<1e9){$(k).value=v;n++}});
+if(n){save();setTimeout(function(){say('Figures from the Workload Calculator are filled in: rate, people who send in data, their hours, and consultant fees. Check the rest.')},60)}
+try{history.replaceState(null,'',location.pathname)}catch(e){}}catch(e){}})();render();
+})();
+</script>
+<style>
+@media print{.mast-side,.steps,.nums,.readybox,.tabs,.doc-h,.mailrow,.status,.fine{display:none!important}.grid{display:block;padding:0}.out{position:static}.docs{border:0;padding:0}#doc{border:0;min-height:0;height:auto;field-sizing:content;font-size:12pt}}
+</style>
+<style>.nvx{background:#000140;color:#fbfdff;font:16px/1.5 "DM Sans","Helvetica Neue",Arial,sans-serif;padding:40px 0;margin:0}.nvx *{box-sizing:border-box}.nvx-in{max-width:1160px;margin:0 auto;padding:0 24px}.nvx-top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}.nvx h2{font:500 24px/1.2 Poppins,"Helvetica Neue",Arial,sans-serif;margin:0;color:#fbfdff}.nvx a{color:#fbfdff}.nvx-all{font-weight:700}.nvx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1000px){.nvx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.nvx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.nvx-grid{grid-template-columns:1fr}}.nvx-card{display:flex;flex-direction:column;gap:6px;background:#0d1158;border:1px solid #2a2f7a;border-radius:16px;padding:20px;text-decoration:none;transition:border-color .27s,background .27s}.nvx-card:hover{border-color:#7ad2a5;background:#141a6b}.nvx-step{font:600 12px Poppins,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7ad2a5}.nvx-card strong{font:500 19px Poppins,Arial,sans-serif}.nvx-card span.nvx-d{color:#ccdaed;font-size:15px}.nvx-next{border-color:#7ad2a5}.nvx-proof{margin:22px 0 0;padding:14px 16px;border-left:3px solid #7ad2a5;background:#0d1158;border-radius:0 12px 12px 0;color:#fbfdff;font-size:15px}.nvx-proof span{display:block;font:600 12px Poppins,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7ad2a5;margin-bottom:2px}.nvx-proof a{font-weight:700;white-space:nowrap}.nvx-about{margin:18px 0 0;color:#ccdaed;font-size:15px;line-height:1.9}.nvx-all{display:inline-block;padding:6px 0}.nvx-about a{font-weight:700}@media print{.nvx{display:none}}</style>
+<aside class="nvx" aria-label="More free tools from Novisto"><div class="nvx-in"><div class="nvx-top"><h2>More free tools from Novisto</h2><a class="nvx-all" href="https://mattmonsees.com/work/novisto-apps/">Open the Novisto App Center →</a></div><div class="nvx-grid"><a class="nvx-card nvx-next" href="https://mattmonsees.com/work/novisto-apps/reporting-checker/"><span class="nvx-step">Suggested next · Know what applies</span><strong>Reporting checker</strong><span class="nvx-d">Which reporting rules and frameworks apply to you?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/esg-rfp-builder/"><span class="nvx-step">Choose a platform</span><strong>RFP and scorecard builder</strong><span class="nvx-d">Run a fair ESG software selection, from RFP to scorecard.</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/carbon-price-exposure/"><span class="nvx-step">Price the risk</span><strong>Carbon price exposure</strong><span class="nvx-d">What could a carbon price cost you?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/pcaf-scorer/"><span class="nvx-step">Score your data</span><strong>PCAF data quality scorer</strong><span class="nvx-d">How good is your financed emissions data?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/nature-exposure/"><span class="nvx-step">Start on nature</span><strong>Nature exposure screen</strong><span class="nvx-d">How does a business like yours depend on and affect nature?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/disclosure-defenders/"><span class="nvx-step">Take a break</span><strong>Disclosure Defenders</strong><span class="nvx-d">The arcade game for sustainability teams.</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/workload-calculator/"><span class="nvx-step">Size the workload</span><strong>Ratings &amp; Questionnaire Workload Calculator</strong><span class="nvx-d">What do ratings and questionnaires cost you each year?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/framework-crosswalk/"><span class="nvx-step">Find the overlap</span><strong>Framework Crosswalk</strong><span class="nvx-d">How much of your reporting is the same data, asked for again?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/assurance-readiness/"><span class="nvx-step">Get audit-ready</span><strong>Assurance Readiness Check</strong><span class="nvx-d">If an auditor walked in next quarter, would your numbers hold up?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/scope3-screener/"><span class="nvx-step">Scope your Scope 3</span><strong>Scope 3 category screener</strong><span class="nvx-d">Which Scope 3 categories matter for your business?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/dma-starter/"><span class="nvx-step">Decide what matters</span><strong>Double Materiality Starter</strong><span class="nvx-d">Get to a first draft of your double materiality assessment.</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/maturity-check/"><span class="nvx-step">See where you stand</span><strong>Maturity check</strong><span class="nvx-d">How mature is your sustainability programme?</span></a><a class="nvx-card" href="https://mattmonsees.com/work/novisto-apps/esrs-navigator/"><span class="nvx-step">Know what to collect</span><strong>Revised ESRS Datapoint Navigator</strong><span class="nvx-d">What changed in the revised ESRS, and what can you stop collecting?</span></a></div><p class="nvx-proof"><span>Customer story</span> A leading financial firm halved its ESG data collection time with Novisto. <a href="https://novisto.com/customerstories/financial-services-esg-data-governance?utm_source=app-center&amp;utm_medium=tool&amp;utm_campaign=champions-kit&amp;utm_content=strip-story" target="_blank" rel="noopener">Read the story</a></p><p class="nvx-about">Novisto is AI-powered sustainability management software for ESG reporting, carbon, risk and performance. <a href="https://novisto.com/lp/book-a-demo?utm_source=app-center&amp;utm_medium=tool&amp;utm_campaign=champions-kit&amp;utm_content=strip-demo" target="_blank" rel="noopener">Book a demo</a> · <a href="https://novisto.com/company/contact?utm_source=app-center&amp;utm_medium=tool&amp;utm_campaign=champions-kit&amp;utm_content=strip-contact" target="_blank" rel="noopener">Talk to an expert</a></p></div></aside>
+</body>
+</html>

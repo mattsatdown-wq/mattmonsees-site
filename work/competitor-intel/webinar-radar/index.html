@@ -1,0 +1,218 @@
+<!doctype html><html><head>
+<link rel="canonical" href="https://mattmonsees.com/work/competitor-intel/webinar-radar/"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;min-height:44px;background:#F3F1EA;color:#161616;border-bottom:1px solid #161616;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase"><a href="/" style="color:inherit;text-decoration:none">← mattmonsees.com</a><span><a href="/work/competitor-intel/webinar-radar/" style="color:inherit">Webinar radar</a> · <a href="/work/competitor-intel/gated-content-atlas/" style="color:inherit">Gated content atlas</a></span></div>
+
+<title>Competitor Webinar Radar (example)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* Layout: weekly rows with seven day columns on desktop, stacked non-empty days on phones. In the live build a weekly scheduled task added webinars to a database; this portfolio copy embeds illustrative example data. */
+:root{
+  --bg:#f2f7fb; --surface:#ffffff; --ink:#000140; --muted:#4f4f78; --line:#ccdaed;
+  --real:#004fac; --real-soft:#eaf2fc; --gap:#b3202f; --gap-soft:#fff1f2; --today:#004fac;
+  --hi:#004fac; --mid:#7a4f00; --lo:#4f4f78; --coral:#f65966; --coral-ink:#c8283a;
+  --d-display:"Poppins",system-ui,sans-serif; --d-body:"DM Sans",system-ui,sans-serif; --d-mono:"DM Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#050a22; --surface:#0c1334; --ink:#eef3ff; --muted:#a9b4d9; --line:#243263;
+  --real:#7db2ff; --real-soft:#10244f; --gap:#ff8f99; --gap-soft:#3a1420; --today:#8bbcff;
+  --hi:#7db2ff; --mid:#f0c46a; --lo:#a9b4d9; --coral:#ff7a85; --coral-ink:#ff7a85; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#050a22; --surface:#0c1334; --ink:#eef3ff; --muted:#a9b4d9; --line:#243263;
+  --real:#7db2ff; --real-soft:#10244f; --gap:#ff8f99; --gap-soft:#3a1420; --today:#8bbcff;
+  --hi:#7db2ff; --mid:#f0c46a; --lo:#a9b4d9; --coral:#ff7a85; --coral-ink:#ff7a85; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--d-body);padding-inline:16px;padding-block:24px 48px;line-height:1.45}
+.wrap{max-width:1320px;margin-inline:auto}
+h1{font-family:var(--d-display);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);max-width:72ch;margin:0 0 8px}
+.status{font:400 12px var(--d-mono);color:var(--muted);margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-block:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12px var(--d-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--today);outline-offset:2px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.k-real{background:var(--real-soft);border:1px solid var(--real)}
+.k-gap{background:var(--gap-soft);border:1px dashed var(--gap)}
+.month{margin-block:32px}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.mh h2{font-family:var(--d-display);font-size:1.6rem;margin:0}
+.mh span{font:500 12px var(--d-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.week{margin-block:20px}
+.day.out{background:transparent;border-color:transparent}
+.day.out .dn{opacity:.6}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+.wh h2{font-family:var(--d-display);font-size:1.15rem;margin:0}
+.wh span{font:400 12px var(--d-mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:80px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.day.off{background:transparent;border-style:dashed;opacity:.55}
+.day.today{border-color:var(--today);box-shadow:0 0 0 1px var(--today)}
+.day.past .ev{opacity:.9}
+.dn{font:500 11px var(--d-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day.today .dn{color:var(--today)}
+.ev{border-radius:6px;padding:8px;font-size:12.5px;background:var(--real-soft);border:1px solid var(--real);min-width:0;overflow-wrap:anywhere}
+.ev.gap{background:var(--gap-soft);border:1px dashed var(--gap)}
+.ev .t{font:500 11px var(--d-mono);color:var(--muted);display:block;margin-bottom:3px}
+.ev .ti{font-weight:600;display:block;color:var(--ink);text-decoration:none}
+.ev a.ti:hover{text-decoration:underline}
+.ev .h{color:var(--muted);display:block;margin-top:3px}
+.badge{display:inline-block;font:500 10px var(--d-mono);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;padding:2px 6px;border-radius:4px;border:1px solid currentColor}
+.b-High{color:var(--hi)} .b-Medium{color:var(--mid)} .b-Low{color:var(--lo)} .b-Gap{color:var(--gap)}
+.ev details{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.ev summary{cursor:pointer;font:500 11px var(--d-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ev .an{display:block;margin-top:6px}
+.ev .an b{display:block;font:500 10px var(--d-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:6px}
+.note{font-size:11.5px;color:var(--muted);display:block;margin-top:6px}
+details.past{margin-block:24px;border-top:1px solid var(--line);padding-top:12px}
+details.past>summary{font:500 13px var(--d-body);cursor:pointer;color:var(--muted)}
+.empty{padding:32px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
+.foot{margin-top:32px;font-size:13px;color:var(--muted);max-width:90ch}
+.foot li{margin-bottom:6px}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .day.off{display:none}
+  .day{min-height:0}
+}
+@media (prefers-reduced-motion:no-preference){.chip{transition:background .15s}}
+/* Identity: navy ink, blue, coral accent, Poppins headings, DM Sans body, pill controls. Plain surfaces keep text high-contrast. */
+.demo-note{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted);margin:0 0 14px;max-width:90ch}
+body{font-family:var(--d-body);font-size:16px}
+h1,.mh h2,.wh h2{font-family:var(--d-display);font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.1}
+.sub{color:var(--muted);font-size:16px}
+.status{font:500 13px var(--d-body);color:var(--muted)}
+.bar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.chip{font:500 13px var(--d-body);border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px}
+.chip:hover{background:var(--real-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.key{font-size:13px;color:var(--muted)}
+.mh{border-bottom:2px solid var(--ink)}
+.mh h2{font-size:1.7rem}
+.mh span,.wh span{font:500 13px var(--d-body);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.wh h2{font-size:1.15rem}
+.day{border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.dn{font:600 12px var(--d-body);letter-spacing:.06em;color:var(--muted)}
+.ev{font-size:14px;line-height:1.4;border-radius:10px;background:var(--real-soft);border:1px solid var(--real);color:var(--ink)}
+.ev.gap{background:var(--gap-soft);border:1px dashed var(--gap)}
+.ev .t{font:600 12px var(--d-body);color:var(--muted)}
+.ev .ti{font-weight:600;color:var(--ink)}
+.ev .h{font-size:13px;color:var(--muted)}
+.badge{font:700 11px var(--d-body);letter-spacing:.05em;border-radius:999px;padding:2px 9px}
+.b-Gap{color:var(--gap)}
+.ev summary{font:600 12px var(--d-body);letter-spacing:.04em;color:var(--muted)}
+.ev .an{font-size:13.5px}
+.ev .an b{font:700 11.5px var(--d-body);letter-spacing:.05em;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+.k-real{background:var(--real-soft);border:1px solid var(--real)}
+.k-gap{background:var(--gap-soft);border:1px dashed var(--gap)}
+.empty{border-radius:12px;font-size:15px}
+.foot{font-size:14px}
+</style>
+<div class="wrap">
+  <h1>Competitor Webinar Radar</h1>
+  <p class="sub">Live webinars from lab automation competitors that matter to life science labs buying liquid handling robots. Each card analyses the business objective and the fit for Opentrons as if Opentrons were hosting it. Dashed cards are fictional Opentrons webinars aimed at ground competitors leave open.</p>
+  <p class="status" id="status">Loading webinars…</p>
+  <p class="demo-note"><b>Illustrative example.</b> Portfolio copy with invented data: the webinars, dates, times and analyses are made up to show how the radar works. They are not real vendor events. The page is fixed at 2026-12-17.</p>
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="Filter by competitor"></div>
+    <button class="chip" id="hi" aria-pressed="false">High fit only</button>
+    <button class="chip" id="exp" aria-pressed="false">Expand all analysis</button>
+    <div class="key"><span><i class="k-real"></i>Competitor webinar</span><span><i class="k-gap"></i>Opentrons content gap (fictional)</span></div>
+  </div>
+  <div id="weeks"></div>
+  <ul class="foot" id="foot"></ul>
+</div>
+<script>
+const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const utc=iso=>{const [y,m,d]=iso.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+const iso=dt=>dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate());
+const monday=dt=>{const x=new Date(dt);x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x};
+const TODAY="2026-12-17"; /* fixed date for this example snapshot */
+const lab=dt=>MON[dt.getUTCMonth()]+" "+dt.getUTCDate();
+let rows=[], meta=null, vendor="all", hiOnly=false, expandAll=false;
+function card(e){
+  const gap=e.kind==="gap";
+  const url=/^https:\/\//.test(e.url||"")?e.url:null;
+  const title=url&&!gap?`<a class="ti" href="${esc(url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:`<span class="ti">${esc(e.title)}</span>`;
+  const rating=gap?"Gap":(e.fit_rating||"");
+  const badge=rating?`<span class="badge b-${esc(rating)}">${gap?"Content gap":esc(rating)+" fit"}</span>`:"";
+  const an=(e.objective||e.fit)?`<details${expandAll?" open":""}><summary>Objective and fit</summary><span class="an"><b>Business objective</b>${esc(e.objective)}<b>Why it fits Opentrons</b>${esc(e.fit)}${gap&&e.gap_reason?`<b>Competitor whitespace</b>${esc(e.gap_reason)}`:""}</span></details>`:"";
+  return `<div class="ev${gap?" gap":""}"><span class="t">${esc(e.time)}</span>${title}<span class="h">${gap?"Proposed by Opentrons (fictional)":esc(e.host||e.vendor)}</span>${badge}${e.note?`<span class="note">${esc(e.note)}</span>`:""}${an}</div>`;
+}
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function weekHtml(ws,list,mk){
+  let cells="";
+  for(let i=0;i<7;i++){
+    const d=new Date(ws);d.setUTCDate(d.getUTCDate()+i);const k=iso(d);
+    const inMonth=k.slice(0,7)===mk;
+    const items=inMonth?list.filter(e=>e.date===k):[];
+    const cls=["day"];if(!items.length)cls.push("off");if(!inMonth)cls.push("out");if(k===TODAY)cls.push("today");if(k<TODAY)cls.push("past");
+    cells+=`<div class="${cls.join(" ")}"><span class="dn">${DOW[i]} ${lab(d)}${k===TODAY?" · today":""}</span>${items.map(card).join("")}</div>`;
+  }
+  const we=new Date(ws);we.setUTCDate(we.getUTCDate()+6);
+  const real=list.filter(e=>e.kind!=="gap").length, gaps=list.filter(e=>e.kind==="gap").length;
+  return `<section class="week"><div class="wh"><h2>Week of ${lab(ws)}</h2><span>${lab(ws)} to ${lab(we)} · ${real} competitor webinars${gaps?" + "+gaps+" gap":""}</span></div><div class="grid">${cells}</div></section>`;
+}
+function monthHtml(mk,all,vis,frozen){
+  const [y,m]=mk.split("-").map(Number);
+  const inM=vis.filter(r=>r.date.slice(0,7)===mk);
+  const realAll=all.filter(r=>r.kind!=="gap"&&r.date.slice(0,7)===mk).length;
+  const realVis=inM.filter(r=>r.kind!=="gap").length;
+  let body="";
+  if(!inM.length){
+    const chk=meta&&meta.lastChecked?` Last checked ${esc(meta.lastChecked)}.`:"";
+    body=realAll?`<div class="empty">No webinars match this filter.</div>`:`<div class="empty">Nothing announced yet.${chk} Vendors usually post two to six weeks ahead, and new sessions appear here after each check.</div>`;
+  }else{
+    let ws=monday(Date.UTC(y,m-1,1)&&new Date(Date.UTC(y,m-1,1)));
+    const end=new Date(Date.UTC(y,m,0));
+    for(;ws<=end;ws=new Date(ws.getTime()+7*864e5)){
+      const k0=iso(ws), we=new Date(ws);we.setUTCDate(we.getUTCDate()+6);
+      const list=inM.filter(r=>r.date>=k0&&r.date<=iso(we));
+      if(list.length)body+=weekHtml(ws,list,mk);
+    }
+  }
+  const tag=frozen?"Frozen":(mk===TODAY.slice(0,7)?"Current month":"Upcoming");
+  return `<section class="month"><div class="mh"><h2>${MONTHS[m-1]} ${y}</h2><span>${tag} · ${realVis} competitor webinars${vis.length!==all.length?" shown":""}</span></div>${body}</section>`;
+}
+function render(){
+  const vendors=[...new Set(rows.filter(r=>r.kind!=="gap").map(r=>r.vendor))].sort();
+  document.getElementById("chips").innerHTML=["all",...vendors].map(v=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${v===vendor}">${v==="all"?"All competitors":esc(v)}</button>`).join("");
+  document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>{vendor=b.dataset.v;render()});
+  document.getElementById("hi").setAttribute("aria-pressed",hiOnly);
+  document.getElementById("exp").setAttribute("aria-pressed",expandAll);
+  const vis=rows.filter(r=>r.kind==="gap"||((vendor==="all"||r.vendor===vendor)&&(!hiOnly||r.fit_rating==="High")));
+  const cm=TODAY.slice(0,7);
+  const [cy,cmo]=cm.split("-").map(Number);
+  const months=new Set();
+  for(let i=0;i<3;i++){const d=new Date(Date.UTC(cy,cmo-1+i,1));months.add(d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1))}
+  rows.forEach(r=>months.add(r.date.slice(0,7)));
+  const list=[...months].sort();
+  const past=list.filter(m=>m<cm), cur=list.filter(m=>m>=cm);
+  const el=document.getElementById("weeks");
+  el.innerHTML=(past.length?`<details class="past"><summary>Earlier months (frozen, ${past.length})</summary>${past.map(m=>monthHtml(m,rows,vis,true)).join("")}</details>`:"")+cur.map(m=>monthHtml(m,rows,vis,false)).join("");
+}
+function renderMeta(){
+  const st=document.getElementById("status"), ft=document.getElementById("foot");
+  const real=rows.filter(r=>r.kind!=="gap").length;
+  st.textContent=`${real} competitor webinars tracked${meta&&meta.lastChecked?" · last checked "+meta.lastChecked:""}${meta&&meta.nextCheck?" · next check "+meta.nextCheck:""}`;
+  const li=[];
+  if(meta){
+    if(meta.timeNote)li.push(`<li>${esc(meta.timeNote)}</li>`);
+    if(meta.notFound)li.push(`<li><b>No qualifying live webinar found:</b> ${esc(meta.notFound)}</li>`);
+    if(meta.unverified)li.push(`<li><b>Could not be verified, check by hand:</b> ${esc(meta.unverified)}</li>`);
+    if(meta.changes)li.push(`<li><b>Latest refresh:</b> ${esc(meta.changes)}</li>`);
+  }
+  ft.innerHTML=li.join("");
+}
+document.getElementById("hi").onclick=()=>{hiOnly=!hiOnly;render()};
+document.getElementById("exp").onclick=()=>{expandAll=!expandAll;render()};
+/* Example data (invented for this portfolio piece). In the live build these rows came from the page database. */
+const DEMO_ROWS=[{"kind": "webinar", "date": "2026-11-05", "time": "11:00 ET", "vendor": "Hamilton", "host": "Hamilton", "title": "Walk-away NGS library prep: from 8 to 96 samples", "fit_rating": "High", "objective": "Pull genomics core managers toward a high-throughput deck by showing hands-off time saved per run.", "fit": "NGS library prep is a top reason small labs buy a first robot. Opentrons could run the same story at 8 to 48 samples, where most academic labs actually sit.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-11-12", "time": "10:00 ET", "vendor": "Tecan", "host": "Tecan", "title": "Automating ELISA without a dedicated automation engineer", "fit_rating": "High", "objective": "Reach assay labs that assume automation needs specialist staff, and position a turnkey ELISA package.", "fit": "Directly on Opentrons' message: bench scientists set up protocols themselves. A live ELISA build in the protocol designer would show it.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-11-19", "time": "12:00 ET", "vendor": "Agilent", "host": "Agilent", "title": "Cell-based assay automation for small biotech teams", "fit_rating": "Medium", "objective": "Expand from analytical instruments into the cell biology bench at early-stage biotechs.", "fit": "Good audience overlap with Opentrons' startup customers, but cell work on an open deck needs careful sterility messaging.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-11-24", "time": "09:00 ET", "vendor": "Eppendorf", "host": "Eppendorf", "title": "Pipetting error: where it comes from and how to remove it", "fit_rating": "Medium", "objective": "Top-of-funnel education that frames manual pipetting as the root cause of failed experiments.", "fit": "A useful entry point for Opentrons too: the reproducibility argument is the bridge from manual pipettes to a first robot.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-12-02", "time": "11:00 ET", "vendor": "INTEGRA Biosciences", "host": "INTEGRA Biosciences", "title": "Benchtop pipetting robots for routine PCR setup", "fit_rating": "High", "objective": "Defend the 'affordable benchtop' segment by showing fast PCR plate setup on a compact system.", "fit": "Head-on with Opentrons' core use case and price band. Worth watching for how they frame cost per run and setup time.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-12-03", "time": "10:00 ET", "vendor": "Beckman Coulter", "host": "Beckman Coulter", "title": "Scaling magnetic bead nucleic acid extraction", "fit_rating": "High", "objective": "Move extraction labs from kits run by hand to automated, higher-throughput workflows.", "fit": "Extraction is one of Opentrons' strongest applications. A comparison on throughput per dollar would land well with the same audience.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-12-08", "time": "11:00 ET", "vendor": "Formulatrix", "host": "Formulatrix", "title": "Low-volume dispensing for assay miniaturization", "fit_rating": "Medium", "objective": "Sell non-contact dispensing to labs trying to cut reagent spend.", "fit": "Partly relevant: Opentrons competes on cost of the system, not on nanoliter dispensing. Useful context for reagent-cost messaging.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-12-09", "time": "13:00 ET", "vendor": "SPT Labtech", "host": "SPT Labtech", "title": "Miniaturizing NGS library prep to cut reagent cost", "fit_rating": "Medium", "objective": "Show sequencing cores how miniaturized prep lowers cost per sample at scale.", "fit": "Overlaps on NGS but targets high-volume cores. Opentrons' angle would be lowering the entry cost, not the per-sample cost.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-12-10", "time": "10:00 ET", "vendor": "Tecan", "host": "Tecan", "title": "Lab automation trends for 2027", "fit_rating": "Low", "objective": "Thought leadership to keep the brand in front of lab directors during budget season.", "fit": "Broad and brand-led. Low direct fit, but timing shows competitors use December to influence next year's budgets.", "note": "", "url": ""}, {"kind": "webinar", "date": "2026-12-15", "time": "11:00 ET", "vendor": "Hamilton", "host": "Hamilton", "title": "Automating plasmid prep for synthetic biology", "fit_rating": "High", "objective": "Win synthetic biology startups that are scaling construct builds.", "fit": "Synbio teams are a strong Opentrons segment: they write code, run many small batches and care about price.", "note": "", "url": ""}, {"kind": "gap", "date": "2026-12-16", "time": "12:00 ET", "vendor": "Opentrons", "title": "Python protocols for people who don't code", "objective": "Remove the biggest objection to an open, code-first platform: 'nobody in my lab can program'.", "fit": "Opentrons' open Python API is a differentiator only if non-coders believe they can use it. A live session building a protocol from a template answers that.", "gap_reason": "No competitor webinar this quarter teaches protocol authoring to beginners. Most assume vendor-written methods or a field application scientist.", "url": ""}, {"kind": "webinar", "date": "2027-01-12", "time": "10:00 ET", "vendor": "Beckman Coulter", "host": "Beckman Coulter", "title": "Method development on the Biomek: tips from the field", "fit_rating": "Low", "objective": "Retention content for existing Biomek users.", "fit": "Mostly product-specific. Low fit, but shows the support burden a closed method editor creates.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-01-13", "time": "09:00 ET", "vendor": "Eppendorf", "host": "Eppendorf", "title": "From manual to automated cell culture passaging", "fit_rating": "Medium", "objective": "Bring cell culture labs into automation with a step-by-step migration story.", "fit": "Relevant audience; Opentrons would need sterility and HEPA enclosure proof points to compete here.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-01-14", "time": "11:00 ET", "vendor": "Agilent", "host": "Agilent", "title": "qPCR setup automation and data integrity", "fit_rating": "High", "objective": "Tie liquid handling to data integrity so QA and lab managers join the buying group.", "fit": "qPCR setup is a core Opentrons workflow. The data-integrity angle is one Opentrons rarely uses and could borrow.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-01-20", "time": "12:00 ET", "vendor": "INTEGRA Biosciences", "host": "INTEGRA Biosciences", "title": "Serial dilutions made simple", "fit_rating": "High", "objective": "Low-friction, practical session that demos ease of use on a compact system.", "fit": "Exactly the kind of everyday task Opentrons wins on. Their framing of 'simple' is the message to beat.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-01-21", "time": "11:00 ET", "vendor": "Hamilton", "host": "Hamilton", "title": "Integrating liquid handlers with your LIMS", "fit_rating": "Medium", "objective": "Speak to automation engineers and IT about connecting robots to sample tracking.", "fit": "Opentrons' open API is a natural story for integration, but this audience skews larger than its core buyers.", "note": "", "url": ""}, {"kind": "gap", "date": "2027-01-22", "time": "12:00 ET", "vendor": "Opentrons", "title": "Automation on a grant budget: what $25k buys in 2027", "objective": "Capture academic labs planning purchases against grant cycles, before they talk to a high-end vendor.", "fit": "Price is Opentrons' clearest advantage. A transparent, line-item session on what a full setup costs would be hard for competitors to match.", "gap_reason": "Competitors publish ROI content for large labs, but none addresses the academic buyer with a fixed grant budget.", "url": ""}, {"kind": "webinar", "date": "2027-01-27", "time": "10:00 ET", "vendor": "Tecan", "host": "Tecan", "title": "Building a business case for lab automation", "fit_rating": "High", "objective": "Arm internal champions with ROI arguments to get purchases approved.", "fit": "Business-case content reaches the same champion Opentrons needs. A version for lower price points would compete directly.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-01-28", "time": "11:00 ET", "vendor": "Formulatrix", "host": "Formulatrix", "title": "Protein crystallization automation", "fit_rating": "Low", "objective": "Niche session for structural biology labs.", "fit": "Outside Opentrons' main applications.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-02-03", "time": "11:00 ET", "vendor": "SPT Labtech", "host": "SPT Labtech", "title": "Single-cell workflows at nanoliter volumes", "fit_rating": "Medium", "objective": "Position miniaturization for expensive single-cell reagents.", "fit": "Interesting segment, but the volumes are below where Opentrons competes.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-02-04", "time": "10:00 ET", "vendor": "Beckman Coulter", "host": "Beckman Coulter", "title": "21 CFR Part 11 compliance for automated workflows", "fit_rating": "Medium", "objective": "Reach regulated labs where compliance features decide the shortlist.", "fit": "A real gap for Opentrons messaging. Fit depends on how much regulated work it wants to win.", "note": "Time to be confirmed", "url": ""}, {"kind": "webinar", "date": "2027-02-10", "time": "12:00 ET", "vendor": "Agilent", "host": "Agilent", "title": "AI-assisted assay optimization", "fit_rating": "Medium", "objective": "Attach an AI story to automation to stand out in budget conversations.", "fit": "Opentrons' open, scriptable platform suits AI-driven experiments; a session here would be credible.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-02-17", "time": "11:00 ET", "vendor": "Tecan", "host": "Tecan", "title": "Automated sample prep for mass spec proteomics", "fit_rating": "Medium", "objective": "Extend into proteomics cores with an end-to-end prep workflow.", "fit": "Moderate overlap. Proteomics prep is possible on Opentrons but not a lead application.", "note": "", "url": ""}, {"kind": "webinar", "date": "2027-02-18", "time": "09:00 ET", "vendor": "Eppendorf", "host": "Eppendorf", "title": "Reproducibility in the cell lab", "fit_rating": "Medium", "objective": "Education that frames inconsistent technique as a costly problem.", "fit": "Same reproducibility bridge as the November session; repeat themes suggest it converts for them.", "note": "", "url": ""}, {"kind": "gap", "date": "2027-02-24", "time": "12:00 ET", "vendor": "Opentrons", "title": "Open protocols, shared results: building a reproducible protocol library", "objective": "Turn Opentrons' public protocol library into a community and a reason to choose an open platform.", "fit": "Shared, versioned protocols are something closed systems cannot offer in the same way.", "gap_reason": "Competitors talk about reproducibility inside one lab. None talks about sharing protocols across labs.", "url": ""}];
+const DEMO_META={"lastChecked": "2026-12-15", "nextCheck": "2026-12-22", "timeNote": "Times are US Eastern where a vendor listed one.", "notFound": "Thermo Fisher Scientific and Analytik Jena (no qualifying live automation webinar in this example set).", "unverified": "One SPT Labtech session (registration page did not list a time zone, in this example).", "changes": "Added four January sessions and one February session; one Tecan session moved by a day (example)."};
+rows=DEMO_ROWS;meta=DEMO_META;renderMeta();render();
+</script>
+
+</body></html>

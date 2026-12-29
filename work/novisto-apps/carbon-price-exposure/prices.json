@@ -1,0 +1,202 @@
+{
+  "_how_to_edit": "This is the only file you need to change to update prices. Edit the numbers, set meta.last_checked to today's date, then run: node build.js (see README.md). All prices are US dollars per tonne of CO2 (or CO2e). Use a full stop for decimals and no thousands separators.",
+  "meta": {
+    "last_checked": "2026-12-14",
+    "checked_by": "Novisto marketing (first build)",
+    "review_every_days": 90,
+    "start_year": 2026,
+    "end_year": 2050,
+    "price_basis": "US dollars, roughly 2025 money (not adjusted for future inflation)",
+    "site_url": "https://mattmonsees.com/work/novisto-apps",
+    "path": "/work/novisto-apps/carbon-price-exposure/",
+    "max_rows": 12
+  },
+  "conversions": {
+    "usd2010_to_usd2025": 1.439,
+    "note": "NGFS publishes shadow carbon prices in 2010 US dollars. We multiply by 1.439 to bring them to 2025 dollars: the US GDP implicit price deflator was 89.632 for 2010 and 128.974 for 2025 (index 2017=100). This conversion is ours, not the NGFS's.",
+    "source_id": "bea-deflator"
+  },
+  "sources": [
+    {
+      "id": "wb-dashboard",
+      "type": "Source of truth",
+      "title": "Carbon Pricing Dashboard: compliance instrument prices on 1 April 2026",
+      "publisher": "World Bank",
+      "url": "https://carbonpricingdashboard.worldbank.org/compliance/price",
+      "used_for": "Today's price in each region."
+    },
+    {
+      "id": "wb-state-trends",
+      "type": "Source of truth",
+      "title": "State and Trends of Carbon Pricing 2026",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099051826185087983/pdf/P502283-3ee8b1dc-6f1a-46dd-8141-e6534fd34af9.pdf",
+      "used_for": "Context: 87 instruments in force on 1 April 2026, covering about 29% of global emissions, at an average of nearly US$21 a tonne."
+    },
+    {
+      "id": "iea-weo-2026",
+      "type": "Source of truth",
+      "title": "World Energy Outlook 2026, Table B.6: CO2 prices in selected regions by scenario",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/files/3ee5ae12-00e3-4975-956b-775d078a9aef/WorldEnergyOutlook2026.pdf",
+      "used_for": "IEA Current Policies, Stated Policies and Net Zero Emissions by 2050 price paths for 2035, 2040 and 2050, in 2025 US dollars."
+    },
+    {
+      "id": "iea-gec-2026",
+      "type": "Source of truth",
+      "title": "Global Energy and Climate Model Documentation 2026, section 2.3.2 and Table 2.4",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/files/cb7f1712-aad9-41c8-b80f-dcd37219cb72/GlobalEnergyandClimateModelDocumentation2026.pdf",
+      "used_for": "What the IEA's CO2 prices do and do not represent, and which countries sit in each group."
+    },
+    {
+      "id": "ngfs-notes-2025",
+      "type": "Source of truth",
+      "title": "NGFS long-term scenarios, narratives and key findings: Net Zero 2050, Current Policies and Fragmented World (November 2025, Phase V data)",
+      "publisher": "Network for Greening the Financial System",
+      "url": "https://www.ngfs.net/system/files/2025-11/NGFS%20scenarios%20narratives%20and%20key%20findings_0.pdf",
+      "used_for": "NGFS Net Zero 2050 and Fragmented World shadow carbon price ranges across the three NGFS models."
+    },
+    {
+      "id": "ngfs-phase-v",
+      "type": "Source of truth",
+      "title": "NGFS Climate Scenarios for central banks and supervisors, Phase V (November 2024)",
+      "publisher": "Network for Greening the Financial System",
+      "url": "https://www.ngfs.net/en/publications-and-statistics/publications/ngfs-climate-scenarios-central-banks-and-supervisors-phase-v",
+      "used_for": "Scenario definitions, the meaning of a shadow carbon price, and the notice that the next vintage (Phase VI) is due at the end of 2026."
+    },
+    {
+      "id": "esrs-2026",
+      "type": "Source of truth",
+      "title": "Commission Delegated Regulation (EU) 2026/1563 of 3 July 2026 (revised ESRS), ESRS E1 Disclosure Requirements E1-10 and E1-11",
+      "publisher": "Official Journal of the European Union",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601563",
+      "used_for": "What ESRS E1 asks for on internal carbon pricing and anticipated financial effects."
+    },
+    {
+      "id": "ifrs-s2",
+      "type": "Source of truth",
+      "title": "IFRS S2 Climate-related Disclosures (2026 edition), paragraphs 15 to 22 and 29",
+      "publisher": "IFRS Foundation",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "used_for": "What IFRS S2 asks for on anticipated financial effects, scenario analysis and internal carbon prices."
+    },
+    {
+      "id": "bea-deflator",
+      "type": "Source of truth",
+      "title": "Gross domestic product (implicit price deflator), annual, series A191RD3A086NBEA",
+      "publisher": "US Bureau of Economic Analysis, via FRED",
+      "url": "https://fred.stlouisfed.org/series/A191RD3A086NBEA",
+      "used_for": "Converting NGFS prices from 2010 to 2025 US dollars."
+    },
+    {
+      "id": "efrag-e1",
+      "type": "Cross-check only",
+      "title": "2026 Revised ESRS, ESRS E1 Climate Change (interactive text)",
+      "publisher": "EFRAG Knowledge Hub",
+      "url": "https://knowledgehub.efrag.org/eng/interactive/simplified-esrs/esrs-e1/delegated-act/disclosure-requirements-e1",
+      "used_for": "Cross-check of ESRS E1 paragraph numbers."
+    }
+  ],
+  "groups": {
+    "iea": {
+      "AE": "Advanced economies (the OECD countries plus Bulgaria, Croatia, Cyprus, Malta and Romania)",
+      "SEL": "Selected emerging market and developing economies (Argentina, Brazil, China, India, Indonesia and South Africa)",
+      "OTH": "Other emerging market and developing economies"
+    },
+    "ngfs": {
+      "OECD": "OECD and EU region",
+      "REST": "Asia, Latin America, Middle East and Africa"
+    }
+  },
+  "regions": [
+    {"id": "eu", "name": "European Union and EEA", "instrument": "EU ETS", "price": 84.89, "iea": "AE", "ngfs": "OECD"},
+    {"id": "uk", "name": "United Kingdom", "instrument": "UK ETS", "price": 54.83, "iea": "AE", "ngfs": "OECD"},
+    {"id": "ch", "name": "Switzerland", "instrument": "Switzerland ETS", "price": 99.25, "iea": "AE", "ngfs": "OECD", "note": "Switzerland's CO2 levy on heating fuels is higher (US$149.81)."},
+    {"id": "ca", "name": "Canada", "instrument": "Federal output-based pricing system", "price": 68.4, "iea": "AE", "ngfs": "OECD", "note": "Provinces run their own systems. Quebec's cap-and-trade price was US$29.05."},
+    {"id": "us-ca", "name": "United States: California", "instrument": "California cap-and-invest", "price": 29.05, "iea": "AE", "ngfs": "OECD"},
+    {"id": "us-wa", "name": "United States: Washington", "instrument": "Washington cap-and-invest", "price": 65.27, "iea": "AE", "ngfs": "OECD"},
+    {"id": "us-rggi", "name": "United States: RGGI states", "instrument": "Regional Greenhouse Gas Initiative (power plants only)", "price": 26.43, "iea": "AE", "ngfs": "OECD"},
+    {"id": "us", "name": "United States: all other states", "instrument": "No carbon price", "price": 0, "iea": "AE", "ngfs": "OECD", "note": "There is no federal carbon price."},
+    {"id": "mx", "name": "Mexico", "instrument": "Federal carbon tax", "price": 3.82, "iea": "AE", "ngfs": "REST", "note": "Mexico's pilot ETS had no reported price."},
+    {"id": "jp", "name": "Japan", "instrument": "Tax for climate change mitigation", "price": 1.82, "iea": "AE", "ngfs": "OECD", "note": "No price was reported for Japan's emissions trading system on 1 April 2026."},
+    {"id": "kr", "name": "South Korea", "instrument": "Korea ETS", "price": 10.19, "iea": "AE", "ngfs": "REST"},
+    {"id": "au", "name": "Australia", "instrument": "Safeguard Mechanism", "price": 24.68, "iea": "AE", "ngfs": "OECD"},
+    {"id": "nz", "name": "New Zealand", "instrument": "New Zealand ETS", "price": 24.04, "iea": "AE", "ngfs": "OECD"},
+    {"id": "cn", "name": "China", "instrument": "National ETS", "price": 11.56, "iea": "SEL", "ngfs": "REST"},
+    {"id": "in", "name": "India", "instrument": "No price reported", "price": 0, "iea": "SEL", "ngfs": "REST", "note": "No price was reported for India's carbon market on 1 April 2026."},
+    {"id": "id", "name": "Indonesia", "instrument": "Indonesia ETS", "price": 0.72, "iea": "SEL", "ngfs": "REST"},
+    {"id": "sg", "name": "Singapore", "instrument": "Carbon tax", "price": 34.99, "iea": "OTH", "ngfs": "REST"},
+    {"id": "br", "name": "Brazil", "instrument": "No price reported", "price": 0, "iea": "SEL", "ngfs": "REST", "note": "Brazil's emissions trading system is not yet operating."},
+    {"id": "za", "name": "South Africa", "instrument": "Carbon tax", "price": 18.28, "iea": "SEL", "ngfs": "REST", "note": "Headline rate. Allowances reduce the rate most companies pay."},
+    {"id": "oae", "name": "Other advanced economy", "instrument": "No price entered", "price": 0, "iea": "AE", "ngfs": "OECD", "note": "Check the World Bank dashboard for the country and change the price in the data file if you use this often."},
+    {"id": "oem", "name": "Other emerging or developing economy", "instrument": "No price entered", "price": 0, "iea": "OTH", "ngfs": "REST", "note": "Check the World Bank dashboard for the country."}
+  ],
+  "scenarios": [
+    {
+      "id": "cur", "name": "Today's prices, held flat", "short": "Today's prices", "publisher": "World Bank", "source_id": "wb-dashboard",
+      "kind": "current", "default_on": true, "currency": "usd2025",
+      "what": "The compliance price in each region on 1 April 2026, unchanged to 2050.",
+      "caveat": "A reference line, not a scenario anyone has published. Real schemes price only some sectors, and many give free allowances."
+    },
+    {
+      "id": "iea-cps", "name": "IEA Current Policies Scenario", "short": "IEA Current Policies", "publisher": "IEA, World Energy Outlook 2026", "source_id": "iea-weo-2026",
+      "kind": "published", "default_on": false, "group_by": "iea", "currency": "usd2025",
+      "what": "Covers only the carbon pricing already in force in August 2026, with no scheduled schemes or reforms.",
+      "caveat": "The IEA gives one weighted average per country group, so the figure sits far below headline prices such as the EU ETS.",
+      "points": {
+        "AE": [{"year": 2035, "low": 12, "high": 12}, {"year": 2040, "low": 12, "high": 12}, {"year": 2050, "low": 12, "high": 12}],
+        "SEL": [{"year": 2035, "low": 1.9, "high": 1.9}, {"year": 2040, "low": 1.9, "high": 1.9}, {"year": 2050, "low": 1.9, "high": 1.9}],
+        "OTH": [{"year": 2035, "low": 0, "high": 1, "as_published": "less than 1"}, {"year": 2040, "low": 0, "high": 1, "as_published": "less than 1"}, {"year": 2050, "low": 0, "high": 1, "as_published": "less than 1"}]
+      }
+    },
+    {
+      "id": "iea-steps", "name": "IEA Stated Policies Scenario", "short": "IEA Stated Policies", "publisher": "IEA, World Energy Outlook 2026", "source_id": "iea-weo-2026",
+      "kind": "published", "default_on": true, "group_by": "iea", "currency": "usd2025",
+      "what": "Existing and scheduled carbon pricing, including planned extensions and the phase-out of free allowances.",
+      "caveat": "The IEA gives one weighted average per country group, so the figure sits far below headline prices such as the EU ETS.",
+      "points": {
+        "AE": [{"year": 2035, "low": 26, "high": 26}, {"year": 2040, "low": 30, "high": 30}, {"year": 2050, "low": 47, "high": 47}],
+        "SEL": [{"year": 2035, "low": 3.8, "high": 3.8}, {"year": 2040, "low": 4.6, "high": 4.6}, {"year": 2050, "low": 6.2, "high": 6.2}],
+        "OTH": [{"year": 2035, "low": 0, "high": 1, "as_published": "less than 1"}, {"year": 2040, "low": 1.4, "high": 1.4}, {"year": 2050, "low": 2.3, "high": 2.3}]
+      }
+    },
+    {
+      "id": "iea-nze", "name": "IEA Net Zero Emissions by 2050 Scenario", "short": "IEA Net Zero 2050", "publisher": "IEA, World Energy Outlook 2026", "source_id": "iea-weo-2026",
+      "kind": "published", "default_on": true, "group_by": "iea", "currency": "usd2025",
+      "what": "A pathway that works back from net zero energy emissions by 2050. Prices apply in every region and rise over time.",
+      "caveat": "The IEA says its CO2 prices are not the marginal cost of abatement. They work alongside other policies in its model.",
+      "points": {
+        "AE": [{"year": 2035, "low": 180, "high": 180}, {"year": 2040, "low": 205, "high": 205}, {"year": 2050, "low": 250, "high": 250}],
+        "SEL": [{"year": 2035, "low": 125, "high": 125}, {"year": 2040, "low": 160, "high": 160}, {"year": 2050, "low": 200, "high": 200}],
+        "OTH": [{"year": 2035, "low": 20, "high": 50}, {"year": 2040, "low": 25, "high": 85}, {"year": 2050, "low": 40, "high": 180}]
+      }
+    },
+    {
+      "id": "ngfs-fw", "name": "NGFS Fragmented World", "short": "NGFS Fragmented World", "publisher": "NGFS, Phase V", "source_id": "ngfs-notes-2025",
+      "kind": "published", "default_on": false, "group_by": "ngfs", "currency": "usd2010",
+      "what": "Delayed and divergent climate policy. Shadow prices stay low until 2030 and rise mainly in the OECD and EU.",
+      "caveat": "A shadow price is a model's marginal cost of abatement, standing in for all climate policy. It is not a forecast of a tax or allowance price. The range spans three models.",
+      "points": {
+        "OECD": [{"year": 2030, "low": 0, "high": 10, "as_published": "less than 10"}, {"year": 2050, "low": 90, "high": 260}],
+        "REST": [{"year": 2030, "low": 0, "high": 10, "as_published": "less than 10"}, {"year": 2050, "low": 6, "high": 230}]
+      }
+    },
+    {
+      "id": "ngfs-nz", "name": "NGFS Net Zero 2050", "short": "NGFS Net Zero 2050", "publisher": "NGFS, Phase V", "source_id": "ngfs-notes-2025",
+      "kind": "published", "default_on": true, "group_by": "ngfs", "currency": "usd2010",
+      "what": "Global warming limited to 1.5°C through immediate, stringent policy. Global shadow price range across the three NGFS models.",
+      "caveat": "A shadow price is a model's marginal cost of abatement, standing in for all climate policy. It is not a forecast of a tax or allowance price. The NGFS reports wide regional variation; this tool uses its global range for every region.",
+      "points": {
+        "OECD": [{"year": 2030, "low": 100, "high": 260}, {"year": 2040, "low": 320, "high": 430}, {"year": 2050, "low": 500, "high": 1250}],
+        "REST": [{"year": 2030, "low": 100, "high": 260}, {"year": 2040, "low": 320, "high": 430}, {"year": 2050, "low": 500, "high": 1250}]
+      }
+    }
+  ],
+  "defaults": {
+    "floor": true,
+    "share": {"s1": 100, "s2": 100, "s3": 100},
+    "growth_pct": 0,
+    "discount_pct": 0
+  }
+}

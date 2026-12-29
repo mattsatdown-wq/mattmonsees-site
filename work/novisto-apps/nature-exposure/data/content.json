@@ -1,0 +1,216 @@
+{
+  "_how_to_edit": "This file holds every word and link the tool shows that is NOT ENCORE data. Edit the text between the quotes, keep the commas and brackets, then run `npm run check`. After any review, set meta.last_reviewed to today's date (YYYY-MM-DD). ENCORE ratings live in encore.json and are generated, not hand-edited.",
+
+  "meta": {
+    "last_reviewed": "2026-12-15",
+    "reviewed_by": "Novisto marketing (first build)",
+    "site_url": "https://mattmonsees.com/work/novisto-apps",
+    "app_path": "/work/novisto-apps/nature-exposure/",
+    "app_name": "Nature exposure screen",
+    "utm": { "utm_source": "app-center", "utm_medium": "tool", "utm_campaign": "nature-exposure" },
+    "versions": {
+      "encore": "ENCORE knowledge base, 2024 update, read from the ENCORE Explore tool on 15 December 2026",
+      "leap": "TNFD LEAP guidance v2.0, October 2026",
+      "tnfd": "TNFD Recommendations, as published on tnfd.global (PDF dated October 2026)",
+      "esrs": "Revised ESRS: Commission Delegated Regulation (EU) 2026/1563 of 3 July 2026"
+    }
+  },
+
+  "seo": {
+    "title": "Nature exposure screen: dependencies and impacts by sector (TNFD LEAP) | Novisto",
+    "description": "Free nature screen. Pick your sector and see how it typically depends on and affects nature, using ENCORE ratings, with where TNFD's LEAP approach would look first.",
+    "h1": "How does a business like yours depend on and affect nature?",
+    "lede": "Pick your sector. See the ecosystem services it typically relies on and the pressures it typically puts on nature, according to ENCORE, and where the TNFD's LEAP approach would have you look first. Treat it as a starting point for the conversation. An assessment of your own company comes after.",
+    "sub": "Free · No sign-up · Nothing leaves your browser"
+  },
+
+  "tiers": [
+    { "id": "first", "ratings": ["VH", "H"], "label": "Look here first", "explain": "ENCORE rates these Very high or High for at least one activity you selected." },
+    { "id": "next", "ratings": ["M"], "label": "Then check", "explain": "Rated Medium. Worth a line in your working hypothesis." },
+    { "id": "low", "ratings": ["L", "VL"], "label": "Lower", "explain": "Rated Low or Very low. Usually not where a first assessment starts, unless your sites say otherwise." }
+  ],
+
+  "drivers": [
+    { "id": "use-change", "name": "Land, freshwater and ocean use change" },
+    { "id": "climate", "name": "Climate change" },
+    { "id": "resource", "name": "Resource use" },
+    { "id": "pollution", "name": "Pollution" },
+    { "id": "invasive", "name": "Invasive species" }
+  ],
+
+  "criteria": {
+    "biodiversity": "Areas important for biodiversity, including species",
+    "integrity": "Areas of high ecosystem integrity",
+    "decline": "Areas of rapid decline in ecosystem integrity",
+    "water": "Areas of high physical water risk",
+    "services": "Areas of importance for ecosystem service provision, including benefits to Indigenous Peoples, Local Communities and stakeholders"
+  },
+
+  "tools": {
+    "aqueduct": { "name": "WRI Aqueduct", "url": "https://www.wri.org/aqueduct" },
+    "wwf-water": { "name": "WWF Water Risk Filter", "url": "https://riskfilter.org/water/home" },
+    "wwf-bio": { "name": "WWF Biodiversity Risk Filter", "url": "https://riskfilter.org/biodiversity/home" },
+    "ibat": { "name": "IBAT", "url": "https://www.ibat-alliance.org/" },
+    "kba": { "name": "Key Biodiversity Areas", "url": "https://www.keybiodiversityareas.org/" },
+    "wdpa": { "name": "Protected Planet (WDPA)", "url": "https://www.protectedplanet.net/" },
+    "redlist": { "name": "IUCN Red List", "url": "https://www.iucnredlist.org/" },
+    "gfw": { "name": "Global Forest Watch", "url": "https://www.globalforestwatch.org/" },
+    "sbtn-mst": { "name": "SBTN Materiality Screening Tool and High Impact Commodity List", "url": "https://sciencebasedtargetsnetwork.org/" },
+    "trase": { "name": "Trase", "url": "https://trase.earth/" },
+    "invest": { "name": "InVEST", "url": "https://naturalcapitalproject.stanford.edu/software/invest" },
+    "encore": { "name": "ENCORE", "url": "https://encorenature.org/" }
+  },
+
+  "pressures": {
+    "_note": "Keyed by ENCORE pressure id. 'driver' places the ENCORE pressure under one of the five drivers of nature change (LEAP v2.0, Table 2). 'esrs' and 'locate' are Novisto's editorial reading, not text from ENCORE, TNFD or the ESRS.",
+    "9": { "plain": "Land your sites and operations occupy or convert", "driver": "use-change", "esrs": ["E4"], "esrs_note": "Land-use change is a direct driver covered by ESRS E4.", "locate": "Which sites, and which suppliers' sites, occupy the most land or have changed its use recently? Are any in or near protected or other biodiversity-sensitive areas?", "criteria": ["biodiversity", "integrity", "decline"], "tools": ["ibat", "wdpa", "kba", "gfw"] },
+    "2": { "plain": "Rivers, lakes and wetlands your operations occupy or alter", "driver": "use-change", "esrs": ["E4", "E3"], "esrs_note": "Freshwater-use change is a direct driver covered by ESRS E4. Water use itself sits in ESRS E3.", "locate": "Where do you dam, divert, dredge or build on rivers, lakes or wetlands, directly or through suppliers?", "criteria": ["biodiversity", "integrity", "water"], "tools": ["ibat", "kba", "wwf-water"] },
+    "4": { "plain": "Seabed your operations occupy or disturb", "driver": "use-change", "esrs": ["E4"], "esrs_note": "Sea-use change is a direct driver covered by ESRS E4.", "locate": "Do you have, or buy from, activities on the seabed or coast: ports, cables, pipelines, offshore energy, dredging, trawling, aquaculture?", "criteria": ["biodiversity", "integrity"], "tools": ["ibat", "wdpa", "kba"] },
+    "3": { "plain": "Greenhouse gas emissions", "driver": "climate", "esrs": ["E1"], "esrs_note": "Climate change as a driver is covered by ESRS E1. Its effects on biodiversity sit in ESRS E4.", "locate": "This is usually already covered by your greenhouse gas inventory. Reuse it. It is global in effect, so it rarely drives the choice of priority locations.", "criteria": [], "tools": [] },
+    "12": { "plain": "Water you withdraw and consume", "driver": "resource", "esrs": ["E3"], "esrs_note": "Water use is covered by ESRS E3. Its effects on biodiversity sit in ESRS E4.", "locate": "Which sites and key suppliers draw the most water, and which of those are in basins under water stress?", "criteria": ["water"], "tools": ["aqueduct", "wwf-water"] },
+    "6": { "plain": "Wild fish, timber and other living resources taken from nature", "driver": "resource", "esrs": ["E4"], "esrs_note": "Direct exploitation of organisms is a direct driver covered by ESRS E4.", "locate": "Which wild-harvested resources do you take or buy, from which forests, fisheries or regions, and how are those stocks doing?", "criteria": ["biodiversity", "decline", "services"], "tools": ["sbtn-mst", "trase", "redlist", "gfw"] },
+    "7": { "plain": "Minerals, sand, rock and other non-living resources extracted", "driver": "resource", "esrs": ["E5", "E4"], "esrs_note": "Resource inflows are covered by ESRS E5. Effects of extraction on habitats sit in ESRS E4.", "locate": "Where are the extraction sites you run or source from, and what habitats do they sit in?", "criteria": ["biodiversity", "integrity"], "tools": ["ibat", "wdpa", "sbtn-mst"] },
+    "5": { "plain": "Air pollutants other than greenhouse gases", "driver": "pollution", "esrs": ["E2"], "esrs_note": "Pollution of air is covered by ESRS E2. Its effects on biodiversity sit in ESRS E4.", "locate": "Which sites emit dust, NOx, SOx, ammonia or solvents, and what sits downwind: communities, farmland, sensitive habitats?", "criteria": ["biodiversity", "services"], "tools": ["ibat"] },
+    "10": { "plain": "Toxic substances released to water and soil", "driver": "pollution", "esrs": ["E2"], "esrs_note": "Pollution of water and soil, and substances of concern, are covered by ESRS E2. Effects on biodiversity sit in ESRS E4.", "locate": "Which sites handle or discharge hazardous substances, and what water bodies or soils receive them?", "criteria": ["biodiversity", "water", "services"], "tools": ["wwf-water", "ibat"] },
+    "11": { "plain": "Nutrients (nitrogen, phosphorus) released to water and soil", "driver": "pollution", "esrs": ["E2"], "esrs_note": "Pollution of water and soil is covered by ESRS E2. Effects on biodiversity sit in ESRS E4.", "locate": "Where do fertiliser, manure, wastewater or food-processing effluent leave your operations or your suppliers' farms, and which catchments receive them?", "criteria": ["water", "biodiversity"], "tools": ["wwf-water", "aqueduct"] },
+    "8": { "plain": "Solid waste generated and released", "driver": "pollution", "esrs": ["E5", "E2"], "esrs_note": "Waste is covered by ESRS E5. Where waste pollutes water or soil, ESRS E2 applies, and effects on biodiversity sit in ESRS E4.", "locate": "Which sites produce the most waste or the most hazardous waste, and where does it end up?", "criteria": ["services", "biodiversity"], "tools": [] },
+    "1": { "plain": "Noise, light and other disturbance", "driver": "pollution", "esrs": ["E4"], "esrs_note": "Judgement call. LEAP groups disturbances under pollution. The revised ESRS do not name noise or light as a driver, so we point to ESRS E4, where effects on species are reported.", "locate": "Which sites, vessels or routes create noise, light or vibration near habitats or species that are sensitive to it?", "criteria": ["biodiversity"], "tools": ["ibat", "kba"] },
+    "13": { "plain": "Invasive species introduced or spread", "driver": "invasive", "esrs": ["E4"], "esrs_note": "Invasive alien species are a direct driver covered by ESRS E4.", "locate": "Where do you move goods, ballast water, soil, plants or animals between regions, and what controls are in place at those points?", "criteria": ["biodiversity", "integrity"], "tools": ["ibat"] }
+  },
+
+  "services": {
+    "_note": "Keyed by ENCORE ecosystem service id. 'plain' is Novisto's plain-language gloss of the ENCORE (SEEA EA) service name. 'locate' is an editorial prompt, not text from ENCORE or TNFD.",
+    "1": { "plain": "Crops, livestock, timber, fish and other biomass grown or caught", "locate": "Which raw materials do you grow, harvest or buy, and from which regions?", "criteria": ["services", "decline"], "tools": ["sbtn-mst", "trase"], "esrs": ["E4", "E5"] },
+    "2": { "plain": "Genetic material from plants, animals and microbes", "locate": "Do you rely on breeding stock, seed varieties, wild relatives or biological samples, and where do they come from?", "criteria": ["biodiversity", "services"], "tools": ["redlist"], "esrs": ["E4"] },
+    "3": { "plain": "Water of the right quantity and quality", "locate": "Which sites and key suppliers cannot run without a steady water supply, and which are in water-stressed basins?", "criteria": ["water"], "tools": ["aqueduct", "wwf-water"], "esrs": ["E3", "E4"] },
+    "4": { "plain": "Work done by animals (draught, transport)", "locate": "Does any part of your operations or supply chain rely on working animals?", "criteria": ["services"], "tools": [], "esrs": ["E4"] },
+    "5": { "plain": "Nature's regulation of the global climate (carbon storage and uptake)", "locate": "A global service rather than a local one. It rarely points to a specific site, but it links your nature work to your climate work.", "criteria": [], "tools": [], "esrs": ["E4", "E1"] },
+    "6": { "plain": "Regional rainfall patterns kept stable by forests and other vegetation", "locate": "Which operations or crops depend on rainfall, and are the forests that feed that rainfall being cleared?", "criteria": ["decline", "water"], "tools": ["gfw", "aqueduct"], "esrs": ["E4", "E3"] },
+    "7": { "plain": "Local temperature and humidity moderated by vegetation and water", "locate": "Which sites, workers or crops are exposed to heat, and what natural cover moderates it?", "criteria": ["services"], "tools": ["invest"], "esrs": ["E4"] },
+    "8": { "plain": "Vegetation filtering pollutants from the air", "locate": "Which sites need clean air for people, processes or products, and what vegetation surrounds them?", "criteria": ["services"], "tools": ["invest"], "esrs": ["E4"] },
+    "9": { "plain": "Healthy, fertile soil", "locate": "Which farms, plantations or forests do you depend on, and how is their soil health trending?", "criteria": ["decline", "services"], "tools": ["trase"], "esrs": ["E4"] },
+    "10": { "plain": "Vegetation holding soil and sediment in place (erosion and landslide control)", "locate": "Which sites, roads, pipelines or reservoirs sit below slopes or on erodible land?", "criteria": ["services", "decline"], "tools": ["invest", "gfw"], "esrs": ["E4"] },
+    "11": { "plain": "Nature breaking down solid waste", "locate": "Where do you rely on soils or organisms to break down organic waste or residues?", "criteria": ["services"], "tools": [], "esrs": ["E4", "E5"] },
+    "12": { "plain": "Wetlands, soils and vegetation cleaning water", "locate": "Which sites depend on clean intake water or on the environment absorbing discharges, and how healthy are the catchments upstream?", "criteria": ["water", "services"], "tools": ["wwf-water", "aqueduct"], "esrs": ["E3", "E4"] },
+    "13": { "plain": "Steady water flows through the year", "locate": "Which sites depend on reliable river flow or groundwater through dry seasons?", "criteria": ["water"], "tools": ["aqueduct", "wwf-water"], "esrs": ["E3", "E4"] },
+    "14": { "plain": "Natural flood protection (floodplains, wetlands, mangroves)", "locate": "Which sites, depots and key suppliers are in flood-prone areas, and what natural buffers protect them?", "criteria": ["water", "services"], "tools": ["aqueduct", "wwf-water"], "esrs": ["E4", "E1"] },
+    "15": { "plain": "Natural storm protection (coastal vegetation, reefs, forests)", "locate": "Which coastal or exposed sites rely on natural barriers against wind and storm surge?", "criteria": ["services", "decline"], "tools": ["wwf-water"], "esrs": ["E4", "E1"] },
+    "16": { "plain": "Vegetation dampening noise", "locate": "Which sites rely on green buffers to keep noise acceptable to neighbours?", "criteria": ["services"], "tools": [], "esrs": ["E4"] },
+    "17": { "plain": "Pollination by insects and other animals", "locate": "Which crops in your operations or supply chain need pollinators, and where are they grown?", "criteria": ["biodiversity", "decline"], "tools": ["sbtn-mst"], "esrs": ["E4"] },
+    "18": { "plain": "Natural control of pests and diseases", "locate": "Which crops, livestock or forests do you depend on that are exposed to pests or disease?", "criteria": ["biodiversity", "decline"], "tools": [], "esrs": ["E4"] },
+    "19": { "plain": "Habitats that sustain the wild populations you draw on (nurseries, spawning grounds)", "locate": "Which wild stocks do you depend on, and where are their breeding and nursery habitats?", "criteria": ["biodiversity", "integrity"], "tools": ["ibat", "kba"], "esrs": ["E4"] },
+    "20": { "plain": "Air and water diluting your emissions and discharges", "locate": "Which sites rely on the surrounding air or water to dilute what they release, and is that capacity under strain?", "criteria": ["water", "services"], "tools": ["wwf-water"], "esrs": ["E2", "E4"] },
+    "21": { "plain": "Vegetation screening light, odour and visual impact", "locate": "Which sites rely on natural screening to stay acceptable to neighbours?", "criteria": ["services"], "tools": [], "esrs": ["E4"] },
+    "22": { "plain": "Nature as a place for recreation", "locate": "Does your revenue depend on visitors coming for a landscape, coast, reef or wildlife? Which ones?", "criteria": ["services", "biodiversity"], "tools": ["wdpa"], "esrs": ["E4"] },
+    "23": { "plain": "Attractive natural surroundings", "locate": "Does the value of your sites, properties or products depend on the view or the setting?", "criteria": ["services"], "tools": [], "esrs": ["E4"] },
+    "24": { "plain": "Nature as a source of knowledge, research and education", "locate": "Do your research, products or teaching draw on particular ecosystems or species?", "criteria": ["services", "biodiversity"], "tools": [], "esrs": ["E4"] },
+    "25": { "plain": "Nature's cultural, spiritual and symbolic value", "locate": "Do your brand, products or community relationships rest on places or species that matter culturally, including to Indigenous Peoples and Local Communities?", "criteria": ["services"], "tools": [], "esrs": ["E4"] }
+  },
+
+  "leap": {
+    "intro": "LEAP is the TNFD's voluntary, internal process for working out your nature-related issues: Locate, Evaluate, Assess, Prepare, after a short scoping step. You do not have to run it in strict order, and you do not need it to make TNFD disclosures. A sector screen like this one gives you the scoping hypothesis and a first pass at L2. Everything after that depends on where your sites and suppliers actually are.",
+    "steps": [
+      { "code": "Scope", "title": "Write a working hypothesis", "page": "LEAP v2.0, section 3", "text": "A short statement of where you think your material nature-related issues are likely to be, and what people, data and budget you need to test it. Keep it quick and high-level. The draft below is built from your result." },
+      { "code": "L1", "title": "Span of the business model and value chain", "page": "LEAP v2.0, p. 51", "text": "List your activities, sectors, value chains and geographies, including direct operations. This screen only covers the activities you ticked. For many companies the larger exposure is upstream, so add the sector you buy most from." },
+      { "code": "L2", "title": "Dependency and impact screening", "page": "LEAP v2.0, p. 54", "text": "Compare those activities against credible references to find the ones with potentially moderate or high dependencies and impacts. That is what this screen does, using ENCORE. LEAP also points to the SBTN High Impact Commodity List. Adjust the sector ratings for what you know about your own business." },
+      { "code": "L3", "title": "Interface with nature", "page": "LEAP v2.0, p. 66", "text": "For the activities that came out of L2, find where they are and which biomes and ecosystems they touch. This is where a sector view stops being enough and site and supplier locations are needed." },
+      { "code": "L4", "title": "Interface with sensitive locations", "page": "LEAP v2.0, p. 79", "text": "Check which of those locations are ecologically sensitive. LEAP gives five criteria and a location needs to meet only one. The prompts below suggest which criterion to check first for each item." },
+      { "code": "E1 to E4", "title": "Evaluate dependencies and impacts", "page": "LEAP v2.0, section 5", "text": "At the priority locations, identify the environmental assets, ecosystem services and impact drivers involved, then measure the dependencies and impacts and judge which impacts are material. The ENCORE ratings here are a prompt for that work, not a substitute." },
+      { "code": "A and P", "title": "Assess risks and opportunities, then prepare to respond and report", "page": "LEAP v2.0, sections 6 and 7", "text": "Turn dependencies and impacts into risks and opportunities, fold them into your existing risk process, and decide on governance, targets and what to disclose. Not something a sector screen can do for you." }
+    ]
+  },
+
+  "esrs": {
+    "intro": "If you report under the ESRS, this screen supports the materiality assessment, not the disclosure. ESRS 1 AR 16 refers to the first three LEAP phases (Locate, Evaluate, Assess) as a reference for nature-related impacts and dependencies, and ESRS 1 paragraphs 48 and 49 treat dependencies on natural resources as a source of risks and opportunities. ESRS E4 applies only if biodiversity and ecosystems come out as material.",
+    "standards": {
+      "E1": { "name": "ESRS E1 Climate change", "nav": "/work/novisto-apps/esrs-navigator/standards/esrs-e1/" },
+      "E2": { "name": "ESRS E2 Pollution", "nav": "/work/novisto-apps/esrs-navigator/standards/esrs-e2/" },
+      "E3": { "name": "ESRS E3 Water", "nav": "/work/novisto-apps/esrs-navigator/standards/esrs-e3/" },
+      "E4": { "name": "ESRS E4 Biodiversity and ecosystems", "nav": "/work/novisto-apps/esrs-navigator/standards/esrs-e4/" },
+      "E5": { "name": "ESRS E5 Resource use and circular economy", "nav": "/work/novisto-apps/esrs-navigator/standards/esrs-e5/" }
+    },
+    "e4_points": [
+      "ESRS E4 covers the direct drivers not handled elsewhere: land-use change, freshwater-use change, sea-use change, direct exploitation of organisms and invasive alien species. Climate change sits in E1, pollution in E2, water use in E3 and resource inflows and waste in E5. The effects of all of them on biodiversity are reported in E4 (paragraph 9).",
+      "Revised E4 has five disclosure requirements: E4-1 transition plan, E4-2 policies, E4-3 actions and resources, E4-4 targets, E4-5 metrics.",
+      "E4-5 asks for the locations related to your material impacts, risks or opportunities, and for the biodiversity-sensitive areas linked to material negative impacts (paragraph 19). That is the same question LEAP asks at L3 and L4, so the location work serves both."
+    ]
+  },
+
+  "faq": [
+    { "q": "What is a nature-related dependency?", "a": "Something your business relies on nature to provide: water, pollination, flood protection, a stable local climate. The TNFD defines dependencies as the environmental assets and ecosystem services an organisation relies on to function. If the service weakens, the business feels it." },
+    { "q": "What is a nature-related impact?", "a": "A change your business causes in the state of nature, through what ENCORE calls pressures and the TNFD calls impact drivers: land use, water use, pollution, emissions, disturbance, invasive species. Impacts can be negative or positive." },
+    { "q": "Where do the ratings come from?", "a": "From ENCORE, a free knowledge base maintained by Global Canopy, UNEP FI and UNEP-WCMC. Its 2024 update rates 271 economic activities, classified using ISIC, against 25 ecosystem services and 13 pressures on a five-step scale from Very low to Very high. This tool shows those ratings unchanged." },
+    { "q": "Is this a materiality assessment?", "a": "No. ENCORE ratings describe what is typical for an economic activity worldwide. They do not know where your sites are, how you operate or who your suppliers are. Dependencies and impacts on nature are specific to place, so the same activity can matter a great deal in one location and little in another. Use the result as a hypothesis to test." },
+    { "q": "Why is there no single score?", "a": "Because it would hide more than it shows. TNFD's LEAP guidance says combining qualitative ratings into one composite score should be done with caution and may distort prioritisation. The tool shows each dependency and impact separately." },
+    { "q": "My sector shows few high ratings. Does that mean nature is not relevant to us?", "a": "Not necessarily. ENCORE rates each activity on its own operations. A retailer, food manufacturer or bank often has modest direct ratings and a large exposure through what it buys, sells or finances. Add the sector you buy most from under 'A sector in your value chain' to see that side." },
+    { "q": "What does it mean when an item has no rating?", "a": "ENCORE did not rate that combination, either because it judged there was no link or because it did not have enough data. The Explore tool does not say which, so the tool lists these as 'No ENCORE rating' rather than as zero." },
+    { "q": "Do we have to follow LEAP to report in line with the TNFD?", "a": "No. The TNFD describes LEAP as voluntary internal guidance. Its disclosure recommendations do not require it. Many organisations use it anyway because it gives a team a shared order of work." },
+    { "q": "How does this relate to ESRS E4?", "a": "ESRS E4 is the biodiversity and ecosystems standard under the CSRD. It applies only if the topic is material for you. This screen helps you form a view for the double materiality assessment. ESRS 1 AR 16 refers to the first three LEAP phases as a reference for nature-related impacts and dependencies." },
+    { "q": "Where do my answers go?", "a": "Nowhere. The tool runs in your browser. Your selection is saved in your browser's local storage on this device so it is there when you come back. Share links carry the selection after the # sign, which browsers do not send to a server." }
+  ],
+
+  "sources": [
+    { "kind": "Primary", "title": "ENCORE: Exploring Natural Capital Opportunities, Risks and Exposure (2024 update)", "url": "https://encorenature.org/", "note": "Source of every dependency and impact rating and every 'ENCORE says' explanation in this tool. Read from the public Explore tool on 15 December 2026. Licensed CC BY-SA 4.0." },
+    { "kind": "Primary", "title": "ENCORE methodology", "url": "https://encorenature.org/en/data-and-methodology/methodology", "note": "How the ratings were built: literature review and expert review for each activity, ecosystem service and pressure." },
+    { "kind": "Primary", "title": "TNFD: Guidance on the identification and assessment of nature-related issues: the LEAP approach, v2.0 (October 2026)", "url": "https://tnfd.global/publication/additional-guidance-on-assessment-of-nature-related-issues-the-leap-approach/", "note": "Source of the LEAP phases and components, the five sensitive-location criteria, the grouping of impact drivers and the caution on composite scores. Licensed CC BY 4.0." },
+    { "kind": "Primary", "title": "Recommendations of the Taskforce on Nature-related Financial Disclosures", "url": "https://tnfd.global/recommendations/", "note": "The disclosure recommendations LEAP supports. Licensed CC BY 4.0." },
+    { "kind": "Primary", "title": "Commission Delegated Regulation (EU) 2026/1563: revised ESRS, including ESRS 1 and ESRS E4", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202601563", "note": "The binding text. ESRS statements here were checked against EFRAG's Knowledge Hub rendering of the delegated act on the date shown." },
+    { "kind": "Primary", "title": "EFRAG ESRS Knowledge Hub: revised ESRS E4", "url": "https://knowledgehub.efrag.org/eng/interactive/simplified-esrs/esrs-e4/delegated-act", "note": "Browsable version of ESRS E4 as adopted." },
+    { "kind": "Further tools", "title": "Science Based Targets Network: Materiality Screening Tool and High Impact Commodity List", "url": "https://sciencebasedtargetsnetwork.org/", "note": "Named in LEAP for sector and commodity screening. A useful cross-check on this result." },
+    { "kind": "Further tools", "title": "WRI Aqueduct, WWF Risk Filter Suite, IBAT, Key Biodiversity Areas, Protected Planet", "url": "https://tnfd.global/publication/additional-guidance-on-assessment-of-nature-related-issues-the-leap-approach/", "note": "Location tools named in LEAP for the sensitive-location criteria. Each is linked from the relevant prompt in your result." }
+  ],
+
+  "novisto": {
+    "heading": "How Novisto helps with this",
+    "body": [
+      "A sector screen and a spreadsheet are enough to start. The work gets heavier at the next step: tying dependencies and impacts to real sites and suppliers, keeping evidence next to each judgement, and reporting the result under more than one framework.",
+      "Novisto Risk covers physical risk across climate, nature, biodiversity and water for your assets and operations, with TNFD among the standards built in. It sits in the same platform as your double materiality assessment and your ESRS data, so what you learn about nature feeds straight into what you report."
+    ],
+    "links": [
+      { "label": "See Novisto Risk", "url": "https://novisto.com/esg-platform/esg-risk-management-software", "utm": "how-novisto-helps-risk" },
+      { "label": "Talk to an expert", "url": "https://novisto.com/company/contact", "utm": "how-novisto-helps" }
+    ]
+  },
+
+  "next_tools": [
+    { "label": "Take this into a double materiality assessment", "name": "Double Materiality Starter", "path": "/work/novisto-apps/dma-starter/" },
+    { "label": "See what ESRS E4 asks for", "name": "Revised ESRS Datapoint Navigator: ESRS E4", "path": "/work/novisto-apps/esrs-navigator/standards/esrs-e4/" }
+  ],
+
+  "strip": {
+    "_note": "Cards in the 'More free tools from Novisto' strip on this app's pages. First card is shown as 'Suggested next'.",
+    "cards": [
+      { "path": "/work/novisto-apps/dma-starter/", "step": "Suggested next · Test the hypothesis", "name": "Double Materiality Starter", "desc": "From a blank page to a first draft of your double materiality assessment." },
+      { "path": "/work/novisto-apps/esrs-navigator/", "step": "Know what to collect", "name": "Revised ESRS Datapoint Navigator", "desc": "What changed in the revised ESRS, and what can you stop collecting?" },
+      { "path": "/work/novisto-apps/reporting-checker/", "step": "Know what applies", "name": "Reporting checker", "desc": "Which reporting rules and frameworks apply to you?" },
+      { "path": "/work/novisto-apps/framework-crosswalk/", "step": "Find the overlap", "name": "Framework Crosswalk", "desc": "How much of your reporting is the same data, asked for again?" },
+      { "path": "/work/novisto-apps/maturity-check/", "step": "See where you stand", "name": "Maturity check", "desc": "How mature is your sustainability programme?" },
+      { "path": "/work/novisto-apps/esg-rfp-builder/", "step": "Choose a platform", "name": "RFP and scorecard builder", "desc": "Run a fair ESG software selection, from RFP to scorecard." },
+      { "path": "/work/novisto-apps/champions-kit/", "step": "Build the case", "name": "Champion’s kit builder", "desc": "Build the case for sustainability data software." },
+      { "path": "/work/disclosure-defenders/", "step": "Take a break", "name": "Disclosure Defenders", "desc": "The arcade game for sustainability teams." }
+    ],
+    "story": { "text": "GBL shares how it prepared for CSRD reporting with Novisto.", "url": "https://novisto.com/customerstories/novisto-gbl-csrd-compliance-software-case-study" }
+  },
+
+  "hub_card": {
+    "_note": "How this app appears on the App Center hub and in other apps' strips. Used by tools/add-to-app-center.mjs.",
+    "kind": "Screen · 2 minutes",
+    "name": "Nature exposure screen",
+    "tag": "How does a business like yours depend on and affect nature?",
+    "bullets": ["Dependencies and impacts by sector", "Where TNFD's LEAP looks first", "ENCORE ratings, sources shown"],
+    "strip_step": "Start on nature",
+    "ld_description": "Pick your sector and see the ecosystem services it typically depends on and the pressures it puts on nature, from ENCORE, with where the TNFD LEAP approach would look first."
+  },
+
+  "legal": {
+    "short": "A sector-level starting point, not an assessment of your company. General information only, not professional advice. You are responsible for verifying it. Novisto gives no warranty and accepts no liability.",
+    "full": [
+      "General information only. This is not legal, regulatory, accounting, assurance, environmental or other professional advice, and using it does not create an advisor-client relationship. The result is a sector-level starting point built from ENCORE's typical ratings for economic activities. It is not an assessment of your company, its sites or its value chain, and it is not a TNFD or ESRS disclosure. You are responsible for verifying it against the sources and with qualified advisers before relying on it. Novisto makes no warranty that the content is accurate, complete or current and, to the fullest extent permitted by law, accepts no liability for any loss arising from use of, or reliance on, this tool or its results.",
+      "Your answers stay in your browser. Novisto does not receive or store them, and this tool sets no cookies and runs no analytics. Your selection is saved in your browser's local storage on this device. Share links carry the selection after the # sign, which is not sent to a server."
+    ],
+    "attribution": [
+      "Dependency and impact ratings, activity names, service and pressure names and the explanations marked “ENCORE says” are from ENCORE: ENCORE Partners (Global Canopy, UNEP FI, and UNEP-WCMC) (2026). ENCORE: Exploring Natural Capital Opportunities, Risks and Exposure. [Online], December 2026, Cambridge, UK: the ENCORE Partners. Available at https://encorenature.org. DOI: https://doi.org/10.34892/dz3x-y059. Used under CC BY-SA 4.0. Changes made: the data was restructured, and where several activities are selected the tool shows the highest rating among them. The ENCORE-derived data file in this tool is shared under the same licence.",
+      "LEAP phases, components and criteria are from the TNFD's LEAP guidance v2.0 (October 2026), used under CC BY 4.0 and paraphrased. Plain-language descriptions, “where to look” prompts and ESRS pointers are Novisto's own editorial reading. This tool is not affiliated with or endorsed by the ENCORE Partners, the TNFD or EFRAG."
+    ]
+  }
+}

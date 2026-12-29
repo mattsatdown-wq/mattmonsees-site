@@ -1,0 +1,1 @@
+(function(){var u={"utm_source":"app-center","utm_medium":"tool","utm_campaign":"dma-starter"};[].slice.call(document.querySelectorAll('a[data-utm]')).forEach(function(a){a.href=a.href+(a.href.indexOf('?')>-1?'&':'?')+Object.keys(u).map(function(k){return k+'='+encodeURIComponent(u[k])}).join('&')+'&utm_content='+a.getAttribute('data-utm')})})();

@@ -1,0 +1,286 @@
+<!doctype html><html><head>
+<link rel="canonical" href="https://mattmonsees.com/work/competitor-intel/gated-content-atlas/"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;min-height:44px;background:#F3F1EA;color:#161616;border-bottom:1px solid #161616;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase"><a href="/" style="color:inherit;text-decoration:none">← mattmonsees.com</a><span><a href="/work/competitor-intel/webinar-radar/" style="color:inherit">Webinar radar</a> · <a href="/work/competitor-intel/gated-content-atlas/" style="color:inherit">Gated content atlas</a></span></div>
+
+<title>Gated Content Atlas (example)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Atlas of gated content from direct competitors plus the focal company. In the live build scheduled tasks added rows to a database twice a week; this portfolio copy embeds illustrative example data. */
+.demo-note{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted);margin:0 0 14px;max-width:90ch}
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --ink:#14201d; --muted:#5a6b66; --line:#d5dddb;
+  --comp:#0f6b57; --comp-soft:#e1f1ec; --nov:#c2410c; --nov-soft:#ffe9dc; --focus:#1b4fd8; --star:#f06292; --heat:15,107,87; --sun:#e8a82a; --glow:rgba(232,168,42,.12);
+  --d-display:"Bricolage Grotesque",system-ui,sans-serif; --d-body:"IBM Plex Sans",system-ui,sans-serif; --d-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1715; --surface:#172220; --ink:#e6efec; --muted:#9ab0a9; --line:#2b3a36;
+  --comp:#52c4a6; --comp-soft:#173a32; --nov:#fb923c; --nov-soft:#3a2312; --focus:#7da2ff; --star:#ff8fb1; --heat:82,196,166; --sun:#f2c14e; --glow:rgba(242,193,78,.07); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1715; --surface:#172220; --ink:#e6efec; --muted:#9ab0a9; --line:#2b3a36;
+  --comp:#52c4a6; --comp-soft:#173a32; --nov:#fb923c; --nov-soft:#3a2312; --focus:#7da2ff; --star:#ff8fb1; --heat:82,196,166; --sun:#f2c14e; --glow:rgba(242,193,78,.07); color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--d-body);padding-inline:16px;padding-block:24px 48px;line-height:1.45}
+.wrap{max-width:1320px;margin-inline:auto}
+h1{font-family:var(--d-display);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--d-display);font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--muted);max-width:74ch;margin:0 0 8px}
+.status{font:400 12px var(--d-mono);color:var(--muted);margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-block:16px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.f{display:flex;flex-direction:column;gap:3px;font:500 11px var(--d-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);min-width:0}
+.f select,.f input{font:400 13px var(--d-body);text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;min-width:150px;max-width:100%}
+.dimc{opacity:.28}
+.tg{font:500 12px var(--d-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
+.tg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.count{font:500 12px var(--d-mono);color:var(--muted);margin-left:auto;align-self:center}
+section{margin-block:32px}
+.hint{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:80ch}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+svg.radial{width:100%;height:auto;display:block}
+svg text{font-family:var(--d-mono)}
+.lab{font-size:10.5px;fill:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ring{fill:none;stroke:var(--line);stroke-dasharray:2 4}
+.spoke{stroke:var(--line)}
+.dot{cursor:pointer;stroke-width:1.5}
+.dot.c{fill:var(--comp);stroke:var(--comp)} .dot.n{fill:var(--nov);stroke:var(--nov)}
+.dot.est{fill:var(--surface)!important}
+.dot.sel{stroke:var(--ink);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.shade{display:inline-block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(var(--heat)),rgba(var(--heat),.2));vertical-align:middle;margin:0 5px}
+.detail h3{font-family:var(--d-display);font-size:1.15rem;margin:6px 0}
+.detail p{margin:6px 0;font-size:14px}
+.empty{color:var(--muted);font-size:14px}
+.mx{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.m{border-collapse:collapse;font-size:12px;min-width:100%}
+table.m th,table.m td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+table.m th.r{text-align:left;position:sticky;left:0;background:var(--surface);font-weight:500;padding-right:12px}
+table.m thead th{font:500 10px var(--d-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);vertical-align:bottom}
+table.m thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg)}
+table.m td.nv{border-inline:2px solid var(--nov)}
+table.m thead th.nv{color:var(--nov)}
+table.m td button{all:unset;cursor:pointer;display:block;min-width:26px;padding:4px 2px;border-radius:4px;font:500 12px var(--d-mono)}
+table.m td button:focus-visible{outline:2px solid var(--focus)}
+table.m td.z button{color:var(--muted);opacity:.5}
+table.m td.gap button{outline:1px dashed var(--nov);outline-offset:-2px}
+#tip{position:fixed;z-index:50;max-width:min(360px,calc(100vw - 16px));background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#tip[hidden]{display:none}
+#tip ul{margin:6px 0 0;padding-left:16px}
+#tip li{margin:2px 0}
+#tip li span{opacity:.65;font:400 10.5px var(--d-mono);text-transform:uppercase}
+.grp{margin-block:22px 8px;display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.grp h3{font-family:var(--d-display);font-size:1.2rem;margin:0}
+.grp span{font:500 12px var(--d-mono);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--comp);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+.card.nov{border-left-color:var(--nov);background:linear-gradient(0deg,var(--surface),var(--surface)),var(--nov-soft)}
+.card.sel{box-shadow:0 0 0 2px var(--focus)}
+.card .ti{font-weight:600;color:var(--ink);text-decoration:none}
+.card a.ti:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 11px var(--d-mono);color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:4px;padding:1px 6px;text-transform:uppercase;letter-spacing:.03em}
+.tag.v{border-color:var(--comp);color:var(--comp)} .card.nov .tag.v{border-color:var(--nov);color:var(--nov)}
+.star{color:var(--star);font-size:15px;line-height:1;text-shadow:0 0 0 currentColor}
+.cell-star{position:absolute;top:0;right:1px;color:var(--star);font-size:9px;line-height:1}
+table.m td{position:relative}
+.tag.new{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.gc{border-style:solid} .tag.gl{border-style:dashed}
+.card .d{font-size:13px;color:var(--ink)}
+.rec{height:4px;border-radius:2px;background:rgba(var(--heat),.15);overflow:hidden}
+.rec b{display:block;height:100%;background:rgb(var(--heat))}
+.card.nov .rec b{background:var(--nov)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.foot{font-size:12.5px;color:var(--muted);max-width:90ch}
+.foot p{margin:6px 0}
+/* solarpunk flare kept to decoration only: text stays ink-on-white */
+.hero{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero svg{width:52px;height:52px;flex:none}
+.hero .sun{fill:var(--sun)} .hero .lf{fill:var(--comp)} .hero .lf2{fill:var(--comp);opacity:.55} .hero .st{stroke:var(--comp);fill:none;stroke-width:2.5;stroke-linecap:round}
+.vine{display:block;width:100%;height:14px;margin:0 0 8px;color:var(--comp);opacity:.45}
+section>h2{display:flex;align-items:center;gap:8px}
+section>h2::before{content:"";width:16px;height:16px;flex:none;background:var(--comp);border-radius:1px 12px 1px 12px;transform:rotate(-8deg)}
+.bar,.mx{border-radius:18px 5px 18px 5px}
+.card{border-radius:14px 4px 14px 4px}
+.grp{border-bottom:0;position:relative;padding-bottom:7px}
+.grp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--comp) 0 56px,var(--sun) 56px 104px,var(--line) 104px)}
+.tag.fn{background:rgba(232,168,42,.18);border-color:var(--sun);color:var(--ink)}
+.tag.new{background:var(--sun);color:#1a1a00;border-color:var(--sun)}
+.chips .tag,.tag{font-size:10.5px}
+.tg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="wrap">
+<div class="hero"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="sun" cx="44" cy="20" r="11"/><g stroke="var(--sun)" stroke-width="2.5" stroke-linecap="round"><path d="M44 3v4M44 33v4M27 20h4M57 20h4M32 8l3 3M53 29l3 3M56 8l-3 3"/></g><path class="st" d="M14 60C14 44 18 34 28 26"/><path class="lf" d="M28 26c-10-1-15 5-15 12 9 1 15-3 15-12z"/><path class="lf2" d="M18 46c-8 0-11 4-11 9 7 1 11-3 11-9z"/><path class="lf" d="M20 40c8-2 12-8 12-14-8 2-12 7-12 14z"/></svg><h1>Gated Content Atlas</h1></div>
+<svg class="vine" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C40 0 60 18 100 9S160 0 200 9 260 18 300 9 360 0 400 9 460 18 500 9 560 0 600 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+<p class="sub">What Opentrons' lab automation competitors put behind a form, and what Opentrons does. Browse the coverage matrix for gaps, then dig into the assets below.</p>
+<p class="status" id="status">Loading…</p>
+<p class="demo-note"><b>Illustrative example.</b> Portfolio copy with invented data: the titles, dates and descriptions are made up to show how the atlas works. They are not real vendor assets. The page is fixed at 2026-12-17.</p>
+
+<section>
+  <h2>Coverage matrix</h2>
+  <p class="hint">Assets per topic and vendor. A pink star marks something published in the last 4 weeks. Hover a cell to see the titles; click it to jump to those assets below. Dashed orange cells are topics where competitors publish but Opentrons has nothing.</p>
+  <div class="mx" id="matrix"></div>
+  <div id="tip" role="tooltip" hidden></div>
+</section>
+
+<section>
+  <h2>All assets</h2>
+  <p class="hint">Grouped by main topic, newest first within each group. Funnel stage is a best guess from the title and format. A pink star means published in the last 4 weeks (only shown where the publish date is known). A dashed gate tag means gating is likely from the page format and has not been seen directly.</p>
+<div class="bar" role="group" aria-label="Filters">
+  <label class="f">Vendor<select id="fv"></select></label>
+  <label class="f">Topic<select id="ft"></select></label>
+  <label class="f">Persona<select id="fp"></select></label>
+  <label class="f">Content type<select id="fc"></select></label>
+  <label class="f">Funnel stage<select id="ff"><option value="">All stages</option><option value="top">Top (awareness)</option><option value="middle">Middle (consideration)</option><option value="bottom">Bottom (decision)</option></select></label>
+  <label class="f">Search<input id="fq" type="search" placeholder="title or description"></label>
+  <button class="tg" id="gconf" aria-pressed="false">Confirmed gate only</button>
+  <button class="tg" id="gnew" aria-pressed="false">New since baseline</button>
+  <button class="tg" id="gstar" aria-pressed="false"><span class="star">★</span> Last 4 weeks</button>
+  <button class="tg" id="greset">Reset</button>
+  <label class="f">Group by<select id="fg"><option value="topic">Topic</option><option value="none">No grouping (newest first)</option></select></label><span class="count" id="count"></span>
+</div>
+  <div id="cards"></div>
+</section>
+
+<section class="foot" id="foot"></section>
+</div>
+<script>
+(async()=>{
+const TODAY=new Date("2026-12-17T12:00:00Z"); /* fixed date for this example snapshot */ const DAY=864e5, MAXAGE=730;
+const TOPIC={"ngs-genomics": "NGS & genomics", "pcr-qpcr": "PCR / qPCR", "nucleic-acid-extraction": "Nucleic acid extraction", "cell-culture": "Cell culture & cell assays", "protein-immunoassays": "Protein & immunoassays", "liquid-handling-basics": "Liquid handling basics", "automation-roi": "Automation ROI & budgets", "software-integration": "Software, LIMS & APIs", "compliance-gxp": "Compliance / GxP", "ai-lab": "AI & the autonomous lab", "synthetic-biology": "Synthetic biology", "drug-discovery-hts": "Drug discovery & HTS", "sample-management": "Sample management", "diagnostics": "Clinical & diagnostics", "product-platform": "Product / platform", "other": "Other"};
+const PERSONA={"bench-scientist": "Bench scientist", "lab-manager": "Lab manager", "automation-engineer": "Automation engineer", "pi-academic": "PI / academic lead", "procurement": "Procurement", "executive": "R&D executive"};
+const CTYPE={"guide":"Guide","ebook":"Ebook","report":"Report","checklist-template":"Checklist / template","on-demand-webinar":"On-demand webinar","case-study":"Case study","whitepaper":"Whitepaper","toolkit":"Toolkit"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//i.test(u||"")?u:null;
+const NOV="Opentrons";
+const FUNNEL={top:"Top of funnel",middle:"Middle of funnel",bottom:"Bottom of funnel"};
+const RB=/buyer|rfp|\broi\b|return on|business case|selecting|choos|forrester wave|verdantix|idc marketscape|green quadrant|everest group|(named|positioned|recognized|recognised)( as)? a? ?leader|leader in|case study|customer story|\bvs\.?\b|compar|demo|pricing/i;
+const RT=/trend|state of|barometer|index|benchmark|outlook|\bwatch\b|facts|what is|what it is|explained|uncovered|review|lessons|in review|talent gap|opportunity|backlash|greenwashing|good to know|rethinking|year[- ]over|first wave|where things stand|whitepaper|white paper|voices of/i;
+function funnel(r){
+  if(r.funnel&&FUNNEL[r.funnel])return r.funnel;
+  const t=(r.title||"")+" "+(r.content_type==="case-study"?"case study":"");
+  if(r.content_type==="case-study"||RB.test(t))return "bottom";
+  if(RT.test(t)||r.content_type==="report")return "top";
+  return "middle";
+}
+let rows=[],meta=null,sel=null;
+const F={v:"",t:"",p:"",c:"",q:"",conf:false,nw:false,st:false,f:"",g:"topic"};
+
+function age(r){ // days old; est flag when derived from rank
+  if(r.date){const d=new Date(r.date+"T00:00:00Z");return {a:Math.max(0,(TODAY-d)/DAY),est:false}}
+  if(r.rank&&r.rank_of){return {a:Math.min(MAXAGE,((r.rank-1)/Math.max(1,r.rank_of))*MAXAGE),est:true}}
+  return {a:MAXAGE*0.85,est:true,unk:true};
+}
+function prep(r){r._f=funnel(r);const x=age(r);r._a=x.a;r._est=x.est;r._unk=!!x.unk;r._new=!!(r.firstSeen&&r.firstSeen>"2026-10-08");r._star=!!(r.date&&r.date_precision!=="month"&&r._a<=28&&r._a>=0&&!r._est);return r}
+function inScope(r){
+  if(F.v&&r.vendor!==F.v)return false;
+  if(F.t&&!(r.topics||[]).includes(F.t))return false;
+  if(F.p&&!(r.personas||[]).includes(F.p))return false;
+  if(F.c&&r.content_type!==F.c)return false;
+  if(F.f&&r._f!==F.f)return false;
+  if(F.conf&&r.gated!=="confirmed")return false;
+  if(F.nw&&!r._new)return false;
+  if(F.st&&!r._star)return false;
+  if(F.q){const s=((r.title||"")+" "+(r.description||"")+" "+r.vendor).toLowerCase();if(!s.includes(F.q))return false}
+  return true;
+}
+function fmtDate(r){
+  if(r.date&&r.date_source==="first_seen")return "first seen "+r.date;
+  if(r.date)return r.date_precision==="month"?r.date.slice(0,7):r.date;
+  return r._unk?"undated":"undated, est. position "+r.rank+" of "+r.rank_of;
+}
+function fillSelect(el,obj,label,extra){
+  const cur=el.value;el.innerHTML='<option value="">'+label+'</option>'+Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join("");el.value=cur;
+}
+function buildFilters(){
+  const vs=[...new Set(rows.map(r=>r.vendor))].sort((a,b)=>a===NOV?-1:b===NOV?1:a.localeCompare(b));
+  const o={};vs.forEach(v=>o[v]=v);fillSelect($("fv"),o,"All vendors");
+  const tp={};Object.keys(TOPIC).forEach(k=>{if(rows.some(r=>(r.topics||[]).includes(k)))tp[k]=TOPIC[k]});fillSelect($("ft"),tp,"All topics");
+  fillSelect($("fp"),PERSONA,"All personas");fillSelect($("fc"),CTYPE,"All types");
+}
+// ---------- matrix ----------
+function matrix(list){
+  const vs=[...new Set(list.map(r=>r.vendor))].sort((a,b)=>a===NOV?-1:b===NOV?1:a.localeCompare(b));
+  const ts=Object.keys(TOPIC).filter(k=>list.some(r=>(r.topics||[]).includes(k)));
+  if(!ts.length){$("matrix").innerHTML='<p class="empty" style="padding:12px">No assets match.</p>';return}
+  const cnt={};list.forEach(r=>(r.topics||[]).forEach(t=>{const key=t+"|"+r.vendor;cnt[key]=(cnt[key]||0)+1}));
+  let h='<table class="m"><thead><tr><th></th>'+vs.map(v=>'<th class="'+(v===NOV?"nv":"")+'"><span>'+esc(v)+'</span></th>').join("")+'<th><span>Competitor total</span></th></tr></thead><tbody>';
+  ts.forEach(t=>{
+    const comp=vs.filter(v=>v!==NOV).reduce((a,v)=>a+(cnt[t+"|"+v]||0),0);
+    const novc=cnt[t+"|"+NOV]||0;
+    h+='<tr><th class="r" scope="row">'+esc(TOPIC[t])+'</th>';
+    vs.forEach(v=>{const c=cnt[t+"|"+v]||0;const nv=v===NOV;
+      const bg=c?(nv?"background:rgba(194,65,12,"+Math.min(.5,.12+c*.06)+")":"background:rgba(var(--heat),"+Math.min(.6,.08+c*.07)+")"):"";
+      const gap=nv&&!c&&comp>=3;
+      const hs=list.some(r=>r._star&&r.vendor===v&&(r.topics||[]).includes(t));h+='<td class="'+(nv?"nv ":"")+(c?"":"z ")+(gap?"gap ":"")+(F.st&&!hs?"dimc":"")+'" style="'+bg+'"><button data-t="'+t+'" data-v="'+esc(v)+'" aria-label="'+esc(TOPIC[t]+", "+v+": "+c)+'">'+(c||"·")+'</button>'+(list.some(r=>r._star&&r.vendor===v&&(r.topics||[]).includes(t))?'<span class="cell-star" aria-hidden="true">★</span>':"")+'</td>'});
+    h+='<td>'+comp+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  $("matrix").innerHTML=h;
+  const tip=$("tip");
+  const show=b=>{
+    const items=list.filter(r=>(r.topics||[]).includes(b.dataset.t)&&r.vendor===b.dataset.v).sort((x,y)=>x._a-y._a);
+    if(!items.length){tip.hidden=true;return}
+    tip.innerHTML='<b>'+esc(b.dataset.v)+' · '+esc(TOPIC[b.dataset.t])+'</b><ul>'+items.slice(0,10).map(r=>'<li>'+(r._star?'<span style="color:var(--star);opacity:1;font-size:12px">★ </span>':'')+esc(r.title)+' <span>'+esc(CTYPE[r.content_type]||"")+'</span></li>').join("")+(items.length>10?'<li><span>+'+(items.length-10)+' more</span></li>':"")+'</ul>';
+    tip.hidden=false;
+    const r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+    let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8);
+    let y=r.bottom+8; if(y+th>innerHeight-8)y=Math.max(8,r.top-th-8);
+    tip.style.left=x+"px";tip.style.top=y+"px";
+  };
+  $("matrix").querySelectorAll("button").forEach(b=>{
+    b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onmouseleave=()=>{tip.hidden=true};b.onblur=()=>{tip.hidden=true};
+    b.onclick=()=>{if(b.textContent==='·')return;F.t=b.dataset.t;F.v=b.dataset.v;$("ft").value=F.t;$("fv").value=F.v;tip.hidden=true;render();$("cards").scrollIntoView({behavior:"smooth",block:"start"})}});
+  $("matrix").onscroll=()=>{tip.hidden=true};
+}
+// ---------- cards ----------
+function cards(list){
+  if(!list.length){$("cards").innerHTML='<p class="empty">No assets match these filters.</p>';return}
+  const one=r=>{
+    const u=safe(r.url),t=esc(r.title);
+    const rec=Math.round((1-r._a/MAXAGE)*100);
+    return '<article class="card'+(r.vendor===NOV?" nov":"")+'" data-id="'+esc(r.id)+'"><div class="meta">'+(r._star?'<span class="star" title="Published in the last 4 weeks" aria-label="Published in the last 4 weeks">★</span>':"")+'<span class="tag v">'+esc(r.vendor)+'</span>'+(r._new?'<span class="tag new">New</span>':"")+'<span class="tag">'+esc(CTYPE[r.content_type]||r.content_type)+'</span><span class="tag fn">'+esc(FUNNEL[r._f])+'</span><span class="tag '+(r.gated==="confirmed"?"gc":"gl")+'">'+(r.gated==="confirmed"?"Gated":"Likely gated")+'</span></div>'+(u?'<a class="ti" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>':'<span class="ti">'+t+'</span>')+'<div class="d">'+esc(r.description)+'</div><div class="chips">'+(r.topics||[]).map(x=>'<span class="tag">'+esc(TOPIC[x]||x)+'</span>').join("")+'</div><div class="meta">'+(r._est?"~ ":"")+esc(fmtDate(r))+' · '+(r.personas||[]).map(p=>PERSONA[p]||p).join(", ")+'</div><div class="rec" title="Recency"><b style="width:'+rec+'%"></b></div></article>';
+  
+  };
+  const sorted=list.slice().sort((a,b)=>a._a-b._a);
+  if(F.g==="none"){$("cards").innerHTML='<div class="cards">'+sorted.map(one).join("")+'</div>';return}
+  const by={};
+  sorted.forEach(r=>{const k=(F.t&&(r.topics||[]).includes(F.t))?F.t:((r.topics||[])[0]||"other");(by[k]=by[k]||[]).push(r)});
+  const keys=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+  $("cards").innerHTML=keys.map(k=>'<div class="grp"><h3>'+esc(TOPIC[k]||k)+'</h3><span>'+by[k].length+' asset'+(by[k].length===1?"":"s")+'</span></div><div class="cards">'+by[k].map(one).join("")+'</div>').join("");
+}
+function renderMeta(){
+  const nov=rows.filter(r=>r.vendor===NOV).length;
+  $("status").textContent=rows.length+" assets from "+new Set(rows.map(r=>r.vendor)).size+" vendors ("+nov+" Opentrons)"+(meta&&meta.lastChecked?" · last checked "+meta.lastChecked:"")+(meta&&meta.nextCheck?" · next scrape "+meta.nextCheck:"");
+  let h='<p><b>How to read this.</b> Items found at launch (baseline, 8 Oct 2026, in this example) carry a publish date only when the vendor page showed one; the rest are placed by their position on the vendor page, assuming newest first. Items added by the scheduled scrapes are stamped with the date first seen, which is when the vendor posted or the scrape noticed it.</p>';
+  if(meta){
+    if(meta.coverage)h+='<p><b>Coverage.</b> '+esc(meta.coverage)+'</p>';
+    if(meta.thin)h+='<p><b>Thin or unverified vendors.</b> '+esc(meta.thin)+'</p>';
+    if(meta.changes)h+='<p><b>Latest scrape.</b> '+esc(meta.changes)+'</p>';
+  }
+  $("foot").innerHTML=h;
+}
+function render(){
+  const list=rows.filter(inScope);
+  $("count").textContent=list.length+" of "+rows.length+" shown";
+  matrix(rows);cards(list);
+  const ns=rows.filter(r=>r._star).length;$("gstar").innerHTML='<span class="star">★</span> Last 4 weeks ('+ns+')';$("gstar").title="Today: "+TODAY.toISOString().slice(0,10)+". Newest dated item: "+(rows.reduce((m,r)=>r.date&&r.date>m?r.date:m,"")||"none")+". Items with a known date in the last 28 days: "+ns;
+}
+// ---------- wiring ----------
+$("fv").onchange=e=>{F.v=e.target.value;render()};$("ft").onchange=e=>{F.t=e.target.value;render()};
+$("fp").onchange=e=>{F.p=e.target.value;render()};$("fc").onchange=e=>{F.c=e.target.value;render()};$("ff").onchange=e=>{F.f=e.target.value;render()};
+$("fq").oninput=e=>{F.q=e.target.value.trim().toLowerCase();render()};
+function tog(id,key){$(id).onclick=()=>{F[key]=!F[key];$(id).setAttribute("aria-pressed",F[key]);render();if(F[key]){const el=$("cards");if(el&&el.getBoundingClientRect().top>innerHeight*.75)window.scrollBy({top:el.getBoundingClientRect().top-260,behavior:"smooth"})}}}
+tog("gconf","conf");tog("gnew","nw");tog("gstar","st");
+$("greset").onclick=()=>{Object.assign(F,{v:"",t:"",p:"",c:"",q:"",conf:false,nw:false,st:false,f:""});["fv","ft","fp","fc","ff"].forEach(i=>$(i).value="");$("fq").value="";["gconf","gnew","gstar"].forEach(i=>$(i).setAttribute("aria-pressed","false"));render()};
+$("fg").onchange=e=>{F.g=e.target.value;render()};
+
+/* Example data (invented for this portfolio piece). In the live build these rows came from the page database. */
+const DEMO_ROWS=[{"id": "a001", "vendor": "Opentrons", "title": "Getting started with lab automation: a guide for first-time buyers", "content_type": "ebook", "topics": ["liquid-handling-basics", "product-platform"], "personas": ["bench-scientist", "pi-academic", "lab-manager"], "description": "What a benchtop robot can and cannot do, and how to pick a first workflow.", "gated": "confirmed", "url": "", "date": "2026-09-14", "date_precision": "day"}, {"id": "a002", "vendor": "Opentrons", "title": "Writing your first protocol with the Python API", "content_type": "guide", "topics": ["software-integration", "liquid-handling-basics"], "personas": ["bench-scientist", "automation-engineer"], "description": "Step-by-step protocol authoring, from labware definitions to a full run.", "gated": "confirmed", "url": "", "date": "2026-06-02", "date_precision": "day"}, {"id": "a003", "vendor": "Opentrons", "title": "Automated NGS library prep on a benchtop robot", "content_type": "whitepaper", "topics": ["ngs-genomics"], "personas": ["bench-scientist", "lab-manager"], "description": "Application note with hands-on time, yield and consistency results.", "gated": "confirmed", "url": "", "date": "2026-04-21", "date_precision": "day"}, {"id": "a004", "vendor": "Opentrons", "title": "PCR and qPCR setup: protocol templates", "content_type": "checklist-template", "topics": ["pcr-qpcr"], "personas": ["bench-scientist"], "description": "Ready-to-run templates for common plate layouts.", "gated": "confirmed", "url": "", "date": "2026-11-26", "date_precision": "day", "firstSeen": "2026-11-26"}, {"id": "a005", "vendor": "Opentrons", "title": "Magnetic bead nucleic acid extraction at 96 samples", "content_type": "whitepaper", "topics": ["nucleic-acid-extraction"], "personas": ["bench-scientist", "lab-manager"], "description": "Throughput and yield compared with a manual kit workflow.", "gated": "confirmed", "url": "", "date": "2025-11", "date_precision": "month"}, {"id": "a006", "vendor": "Opentrons", "title": "How a university core cut setup time in half", "content_type": "case-study", "topics": ["ngs-genomics", "automation-roi"], "personas": ["pi-academic", "lab-manager"], "description": "Customer story from an academic genomics core.", "gated": "confirmed", "url": "", "rank": 4, "rank_of": 9}, {"id": "a007", "vendor": "Opentrons", "title": "ELISA automation application note", "content_type": "whitepaper", "topics": ["protein-immunoassays"], "personas": ["bench-scientist"], "description": "Plate washing and reagent addition with an add-on module.", "gated": "likely", "url": "", "rank": 6, "rank_of": 9}, {"id": "a008", "vendor": "Opentrons", "title": "Synthetic biology construct assembly workflows", "content_type": "guide", "topics": ["synthetic-biology", "pcr-qpcr"], "personas": ["bench-scientist", "automation-engineer"], "description": "Golden Gate and Gibson assembly set up on an open platform.", "gated": "confirmed", "url": "", "date": "2026-10-30", "date_precision": "day", "firstSeen": "2026-10-30"}, {"id": "a009", "vendor": "Opentrons", "title": "On-demand webinar: building a shared protocol library", "content_type": "on-demand-webinar", "topics": ["software-integration", "other"], "personas": ["automation-engineer", "lab-manager"], "description": "Versioning and sharing protocols across a lab group.", "gated": "confirmed", "url": "", "rank": 8, "rank_of": 9}, {"id": "a010", "vendor": "Hamilton", "title": "The buyer's guide to automated liquid handlers", "content_type": "ebook", "topics": ["liquid-handling-basics", "automation-roi"], "personas": ["lab-manager", "procurement", "executive"], "description": "Evaluation criteria, from deck size to service contracts.", "gated": "confirmed", "url": "", "date": "2026-05-11", "date_precision": "day"}, {"id": "a011", "vendor": "Hamilton", "title": "Walk-away NGS library prep at 96 samples", "content_type": "whitepaper", "topics": ["ngs-genomics"], "personas": ["lab-manager", "automation-engineer"], "description": "Validated library prep methods with run times.", "gated": "confirmed", "url": "", "date": "2026-03-02", "date_precision": "day"}, {"id": "a012", "vendor": "Hamilton", "title": "Sample management for biobanks", "content_type": "guide", "topics": ["sample-management"], "personas": ["lab-manager", "executive"], "description": "Storage, retrieval and tracking for large sample collections.", "gated": "confirmed", "url": "", "date": "2025-12", "date_precision": "month"}, {"id": "a013", "vendor": "Hamilton", "title": "Plasmid prep for synthetic biology at scale", "content_type": "case-study", "topics": ["synthetic-biology", "nucleic-acid-extraction"], "personas": ["automation-engineer", "executive"], "description": "A synbio company's move from manual minipreps to automation.", "gated": "confirmed", "url": "", "date": "2026-12-01", "date_precision": "day", "firstSeen": "2026-12-01"}, {"id": "a014", "vendor": "Hamilton", "title": "Integrating liquid handlers with LIMS", "content_type": "whitepaper", "topics": ["software-integration", "sample-management"], "personas": ["automation-engineer"], "description": "Data flows between the deck, sample tracking and the LIMS.", "gated": "confirmed", "url": "", "rank": 5, "rank_of": 14}, {"id": "a015", "vendor": "Hamilton", "title": "Meeting GMP requirements with automated workflows", "content_type": "whitepaper", "topics": ["compliance-gxp"], "personas": ["lab-manager", "executive"], "description": "Validation, audit trails and change control.", "gated": "confirmed", "url": "", "rank": 7, "rank_of": 14}, {"id": "a016", "vendor": "Hamilton", "title": "High-throughput screening deck configurations", "content_type": "toolkit", "topics": ["drug-discovery-hts"], "personas": ["automation-engineer"], "description": "Reference layouts for screening campaigns.", "gated": "likely", "url": "", "rank": 11, "rank_of": 14}, {"id": "a017", "vendor": "Hamilton", "title": "Clinical sample prep: automation in the diagnostic lab", "content_type": "report", "topics": ["diagnostics", "nucleic-acid-extraction"], "personas": ["lab-manager", "executive"], "description": "Throughput and error-rate trends in clinical labs.", "gated": "confirmed", "url": "", "date": "2026-08-19", "date_precision": "day"}, {"id": "a018", "vendor": "Tecan", "title": "Building a business case for lab automation", "content_type": "toolkit", "topics": ["automation-roi"], "personas": ["lab-manager", "executive", "procurement"], "description": "ROI worksheet and slides for internal approval.", "gated": "confirmed", "url": "", "date": "2026-11-23", "date_precision": "day", "firstSeen": "2026-11-23"}, {"id": "a019", "vendor": "Tecan", "title": "Lab automation trends report 2026", "content_type": "report", "topics": ["ai-lab", "automation-roi"], "personas": ["executive", "lab-manager"], "description": "Survey of lab leaders on budgets, staffing and automation plans.", "gated": "confirmed", "url": "", "date": "2026-02-09", "date_precision": "day"}, {"id": "a020", "vendor": "Tecan", "title": "Automating ELISA end to end", "content_type": "guide", "topics": ["protein-immunoassays"], "personas": ["bench-scientist", "lab-manager"], "description": "Workflow design, plate handling and readers.", "gated": "confirmed", "url": "", "date": "2026-07-15", "date_precision": "day"}, {"id": "a021", "vendor": "Tecan", "title": "Mass spec sample prep for proteomics", "content_type": "whitepaper", "topics": ["protein-immunoassays", "drug-discovery-hts"], "personas": ["automation-engineer", "bench-scientist"], "description": "Digestion and cleanup on an automated platform.", "gated": "confirmed", "url": "", "rank": 6, "rank_of": 15}, {"id": "a022", "vendor": "Tecan", "title": "21 CFR Part 11 and automated liquid handling", "content_type": "checklist-template", "topics": ["compliance-gxp"], "personas": ["lab-manager"], "description": "Checklist for audit trails, user access and e-signatures.", "gated": "confirmed", "url": "", "rank": 9, "rank_of": 15}, {"id": "a023", "vendor": "Tecan", "title": "Compound management for screening labs", "content_type": "guide", "topics": ["drug-discovery-hts", "sample-management"], "personas": ["automation-engineer", "lab-manager"], "description": "Storage, plating and tracking of compound libraries.", "gated": "likely", "url": "", "rank": 12, "rank_of": 15}, {"id": "a024", "vendor": "Tecan", "title": "Next-generation sequencing prep: selecting a platform", "content_type": "ebook", "topics": ["ngs-genomics", "liquid-handling-basics"], "personas": ["lab-manager", "procurement"], "description": "Comparison of throughput tiers for NGS prep.", "gated": "confirmed", "url": "", "date": "2025-10", "date_precision": "month"}, {"id": "a025", "vendor": "Beckman Coulter", "title": "Scaling magnetic bead nucleic acid extraction", "content_type": "whitepaper", "topics": ["nucleic-acid-extraction"], "personas": ["lab-manager", "automation-engineer"], "description": "Throughput benchmarks for bead-based extraction.", "gated": "confirmed", "url": "", "date": "2026-06-24", "date_precision": "day"}, {"id": "a026", "vendor": "Beckman Coulter", "title": "Validating automated workflows in regulated labs", "content_type": "guide", "topics": ["compliance-gxp"], "personas": ["lab-manager", "executive"], "description": "IQ/OQ/PQ and documentation for automated methods.", "gated": "confirmed", "url": "", "date": "2026-03-30", "date_precision": "day"}, {"id": "a027", "vendor": "Beckman Coulter", "title": "Cell-based assay automation playbook", "content_type": "ebook", "topics": ["cell-culture"], "personas": ["bench-scientist", "automation-engineer"], "description": "Seeding, dosing and readout workflows.", "gated": "confirmed", "url": "", "rank": 5, "rank_of": 12}, {"id": "a028", "vendor": "Beckman Coulter", "title": "NGS automation for clinical genomics", "content_type": "case-study", "topics": ["ngs-genomics", "diagnostics"], "personas": ["lab-manager", "executive"], "description": "A hospital lab's sequencing scale-up.", "gated": "confirmed", "url": "", "date": "2026-12-08", "date_precision": "day", "firstSeen": "2026-12-08"}, {"id": "a029", "vendor": "Beckman Coulter", "title": "Method development tips for new users", "content_type": "on-demand-webinar", "topics": ["product-platform", "software-integration"], "personas": ["automation-engineer"], "description": "Recorded session on building and editing methods.", "gated": "likely", "url": "", "rank": 8, "rank_of": 12}, {"id": "a030", "vendor": "Beckman Coulter", "title": "The cost of manual pipetting errors", "content_type": "report", "topics": ["automation-roi", "liquid-handling-basics"], "personas": ["lab-manager", "executive"], "description": "Estimates of rework and reagent waste in manual workflows.", "gated": "confirmed", "url": "", "date": "2025-09", "date_precision": "month"}, {"id": "a031", "vendor": "Agilent", "title": "qPCR setup automation and data integrity", "content_type": "whitepaper", "topics": ["pcr-qpcr", "compliance-gxp"], "personas": ["lab-manager", "bench-scientist"], "description": "Linking plate setup to data integrity controls.", "gated": "confirmed", "url": "", "date": "2026-10-12", "date_precision": "day", "firstSeen": "2026-10-12"}, {"id": "a032", "vendor": "Agilent", "title": "AI-assisted assay optimization", "content_type": "report", "topics": ["ai-lab", "drug-discovery-hts"], "personas": ["executive", "automation-engineer"], "description": "How machine learning shortens assay development cycles.", "gated": "confirmed", "url": "", "date": "2026-11-30", "date_precision": "day", "firstSeen": "2026-11-30"}, {"id": "a033", "vendor": "Agilent", "title": "Cell analysis workflows for small biotech teams", "content_type": "guide", "topics": ["cell-culture"], "personas": ["bench-scientist", "pi-academic"], "description": "Automating cell assays with limited staff.", "gated": "confirmed", "url": "", "date": "2026-05-06", "date_precision": "day"}, {"id": "a034", "vendor": "Agilent", "title": "Choosing a liquid handler for your workflow", "content_type": "ebook", "topics": ["liquid-handling-basics", "automation-roi"], "personas": ["procurement", "lab-manager"], "description": "Decision guide across throughput levels.", "gated": "confirmed", "url": "", "rank": 7, "rank_of": 13}, {"id": "a035", "vendor": "Agilent", "title": "Compliance-ready lab informatics", "content_type": "whitepaper", "topics": ["software-integration", "compliance-gxp"], "personas": ["lab-manager", "executive"], "description": "Connecting instruments, data systems and audit trails.", "gated": "likely", "url": "", "rank": 10, "rank_of": 13}, {"id": "a036", "vendor": "Eppendorf", "title": "Pipetting error: sources and solutions", "content_type": "guide", "topics": ["liquid-handling-basics"], "personas": ["bench-scientist"], "description": "Common technique errors and how to measure them.", "gated": "confirmed", "url": "", "date": "2026-01-19", "date_precision": "day"}, {"id": "a037", "vendor": "Eppendorf", "title": "Automated cell culture passaging", "content_type": "whitepaper", "topics": ["cell-culture"], "personas": ["bench-scientist", "lab-manager"], "description": "Moving routine passaging onto an automated workstation.", "gated": "confirmed", "url": "", "date": "2026-09-28", "date_precision": "day"}, {"id": "a038", "vendor": "Eppendorf", "title": "Reproducibility in the cell lab", "content_type": "ebook", "topics": ["cell-culture", "other"], "personas": ["bench-scientist", "pi-academic"], "description": "Practical steps to reduce variability.", "gated": "confirmed", "url": "", "rank": 4, "rank_of": 10}, {"id": "a039", "vendor": "Eppendorf", "title": "Automating PCR setup on a compact workstation", "content_type": "checklist-template", "topics": ["pcr-qpcr"], "personas": ["bench-scientist"], "description": "Plate layouts and setup checklist.", "gated": "likely", "url": "", "rank": 6, "rank_of": 10}, {"id": "a040", "vendor": "Eppendorf", "title": "Sample storage and traceability", "content_type": "guide", "topics": ["sample-management"], "personas": ["lab-manager"], "description": "Labelling, freezer organization and chain of custody.", "gated": "confirmed", "url": "", "date": "2025-07", "date_precision": "month"}, {"id": "a041", "vendor": "INTEGRA Biosciences", "title": "Benchtop pipetting robots for routine PCR", "content_type": "whitepaper", "topics": ["pcr-qpcr", "liquid-handling-basics"], "personas": ["bench-scientist", "lab-manager"], "description": "Fast plate setup on a compact robot.", "gated": "confirmed", "url": "", "date": "2026-11-25", "date_precision": "day", "firstSeen": "2026-11-25"}, {"id": "a042", "vendor": "INTEGRA Biosciences", "title": "Serial dilutions made simple", "content_type": "guide", "topics": ["liquid-handling-basics"], "personas": ["bench-scientist"], "description": "Setting up dilution series without programming.", "gated": "confirmed", "url": "", "date": "2026-04-08", "date_precision": "day"}, {"id": "a043", "vendor": "INTEGRA Biosciences", "title": "ELISA plate preparation without an automation team", "content_type": "whitepaper", "topics": ["protein-immunoassays"], "personas": ["bench-scientist"], "description": "Semi-automated ELISA prep for small labs.", "gated": "confirmed", "url": "", "rank": 5, "rank_of": 11}, {"id": "a044", "vendor": "INTEGRA Biosciences", "title": "Cost of ownership: benchtop vs high-end liquid handlers", "content_type": "report", "topics": ["automation-roi"], "personas": ["procurement", "lab-manager", "pi-academic"], "description": "Purchase, service and consumable costs compared.", "gated": "confirmed", "url": "", "date": "2026-07-21", "date_precision": "day"}, {"id": "a045", "vendor": "INTEGRA Biosciences", "title": "Normalization workflows for NGS", "content_type": "checklist-template", "topics": ["ngs-genomics"], "personas": ["bench-scientist"], "description": "DNA normalization before library prep.", "gated": "likely", "url": "", "rank": 8, "rank_of": 11}, {"id": "a046", "vendor": "Formulatrix", "title": "Low-volume dispensing for assay miniaturization", "content_type": "whitepaper", "topics": ["drug-discovery-hts", "protein-immunoassays"], "personas": ["automation-engineer", "bench-scientist"], "description": "Non-contact dispensing to cut reagent use.", "gated": "confirmed", "url": "", "date": "2026-08-04", "date_precision": "day"}, {"id": "a047", "vendor": "Formulatrix", "title": "Protein crystallization automation", "content_type": "guide", "topics": ["protein-immunoassays"], "personas": ["bench-scientist"], "description": "Screen setup and imaging workflows.", "gated": "confirmed", "url": "", "rank": 3, "rank_of": 8}, {"id": "a048", "vendor": "Formulatrix", "title": "Miniaturized PCR: savings at scale", "content_type": "report", "topics": ["pcr-qpcr", "automation-roi"], "personas": ["lab-manager", "procurement"], "description": "Reagent savings from low-volume reactions.", "gated": "confirmed", "url": "", "date": "2025-11", "date_precision": "month"}, {"id": "a049", "vendor": "Formulatrix", "title": "Synthetic biology screening workflows", "content_type": "case-study", "topics": ["synthetic-biology", "drug-discovery-hts"], "personas": ["automation-engineer", "executive"], "description": "Strain engineering screens at higher throughput.", "gated": "likely", "url": "", "rank": 6, "rank_of": 8}, {"id": "a050", "vendor": "SPT Labtech", "title": "Miniaturizing NGS library prep", "content_type": "whitepaper", "topics": ["ngs-genomics", "automation-roi"], "personas": ["lab-manager", "automation-engineer"], "description": "Cost per sample at reduced reaction volumes.", "gated": "confirmed", "url": "", "date": "2026-10-20", "date_precision": "day", "firstSeen": "2026-10-20"}, {"id": "a051", "vendor": "SPT Labtech", "title": "Single-cell workflows at nanoliter volumes", "content_type": "guide", "topics": ["ngs-genomics", "cell-culture"], "personas": ["bench-scientist", "automation-engineer"], "description": "Miniaturized prep for single-cell sequencing.", "gated": "confirmed", "url": "", "date": "2026-06-15", "date_precision": "day"}, {"id": "a052", "vendor": "SPT Labtech", "title": "Automating compound screening", "content_type": "case-study", "topics": ["drug-discovery-hts"], "personas": ["automation-engineer", "executive"], "description": "A screening group's throughput gains.", "gated": "confirmed", "url": "", "rank": 4, "rank_of": 9}, {"id": "a053", "vendor": "SPT Labtech", "title": "Integration with lab scheduling software", "content_type": "whitepaper", "topics": ["software-integration"], "personas": ["automation-engineer"], "description": "Connecting dispensers to scheduling and LIMS.", "gated": "likely", "url": "", "rank": 7, "rank_of": 9}];
+meta={"lastChecked": "2026-12-15", "nextCheck": "2026-12-18", "coverage": "Nine vendors in this example set: Opentrons and eight competitors in laboratory liquid handling.", "thin": "Formulatrix and SPT Labtech list fewer gated assets than the others in this example.", "changes": "Six new items since the last check, including two case studies and an ROI toolkit (example)."};
+rows=DEMO_ROWS.map(r=>prep(Object.assign({},r)));buildFilters();renderMeta();render();
+})();
+</script>
+
+</body></html>
