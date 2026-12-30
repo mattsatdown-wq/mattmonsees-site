@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal interests — Matt Monsees</title>
+<meta name="description" content="Ideas, books, music, and a gene that Matt Monsees keeps coming back to. Small interactive notes meant to start a conversation.">
+<link rel="canonical" href="https://mattmonsees.com/interests/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F1EA;--card:#FBFAF6;--ink:#161616;--muted:#55524A;--rule:#C9C4B6;--accent:#2C3E99;--violet:#5B36C9;--coral:#E0714F;--mint:#2F8F5B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--ink)}a:hover{color:var(--violet)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+@media (max-width:760px){.wrap{padding:0 20px}}
+header.bar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--ink)}
+header.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px}
+header.bar a{text-decoration:none;font-size:13px;letter-spacing:.1em}
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:48px}}
+.hero h1{margin:0;font-size:clamp(46px,6vw,84px);line-height:.98}
+.hero h1 em{color:var(--violet);font-style:normal}
+.hero p{margin:0;color:#3A3832;max-width:520px}
+.kicker{margin:0 0 14px;font-size:12.5px;letter-spacing:.14em;color:var(--violet)}
+.threads{width:100%;height:auto;display:block}
+.threads path{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round}
+.threads circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.1}
+.threads .hot{stroke:var(--violet)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 28px;border-bottom:1px solid var(--rule)}
+.chip{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:0 14px;min-height:40px;cursor:pointer;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip:focus-visible,.card button:focus-visible,input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:32px 0 96px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.wide{grid-column:span 2}
+@media (max-width:640px){.card.wide{grid-column:auto}}
+.card[hidden]{display:none}
+.tag{margin:0;font-size:11.5px;letter-spacing:.12em;color:var(--accent);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.tag span{white-space:nowrap}
+.tag span:last-child{color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+.card h2{margin:0;font-size:31px;line-height:1.08}
+.card p{margin:0;color:#3A3832;font-size:15.5px}
+.card .ask{margin-top:auto;padding-top:12px;border-top:1px dashed var(--rule);font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+.card .ask b{color:var(--violet);font-weight:500}
+.lab{border:1px solid var(--ink);background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.lab label{font:500 11.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.lab output{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--violet);min-height:28px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.mini{appearance:none;border:1px solid var(--ink);background:#fff;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:0 12px;min-height:36px;cursor:pointer}
+.mini[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.note{font:400 11px/1.4 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.03em}
+/* overton */
+.ov{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink)}
+.ov div{padding:10px 4px;text-align:center;font:500 10.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.04em;border-left:1px solid var(--rule)}
+.ov div:first-child{border-left:0}
+@media (max-width:640px){.ov div{writing-mode:vertical-rl;transform:rotate(180deg);height:96px;padding:8px 0;display:flex;align-items:center;justify-content:center;margin:0 auto;width:100%}}
+.ov .win{position:absolute;top:-6px;bottom:-6px;border:2px solid var(--violet);background:rgba(91,54,201,.08);transition:left .35s ease;pointer-events:none}
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:18px;height:140px;border-bottom:1px solid var(--ink);padding:0 8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.bar i{display:block;width:100%;background:var(--ink);transition:height .3s ease}
+.bar.alt i{background:var(--violet)}
+.bar span{font:500 11px 'IBM Plex Mono',monospace;color:var(--muted)}
+.verdict{font:500 13px/1.4 'IBM Plex Mono',monospace}
+/* scale */
+.scale{width:100%;height:auto;display:block}
+.scale .beam{transition:transform .4s ease;transform-origin:150px 40px}
+/* glass */
+.glass{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.glass span{aspect-ratio:1;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font:500 12px 'IBM Plex Mono',monospace;color:var(--muted);transition:background .12s}
+.glass span.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.seq{font:500 13px/1.5 'IBM Plex Mono',monospace;word-break:break-all;min-height:40px}
+/* attention */
+.toks{display:flex;flex-wrap:wrap;gap:6px}
+.tok{appearance:none;border:1px solid var(--ink);background:#fff;font:500 13px 'IBM Plex Mono',monospace;padding:0 10px;min-height:38px;cursor:pointer;position:relative}
+.tok[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.formula{font:400 15px/1.6 'IBM Plex Mono',monospace;background:var(--ink);color:var(--paper);padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.formula b{color:#B9A6F5;font-weight:400}
+footer{border-top:1px solid var(--ink);padding:20px 0 40px;font:400 12px 'IBM Plex Mono',monospace;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap mono" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:60px"><a href="/">← MATT MONSEES</a><a href="/#contact" style="color:var(--accent)">SAY HELLO →</a></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div>
+<p class="kicker mono">PERSONAL INTERESTS</p>
+<h1 class="serif">Threads that keep <em>pulling me.</em></h1>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<svg class="threads" viewBox="0 0 420 120" aria-hidden="true">
+<path d="M10 90 C 80 20, 140 110, 210 60 S 330 10, 410 40"></path>
+<path class="hot" d="M10 30 C 90 100, 160 10, 230 70 S 340 110, 410 80"></path>
+<path d="M10 60 C 120 60, 150 20, 250 30 S 360 90, 410 100"></path>
+<circle cx="210" cy="60" r="4"></circle><circle cx="230" cy="70" r="4"></circle><circle cx="250" cy="30" r="4"></circle>
+</svg>
+<p>Ideas, books, music, and one gene that I come back to when I'm not working. Each one is short on purpose. If one of them catches, that's the conversation I'd rather have.</p>
+</div>
+</section>
+
+<nav class="filters" aria-label="Filter topics">
+<button class="chip" aria-pressed="true" data-f="all">All</button>
+<button class="chip" aria-pressed="false" data-f="ideas">Ideas</button>
+<button class="chip" aria-pressed="false" data-f="minds">How minds dodge</button>
+<button class="chip" aria-pressed="false" data-f="earth">Land &amp; futures</button>
+<button class="chip" aria-pressed="false" data-f="machines">Machines</button>
+<button class="chip" aria-pressed="false" data-f="books">Books</button>
+<button class="chip" aria-pressed="false" data-f="music">Music</button>
+</nav>
+
+<div class="grid" id="grid">
+
+<!-- Overton -->
+<article class="card wide" data-cat="ideas">
+<p class="tag mono"><span>01 · IDEAS</span><span>JOSEPH OVERTON, 1990s</span></p>
+<h2 class="serif">The Overton window</h2>
+<p>What counts as a reasonable policy isn't fixed. It's a window on a spectrum, and it slides. The ideas outside it don't need to win an argument to move it; they just need to be said often enough that the next thing over sounds moderate.</p>
+<div class="lab">
+<div class="ov" id="ov"><div>UNTHINKABLE</div><div>RADICAL</div><div>ACCEPTABLE</div><div>SENSIBLE</div><div>POPULAR</div><div>POLICY</div><span class="win" id="ovwin" style="left:0;width:50%"></span></div>
+<label for="ovr">WHERE THE FOUR-DAY WORK WEEK SITS<output id="ovo">2015</output></label>
+<input id="ovr" type="range" min="0" max="3" step="1" value="0">
+<p class="note" id="ovn">Slide through the years (my rough read, not polling). The window shifts, and the same idea reads differently.</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · which idea in marketing is in the "radical" box right now</p>
+</article>
+
+<!-- Jevons -->
+<article class="card" data-cat="ideas">
+<p class="tag mono"><span>02 · IDEAS</span><span>W. S. JEVONS, 1865</span></p>
+<h2 class="serif">Jevons paradox</h2>
+<p>Jevons noticed that better steam engines didn't save coal. They made coal so useful that Britain burned more of it. Efficiency lowers the price of a service, and if demand is hungry enough, total use goes up.</p>
+<div class="lab">
+<label for="jr">EFFICIENCY GAIN<output id="jo">40%</output></label>
+<input id="jr" type="range" min="0" max="80" step="5" value="40">
+<div class="row" role="group" aria-label="How hungry is demand"><button class="mini" data-e="0.5" aria-pressed="false">DEMAND: LAZY</button><button class="mini" data-e="1.5" aria-pressed="true">DEMAND: HUNGRY</button></div>
+<div class="bars"><div class="bar"><i id="jb0" style="height:60%"></i><span>BEFORE</span></div><div class="bar alt"><i id="jb1" style="height:60%"></i><span>AFTER</span></div></div>
+<p class="verdict" id="jv"></p>
+<p class="note">Toy model: resource use ∝ (1 − gain)^(1 − elasticity).</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · what AI tokens and coal have in common</p>
+</article>
+
+<!-- Dam -->
+<article class="card wide" data-cat="minds">
+<p class="tag mono"><span>03 · HOW MINDS DODGE</span><span>JARED DIAMOND, COLLAPSE</span></p>
+<h2 class="serif">The people closest to the dam</h2>
+<p>Diamond describes people living downstream of a dam who were asked how worried they were about it failing. Worry rose the closer they lived, until the people right below it, who'd have no chance if it went, rated the risk at about zero. Some facts are too heavy to hold, so the mind sets them down.</p>
+<div class="lab">
+<svg viewBox="0 0 600 170" style="width:100%;height:auto;display:block" role="img" aria-label="Illustrative curve: worry rises as homes get closer to the dam, then drops to near zero right below it">
+<rect x="560" y="20" width="22" height="120" fill="#161616"></rect>
+<text x="571" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#55524A">DAM</text>
+<line x1="20" y1="140" x2="560" y2="140" stroke="#161616"></line>
+<path id="damcurve" d="M20 128 C 160 120, 300 90, 420 45 S 520 30, 540 135" fill="none" stroke="#5B36C9" stroke-width="2"></path>
+<circle id="damdot" r="6" fill="#5B36C9" cx="300" cy="90"></circle>
+<text x="20" y="160" font-family="IBM Plex Mono" font-size="11" fill="#55524A">FAR DOWNSTREAM</text>
+</svg>
+<label for="dr">HOW CLOSE YOU LIVE<output id="do">Middle of the valley</output></label>
+<input id="dr" type="range" min="0" max="100" step="1" value="50">
+<p class="note">Shape drawn from Diamond's account, not his data.</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · where the dam is in most companies' forecasts</p>
+</article>
+
+<!-- Animals -->
+<article class="card" data-cat="ideas">
+<p class="tag mono"><span>04 · IDEAS</span><span>UNSETTLED</span></p>
+<h2 class="serif">Is eating animals ethical?</h2>
+<p>I go back and forth on this, and I don't trust anyone who finds it easy. Weigh the considerations you take seriously and see where your own scale tips. Mine moves depending on the week.</p>
+<div class="lab">
+<svg class="scale" viewBox="0 0 300 110" aria-hidden="true"><line x1="150" y1="40" x2="150" y2="104" stroke="#161616" stroke-width="2"></line><path d="M120 104 L180 104" stroke="#161616" stroke-width="2"></path><g class="beam" id="beam"><line x1="40" y1="40" x2="260" y2="40" stroke="#161616" stroke-width="2"></line><text x="40" y="26" font-family="IBM Plex Mono" font-size="10.5" fill="#55524A" text-anchor="middle">EAT</text><text x="260" y="26" font-family="IBM Plex Mono" font-size="10.5" fill="#55524A" text-anchor="middle">ABSTAIN</text><circle cx="40" cy="46" r="9" fill="#2C3E99"></circle><circle cx="260" cy="46" r="9" fill="#5B36C9"></circle></g><circle cx="150" cy="40" r="4" fill="#161616"></circle></svg>
+<div class="row" id="weights" role="group" aria-label="Considerations">
+<button class="mini" data-w="1" aria-pressed="false">WELL-RUN GRAZING HEALS LAND</button>
+<button class="mini" data-w="1" aria-pressed="false">FOOD IS CULTURE</button>
+<button class="mini" data-w="1" aria-pressed="false">NUTRITION</button>
+<button class="mini" data-w="-1" aria-pressed="false">ANIMALS FEEL PAIN</button>
+<button class="mini" data-w="-1" aria-pressed="false">FACTORY FARMING</button>
+<button class="mini" data-w="-1" aria-pressed="false">LAND AND EMISSIONS</button>
+</div>
+<p class="verdict" id="sv">Pick what matters to you.</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · where I've landed this month</p>
+</article>
+
+<!-- Bioregionalism -->
+<article class="card" data-cat="earth">
+<p class="tag mono"><span>05 · LAND &amp; FUTURES</span><span>BERG &amp; DASMANN, 1970s</span></p>
+<h2 class="serif">Bioregionalism</h2>
+<p>Draw your map by watersheds and soils instead of by borders. Most of us can name our city councillor but not the river our tap water comes from. Bioregionalism says the second answer matters more.</p>
+<p class="ask mono"><b>ASK ME</b> · what my watershed is (I had to look it up)</p>
+</article>
+
+<!-- Solarpunk -->
+<article class="card" data-cat="earth">
+<p class="tag mono"><span>06 · LAND &amp; FUTURES</span><span>GENRE</span></p>
+<h2 class="serif">Solarpunk</h2>
+<p>Science fiction where the future works: community gardens on rooftops, repair over replace, technology that fits in a neighbourhood. Dystopia is easy to write. Solarpunk asks for the harder thing, which is a plausible good ending.</p>
+<p class="ask mono"><b>ASK ME</b> · whether optimism is a strategy</p>
+</article>
+
+<!-- Regen ag -->
+<article class="card" data-cat="earth">
+<p class="tag mono"><span>07 · LAND &amp; FUTURES</span><span>SOIL</span></p>
+<h2 class="serif">Regenerative agriculture</h2>
+<p>Cover crops, less tilling, animals rotated across pasture, and soil treated as something alive. The promise is food that rebuilds the ground it grows in. The honest catch: how much carbon soil can hold, and for how long, is still argued over.</p>
+<p class="ask mono"><b>ASK ME</b> · about my backyard soil experiment</p>
+</article>
+
+<!-- Attention -->
+<article class="card wide" data-cat="machines">
+<p class="tag mono"><span>08 · MACHINES</span><span>VASWANI ET AL., 2017</span></p>
+<h2 class="serif">Attention is all you need</h2>
+<p>The 2017 paper that introduced the transformer, the architecture GPTs are built on. The core move fits on one line: every word asks every other word how relevant it is, and blends them by the answer. Click a word to see what it pays attention to.</p>
+<div class="formula">Attention(Q, K, V) = <b>softmax</b>( QKᵀ / √d<sub>k</sub> ) · V</div>
+<div class="lab">
+<div class="toks" id="toks"></div>
+<label for="tr">TEMPERATURE (SHARP ↔ SPREAD)<output id="to">1.0</output></label>
+<input id="tr" type="range" min="0.3" max="3" step="0.1" value="1">
+<p class="note">Toy scores, hand-picked to be readable. A real model has many heads and thousands of dimensions.</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · why marketers should understand the softmax</p>
+</article>
+
+<!-- Scaling + GPT-1 -->
+<article class="card" data-cat="machines">
+<p class="tag mono"><span>09 · MACHINES</span><span>RADFORD ET AL. 2018 · KAPLAN ET AL. 2020</span></p>
+<h2 class="serif">Pre-train, then scale</h2>
+<p>GPT-1 showed you could pre-train on a pile of unlabeled text and fine-tune for tasks after. Two years later, scaling laws showed loss falls as a smooth power law as models grow. The surprise wasn't that bigger was better. It was how predictable it was.</p>
+<div class="formula">L(N) ≈ ( N<sub>c</sub> / N )<sup><b>α</b></sup>, &nbsp;α<sub>N</sub> ≈ 0.076</div>
+<p class="ask mono"><b>ASK ME</b> · what a power law means for a GTM budget</p>
+</article>
+
+<!-- Moravec -->
+<article class="card wide" data-cat="machines">
+<p class="tag mono"><span>10 · MACHINES</span><span>HANS MORAVEC, 1988</span></p>
+<h2 class="serif">Moravec's paradox</h2>
+<p>The things we find hard, like chess and calculus, turned out to be easy for machines. The things a toddler does without thinking, like walking over rocks or picking up a sock, turned out to be brutally hard. Evolution spent hundreds of millions of years tuning perception and movement, so we never notice how much work they take.</p>
+<div class="lab">
+<div class="row" id="mtasks" role="group" aria-label="Pick a task"><button class="mini" data-h="85" data-r="10" aria-pressed="true">CHESS</button><button class="mini" data-h="80" data-r="8" aria-pressed="false">CALCULUS</button><button class="mini" data-h="6" data-r="90" aria-pressed="false">FOLD A SHIRT</button><button class="mini" data-h="5" data-r="75" aria-pressed="false">WALK A ROCKY BEACH</button></div>
+<div class="bars"><div class="bar"><i id="mb0" style="height:85%"></i><span>FOR A HUMAN</span></div><div class="bar alt"><i id="mb1" style="height:10%"></i><span>FOR A ROBOT</span></div></div>
+<p class="verdict" id="mv"></p>
+<p class="note">How hard each task is, roughly. My read, not a benchmark.</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · which "easy" GTM tasks are secretly the hard ones</p>
+</article>
+
+<!-- VLA -->
+<article class="card" data-cat="machines">
+<p class="tag mono"><span>11 · MACHINES</span><span>BROHAN ET AL. 2023 · RT-2</span></p>
+<h2 class="serif">Actions as tokens</h2>
+<p>Vision-language-action models take the trick behind GPTs and point it at the physical world. A robot's next move gets written as a short string of numbers, so one model can read a camera frame and an instruction, then "say" its arm motion the way it would say a word. Web knowledge leaks into the gripper.</p>
+<div class="formula">"pick up the apple" → <b>1 128 91 241 5 101 127</b></div>
+<p class="note">Toy action string: move, rotate, grip, each binned into a number.</p>
+<p class="ask mono"><b>ASK ME</b> · whether Moravec's paradox survives this</p>
+</article>
+
+<!-- Gene -->
+<article class="card" data-cat="earth">
+<p class="tag mono"><span>12 · LAND &amp; FUTURES</span><span>FAVOURITE GENE</span></p>
+<h2 class="serif">rbcL</h2>
+<svg viewBox="0 0 300 60" style="width:100%;height:auto" aria-hidden="true"><path d="M0 30 C 25 5, 50 5, 75 30 S 125 55, 150 30 S 200 5, 225 30 S 275 55, 300 30" fill="none" stroke="#2F8F5B" stroke-width="2"></path><path d="M0 30 C 25 55, 50 55, 75 30 S 125 5, 150 30 S 200 55, 225 30 S 275 5, 300 30" fill="none" stroke="#161616" stroke-width="1.2"></path></svg>
+<p>It codes for part of RuBisCO, the enzyme that pulls carbon out of the air and turns it into sugar. It's probably the most abundant protein on Earth, and it's famously slow and sloppy. Nearly every carbon atom in your body went through it.</p>
+<p class="ask mono"><b>ASK ME</b> · whether we should try to improve it</p>
+</article>
+
+<!-- Books -->
+<article class="card" data-cat="books">
+<p class="tag mono"><span>13 · BOOKS</span><span>LIU CIXIN</span></p>
+<h2 class="serif">The Three-Body Problem</h2>
+<p>A trilogy that takes physics seriously and people less so, on purpose. The idea that stays with me is the dark forest from book two: in a universe of strangers, silence can be the rational move.</p>
+<p class="ask mono"><b>ASK ME</b> · whether the dark forest applies to markets</p>
+</article>
+
+<article class="card" data-cat="books">
+<p class="tag mono"><span>14 · BOOKS</span><span>GUY DEBORD, 1967</span></p>
+<h2 class="serif">The Society of the Spectacle</h2>
+<p>Written before television peaked, and it reads like a description of a feed. Debord's claim is that we relate to each other through images of life more than through life. Uncomfortable reading for someone who works in marketing, which is the point.</p>
+<p class="ask mono"><b>ASK ME</b> · how I square that with my job</p>
+</article>
+
+<article class="card" data-cat="books">
+<p class="tag mono"><span>15 · BOOKS</span><span>CATHY O'NEIL, 2016</span></p>
+<h2 class="serif">Weapons of Math Destruction</h2>
+<p>Models that are opaque, run at scale, and hurt people who can't appeal them. O'Neil's test is simple and I use it on lead scores: who is the model wrong about, and do they ever find out?</p>
+<p class="ask mono"><b>ASK ME</b> · about the lead score I retired</p>
+</article>
+
+<!-- Music -->
+<article class="card wide" data-cat="music">
+<p class="tag mono"><span>16 · MUSIC</span><span>PHILIP GLASS</span></p>
+<h2 class="serif">Philip Glass and the additive process</h2>
+<p>Glass builds pieces by adding one note to a figure, then another, then taking them away. It sounds like nothing is happening until you notice everything has changed. Press play and watch the figure grow.</p>
+<div class="lab">
+<div class="glass" id="glass"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+<p class="seq" id="seq">1</p>
+<div class="row"><button class="mini" id="gplay" aria-pressed="false">PLAY</button><button class="mini" id="gstep">ONE STEP</button></div>
+</div>
+<p class="ask mono"><b>ASK ME</b> · which Glass piece to start with</p>
+</article>
+
+<article class="card" data-cat="music">
+<p class="tag mono"><span>17 · MUSIC</span><span>COSMO SHELDRAKE</span></p>
+<h2 class="serif">Cosmo Sheldrake</h2>
+<p>Songs built partly out of field recordings: birdsong, water, animals. It's playful, and also a quiet case that the natural world is already making music if you record it.</p>
+<p class="ask mono"><b>ASK ME</b> · about building a song from birds</p>
+</article>
+
+<article class="card" data-cat="music">
+<p class="tag mono"><span>18 · MUSIC</span><span>EMILY WELLS</span></p>
+<h2 class="serif">Emily Wells</h2>
+<p>A one-person orchestra: violin, voice, and loops stacked live until it sounds like a room full of players. Her recent work holds grief and climate in the same breath.</p>
+<p class="ask mono"><b>ASK ME</b> · which live recording to hear first</p>
+</article>
+
+</div>
+</main>
+
+<footer class="wrap"><span>© 2026 MATT MONSEES · MONTRÉAL, QC</span><a href="/">← BACK TO THE MAIN SITE</a></footer>
+
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// filters
+var chips=[].slice.call(document.querySelectorAll('.chip')),cards=[].slice.call(document.querySelectorAll('.card'));
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});var f=c.dataset.f;cards.forEach(function(k){k.hidden=!(f==='all'||k.dataset.cat===f)})})});
+// overton
+var ovYears=['2015','2019','2022','2026'],ovLeft=[0,16.67,33.33,50],ovNotes=['Mostly a thought experiment. Bring it up and you get a polite laugh.','Trials start. Now it is an idea people argue about.','Big pilots report results. It sounds sensible to a lot of people.','Some companies just do it. The argument shifts to how, not whether.'];
+var ovr=document.getElementById('ovr');ovr.addEventListener('input',function(){var i=+ovr.value;document.getElementById('ovwin').style.left=ovLeft[i]+'%';document.getElementById('ovo').textContent=ovYears[i];document.getElementById('ovn').textContent=ovNotes[i]});
+// jevons
+var e=1.5,jr=document.getElementById('jr');function jev(){var g=jr.value/100,r=Math.pow(1-g,1-e);document.getElementById('jo').textContent=jr.value+'%';var max=Math.max(1,r);document.getElementById('jb0').style.height=(60/max)+'%';document.getElementById('jb1').style.height=(60*r/max)+'%';var d=Math.round((r-1)*100);document.getElementById('jv').textContent=d>0?'Total use goes UP '+d+'%. The savings got spent.':d<0?'Total use goes down '+(-d)+'%. Efficiency actually saved something.':'No change.'}
+jr.addEventListener('input',jev);[].forEach.call(document.querySelectorAll('[data-e]'),function(b){b.addEventListener('click',function(){e=+b.dataset.e;[].forEach.call(document.querySelectorAll('[data-e]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});jev()})});jev();
+// dam
+var dr=document.getElementById('dr'),dc=document.getElementById('damcurve'),dd=document.getElementById('damdot');function dam(){var t=dr.value/100,L=dc.getTotalLength(),p=dc.getPointAtLength(L*t);dd.setAttribute('cx',p.x);dd.setAttribute('cy',p.y);document.getElementById('do').textContent=t<.3?'Far downstream: realistic':t<.75?'Closer: more worried':t<.93?'Near the dam: most worried':'Right below it: "zero chance"'}dr.addEventListener('input',dam);dam();
+// scale
+var beam=document.getElementById('beam');[].forEach.call(document.querySelectorAll('#weights .mini'),function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');var s=0,n=0;[].forEach.call(document.querySelectorAll('#weights .mini'),function(x){if(x.getAttribute('aria-pressed')==='true'){s+=+x.dataset.w;n++}});beam.style.transform='rotate('+(s*-6)+'deg)';document.getElementById('sv').textContent=n===0?'Pick what matters to you.':s>0?'Your scale tips toward eating. Which item would change it?':s<0?'Your scale tips toward abstaining. Which item would change it?':'Perfectly balanced, which is where I usually end up.'})});
+// attention
+var words=['the','dam','will','not','break','tonight'],S=[[2,1,0,0,0,0],[1,3,0,0,2,1],[0,1,2,1,2,1],[0,0,1,2,3,0],[0,3,1,2,2,1],[0,1,1,0,2,2]],sel=1,tr=document.getElementById('tr'),box=document.getElementById('toks');
+words.forEach(function(w,i){var b=document.createElement('button');b.className='tok';b.textContent=w;b.addEventListener('click',function(){sel=i;att()});box.appendChild(b)});
+function att(){var T=+tr.value;document.getElementById('to').textContent=T.toFixed(1);var row=S[sel].map(function(x){return Math.exp(x/T)}),z=row.reduce(function(a,b){return a+b},0);[].forEach.call(box.children,function(b,i){var a=row[i]/z;b.style.background='rgba(91,54,201,'+(a*1.6).toFixed(2)+')';b.style.color=a>.3?'#fff':'#161616';b.setAttribute('aria-pressed',i===sel?'true':'false');b.setAttribute('aria-label',words[i]+': '+Math.round(a*100)+'% of attention from "'+words[sel]+'"');b.title=Math.round(a*100)+'%'})}
+tr.addEventListener('input',att);att();
+// moravec
+var mbs=[].slice.call(document.querySelectorAll('#mtasks .mini'));function mor(b){mbs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});var h=+b.dataset.h,r=+b.dataset.r;document.getElementById('mb0').style.height=h+'%';document.getElementById('mb1').style.height=r+'%';document.getElementById('mv').textContent=h>r?'Hard for us, easy for a machine.':'Child\'s play for us, a research program for a robot.'}mbs.forEach(function(b){b.addEventListener('click',function(){mor(b)})});mor(mbs[0]);
+// glass additive process
+var seqs=[];for(var k=1;k<=8;k++){seqs.push(k)}for(var k2=7;k2>=1;k2--){seqs.push(k2)}var step=0,timer=null,cells=document.querySelectorAll('#glass span');
+function gshow(){var n=seqs[step%seqs.length],fig=[];for(var i=1;i<=n;i++)fig.push(i);document.getElementById('seq').textContent=fig.join(' ');[].forEach.call(cells,function(c,i){c.className=i<n?'on':''})}
+function gnext(){step++;gshow()}
+document.getElementById('gstep').addEventListener('click',gnext);
+document.getElementById('gplay').addEventListener('click',function(){var b=this;if(timer){clearInterval(timer);timer=null;b.textContent='PLAY';b.setAttribute('aria-pressed','false')}else if(!reduce){timer=setInterval(gnext,600);b.textContent='PAUSE';b.setAttribute('aria-pressed','true')}else{gnext()}});
+gshow();
+})();
+</script>
+</body>
+</html>
