@@ -282,15 +282,45 @@ footer{border-top:1px solid var(--ink);padding:20px 0 40px;font:400 12px 'IBM Pl
 <p class="ask mono"><b>ASK ME</b> · whether the dark forest applies to markets</p>
 </article>
 
+<!-- Fermi -->
+<article class="card" data-cat="ideas">
+<p class="tag mono"><span>14 · IDEAS</span><span>WAIT BUT WHY, 2014</span></p>
+<h2 class="serif">The Fermi paradox</h2>
+<p>A must-read. Run even modest odds over a hundred billion stars and the galaxy should be crowded. It's quiet. Either something stops almost everyone, a Great Filter that may be behind us or ahead of us, or they're out there and we can't see them.</p>
+<div class="lab">
+<label for="fl">EARTH-LIKE PLANETS THAT GROW LIFE<output id="flo">1%</output></label>
+<input id="fl" type="range" min="0" max="6" step="1" value="4">
+<label for="fi">LIFE THAT BECOMES INTELLIGENT<output id="fio">1%</output></label>
+<input id="fi" type="range" min="0" max="6" step="1" value="4">
+<p class="verdict" id="fv"></p>
+<p class="note">Urban's back-of-envelope: about 100 billion stars in the Milky Way, 5% sun-like, 22% of those with an Earth-like planet. Heard from so far: zero.</p>
+</div>
+<p class="ask mono"><b>ASK ME</b> · whether the filter is behind us or ahead · <a href="https://waitbutwhy.com/2014/05/fermi-paradox.html" target="_blank" rel="noopener">read it</a></p>
+</article>
+<script>
+(function(){
+  var P=[0.0001,0.001,0.01,0.1,1,10,100],L=document.getElementById('fl'),I=document.getElementById('fi');
+  function pct(v){return (v<0.01?v.toFixed(4):v<1?String(v):v.toFixed(0))+'%';}
+  function upd(){
+    var l=P[+L.value],i=P[+I.value],n=1e11*0.05*0.22*(l/100)*(i/100);
+    document.getElementById('flo').textContent=pct(l);document.getElementById('fio').textContent=pct(i);
+    var t=n>=1?Math.round(n).toLocaleString('en-US'):'fewer than one';
+    document.getElementById('fv').textContent=t+(n>=1?' intelligent civilizations in our galaxy.':' civilization in our galaxy: maybe just us.');
+  }
+  L.addEventListener('input',upd);I.addEventListener('input',upd);upd();
+})();
+</script>
+
+
 <article class="card" data-cat="books">
-<p class="tag mono"><span>14 · BOOKS</span><span>GUY DEBORD, 1967</span></p>
+<p class="tag mono"><span>15 · BOOKS</span><span>GUY DEBORD, 1967</span></p>
 <h2 class="serif">The Society of the Spectacle</h2>
 <p>Written before television peaked, and it reads like a description of a feed. Debord's claim is that we relate to each other through images of life more than through life. Uncomfortable reading for someone who works in marketing, which is the point.</p>
 <p class="ask mono"><b>ASK ME</b> · how I square that with my job</p>
 </article>
 
 <article class="card" data-cat="books">
-<p class="tag mono"><span>15 · BOOKS</span><span>CATHY O'NEIL, 2016</span></p>
+<p class="tag mono"><span>16 · BOOKS</span><span>CATHY O'NEIL, 2016</span></p>
 <h2 class="serif">Weapons of Math Destruction</h2>
 <p>Models that are opaque, run at scale, and hurt people who can't appeal them. O'Neil's test is simple and I use it on lead scores: who is the model wrong about, and do they ever find out?</p>
 <p class="ask mono"><b>ASK ME</b> · about the lead score I retired</p>
@@ -298,7 +328,7 @@ footer{border-top:1px solid var(--ink);padding:20px 0 40px;font:400 12px 'IBM Pl
 
 <!-- Music -->
 <article class="card wide" data-cat="music">
-<p class="tag mono"><span>16 · MUSIC</span><span>PHILIP GLASS</span></p>
+<p class="tag mono"><span>17 · MUSIC</span><span>PHILIP GLASS</span></p>
 <h2 class="serif">Philip Glass and the additive process</h2>
 <p>Glass builds pieces by adding one note to a figure, then another, then taking them away. It sounds like nothing is happening until you notice everything has changed. Press play and watch the figure grow.</p>
 <div class="lab">
@@ -310,14 +340,14 @@ footer{border-top:1px solid var(--ink);padding:20px 0 40px;font:400 12px 'IBM Pl
 </article>
 
 <article class="card" data-cat="music">
-<p class="tag mono"><span>17 · MUSIC</span><span>COSMO SHELDRAKE</span></p>
+<p class="tag mono"><span>18 · MUSIC</span><span>COSMO SHELDRAKE</span></p>
 <h2 class="serif">Cosmo Sheldrake</h2>
 <p>Songs built partly out of field recordings: birdsong, water, animals. It's playful, and also a quiet case that the natural world is already making music if you record it.</p>
 <p class="ask mono"><b>ASK ME</b> · about building a song from birds</p>
 </article>
 
 <article class="card" data-cat="music">
-<p class="tag mono"><span>18 · MUSIC</span><span>EMILY WELLS</span></p>
+<p class="tag mono"><span>19 · MUSIC</span><span>EMILY WELLS</span></p>
 <h2 class="serif">Emily Wells</h2>
 <p>A one-person orchestra: violin, voice, and loops stacked live until it sounds like a room full of players. Her recent work holds grief and climate in the same breath.</p>
 <p class="ask mono"><b>ASK ME</b> · which live recording to hear first</p>
