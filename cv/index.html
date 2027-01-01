@@ -15,7 +15,7 @@ html,body{margin:0;padding:0}
 body{background:#F3F1EA;color:#161616;font-family:Inter,sans-serif;font-size:8.5pt;line-height:1.34;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:8.5in;min-height:11in;padding:0.4in 0.58in 0.3in;position:relative}
 @media screen{html{background:#D9D5CA}body{padding:24px 0 48px}.page{margin:0 auto;box-shadow:0 1px 6px rgba(0,0,0,.18);background:linear-gradient(#F3F1EA,#F3F1EA)}.page::after{content:'— end of page 1 (US Letter) —';position:absolute;left:0;right:0;top:11in;border-top:1.5px dashed #9A3B22;font:9px 'IBM Plex Mono',monospace;color:#9A3B22;text-align:center;padding-top:3px;letter-spacing:.08em}}
-@media print{.page{height:11in;overflow:hidden}}
+@media print{html,body{background:#F3F1EA}.page{min-height:0;box-shadow:none;background:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}.job,.row,section>.mono.label{break-inside:avoid}section>.mono.label{break-after:avoid}}
 .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
 .accent{color:#2C3E99}
 .muted{color:#55524A}
@@ -58,7 +58,7 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 .co{font-size:10.5px;margin:3px 0 8px}.job{margin-bottom:22px}li{margin-bottom:7px;line-height:1.5}
 .skills{grid-template-columns:minmax(0,1fr);gap:2px}.skills .k{font-size:10.5px;padding-top:10px}}
 </style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Matt Monsees"><meta property="og:title" content="Matt Monsees — CV"><meta property="og:description" content="CV for Matt Monsees, founding growth lead in Montreal: Opentrons, Pandemic Response Lab, Novisto, and consulting. Downloadable as a PDF."><meta property="og:url" content="https://mattmonsees.com/cv/"><meta property="og:image" content="https://mattmonsees.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mattmonsees.com/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Matt Monsees"><meta property="og:title" content="Matt Monsees — CV"><meta property="og:description" content="CV for Matt Monsees, founding growth lead: Opentrons, Pandemic Response Lab, Novisto, and consulting. Downloadable as a PDF."><meta property="og:url" content="https://mattmonsees.com/cv/"><meta property="og:image" content="https://mattmonsees.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mattmonsees.com/assets/og.jpg">
 <script src="/assets/site.js" defer></script></head>
 <body>
 <nav class="cvbar" aria-label="CV"><a href="../">← mattmonsees.com</a><a class="dl" href="Matt-Monsees-CV.pdf" download>Download PDF</a></nav>
@@ -67,7 +67,7 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 <div>
 <h1>Matt Monsees</h1>
 <p class="mono tag accent">AI-native GTM · RevOps · Lifecycle · GTM engineering</p>
-<p class="mono loc muted">Montreal, QC · Remote, Eastern Time</p>
+<p class="mono loc muted">Remote across the US and Canada · Eastern Time</p>
 <p class="mono loc muted" style="margin-top:3px"><a href="https://mattmonsees.com">mattmonsees.com</a> · <a href="https://www.linkedin.com/in/monsees">linkedin.com/in/monsees</a></p>
 </div>
 <figure>
@@ -94,7 +94,7 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 <div>
 <div class="job">
 <div class="row"><span class="role">Novisto — Sr. Performance Marketing Manager</span><span class="mono dates muted">Jun 2025 – Dec 2026</span></div>
-<p class="mono co muted">Series C ESG and sustainability reporting SaaS · Montreal</p>
+<p class="mono co muted">Series C ESG and sustainability reporting SaaS</p>
 <ul>
 <li>Built Novisto's first MQL definition and a multi-object HubSpot lifecycle model (Lead, Contact, Deal) that gives every conversion its own attribution record and ties deals to their first meaningful lead.</li>
 <li>Grew MQLs 39.7% while cutting media spend 36.9% in my first 9 months.</li>
@@ -106,20 +106,22 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 </div>
 <div class="job">
 <div class="row"><span class="role">Increment Science — Independent Growth Consultant</span><span class="mono dates muted">Aug 2023 – Present</span></div>
-<p class="mono co muted">Independent GTM consulting · Full-time to May 2025, fractional since · Montreal</p>
+<p class="mono co muted">Independent GTM consulting · Full-time to May 2025, fractional since</p>
 <ul>
-<li>Science and healthtech teams still building their marketing org (ICSPI, Nirvana Health, Uncommon Goods in 2024, and others): early channels and ops, GTM hiring, CRM data models, rep activity rituals, and growth plans.</li>
+<li>Science and healthtech teams still building their marketing org (ICSPI, Nirvana Health, and others): early channels and ops, GTM hiring, CRM data models, rep activity rituals, and growth plans.</li>
 <li>Advisor to Nirvana Health's sole marketer, who led both marketing and sales: designed and built the HubSpot lifecycle and an MQL definition the board trusts, fixed the HubSpot and Salesforce integration, and launched paid search.</li>
 </ul>
 </div>
 <div class="job">
 <div class="row"><span class="role">Opentrons Labworks — Marketing Director, Robotics</span><span class="mono dates muted">Sep 2021 – Jul 2023</span></div>
 <div class="row"><span class="role"><span class="ghost" style="visibility:hidden">Opentrons Labworks — </span>Sr. Performance Marketing Manager</span><span class="mono dates muted">Oct 2018 – Aug 2021</span></div>
-<p class="mono co muted">Lab robotics · Series A to C · ~30 to ~300 people · New York, NY</p>
+<p class="mono co muted">Lab robotics · Series A to C · $250M+ raised · ~30 to ~300 people · New York, NY</p>
 <ul>
-<li>First marketing hire. Scaled the function alongside the company: hired a 9-person team, including two managers I recruited, and built the systems, reporting, analyses, and user research programs.</li>
-<li>Managed multimillion-dollar paid media, built the systems and team behind the OT-2's growth, and supported the Flex launch as Marketing Director.</li>
-<li>Grew marketing from a team of 1 (me) to 9 as revenue grew from under $1M to $100M+ in 3 years. Built the tools, automations, and systems that marketing and sales ran on, and the data model behind forecasting and board-level reporting.</li>
+<li>First marketing hire. Scaled the function alongside the company: hired a 9-person team, including two managers I recruited, and built 8 profitable programs plus the systems, reporting, analyses, and user research behind them.</li>
+<li>Managed large paid media budgets and built the systems and team behind the OT-2's growth.</li>
+
+<li>Supported the Flex launch as Marketing Director: repositioning, a pricing strategy that raised projected margins 18%, 8 new product bundles, and 15 new resources that lifted early-stage conversions 20%. Flex reached 70% of revenue by month 6.</li>
+<li>Grew marketing from a team of 1 (me) to 9 as revenue grew from under $1M to $100M+ in 3 years. Built 40+ tools, automations, and systems that marketing and sales ran on, and the data model behind forecasting and board-level reporting.</li>
 </ul>
 </div>
 <div class="job">
@@ -127,7 +129,7 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 <p class="mono co muted">NYC's official COVID lab · 9-figure services revenue in &lt;12 months · 11M+ tests · Alongside Opentrons · Queens, NY</p>
 <ul>
 <li>Zero to one: helped take a lab that didn't exist before the pandemic to hundreds of millions in revenue within months, standing up the website, PR, outbound motion, content engine, inbound engine, and BDR infrastructure (HubSpot, Salesforce, Definitive Healthcare data, ABM lists).</li>
-<li>Worked end to end beyond marketing, down to helping hire and screen dozens of the first lab technicians.</li>
+<li>Worked end to end beyond marketing, down to helping hire and screen dozens of the first lab technicians (about 10% of lab staff).</li>
 <li>Drove about one in four new accounts through my inbound programs, including a $1M deal won through non-brand search.</li>
 </ul>
 </div>
@@ -136,6 +138,10 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 <p class="mono co muted">Certified B Corp, 300 to 500 employees · New York, NY</p>
 <ul>
 <li>Ran paid search and shopping, and led SEO with a team of 4.</li>
+
+<li>Defined a custom paid search algorithm from channel sales, margins, and inventory forecasts, then worked with dev to automate segmentation and bidding across 3,000 products: -36% YoY cost, +12% revenue, and +$245K incremental profit.</li>
+
+<li>Owned international expansion: interviewed 30 non-US cart abandoners and turned the findings into VoC guidelines and roadmap inputs across UX, merchandising, ops, compliance, and marketing, for +$580K incremental revenue and +16 CSAT points across 30+ countries.</li>
 </ul>
 </div>
 </div>
@@ -152,7 +158,17 @@ section{padding-top:24px}.label{font-size:11px;margin:0 0 12px}
 </section>
 
 <section>
-<div class="mono label accent">§ 04 · Education</div>
+<div class="mono label accent">§ 04 · Certifications</div>
+<div>
+<div class="row"><span>Claude Code 101, Anthropic</span><span class="mono dates muted">2026</span></div>
+<div class="row"><span>Generative AI for Business (simulator), GoPractice</span><span class="mono dates muted">2025</span></div>
+<div class="row"><span>Google Ads Search Professional, Google</span><span class="mono dates muted">2025</span></div>
+<div class="row"><span>Google Analytics 4, Google</span><span class="mono dates muted">2023</span></div>
+</div>
+</section>
+
+<section>
+<div class="mono label accent">§ 05 · Education</div>
 <div>
 <div class="row"><span>B.A., Psychology, Appalachian State University</span><span class="mono dates muted">2004 – 2008</span></div>
 <div class="row"><span>NYU School of Professional Studies, Digital Media Marketing</span><span class="mono dates muted">2011 – 2013</span></div>
